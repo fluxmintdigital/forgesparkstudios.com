@@ -1,0 +1,25 @@
+- id: FS-PROP-COCO
+  type: Character
+  name: Coco
+  identity: Chaweiner
+  slug: coco
+- id: FS-PROP-IZZY
+  type: Character
+  name: Izzy
+  identity: Pomchi
+  slug: izzy
+- id: FS-PROP-KIWI
+  type: Character
+  name: Kiwi
+  identity: gray tabby kitten
+  slug: kiwi
+- id: FS-PROP-FREYA
+  type: Character
+  name: Freya
+  identity: white cat
+  slug: freya
+- id: FS-PROP-LUCKY
+  type: Character
+  name: Lucky
+  identity: Lab
+  slug: lucky

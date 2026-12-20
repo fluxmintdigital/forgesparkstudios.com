@@ -1,0 +1,53 @@
+title: ForgeSpark Studios
+description: We make things worth passing around.
+url: "https://forgesparkstudios.com"
+baseurl: ""
+lang: en
+logo: /assets/images/brand/FS_BRAND_HORIZONTAL_FULLCOLOR_LIGHT.png
+image: /assets/images/brand/FS_BRAND_SOCIAL_AVATAR_1024.png
+social:
+  name: ForgeSpark Studios
+
+markdown: kramdown
+highlighter: rouge
+permalink: pretty
+
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+collections:
+  properties:
+    output: false
+  artifacts:
+    output: false
+  products:
+    output: false
+  assets:
+    output: false
+  channels:
+    output: false
+  manifestations:
+    output: false
+  relationships:
+    output: false
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default
+      image: /assets/images/brand/FS_BRAND_SOCIAL_AVATAR_1024.png
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - README.md
+  - script
+  - ForgeSpark_Studios_Canonical_Architecture_v1.0
+  - assets/images/references
+
+sass:
+  sass_dir: _sass
+  style: compressed

@@ -1,0 +1,119 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+require "nokogiri"
+require "uri"
+
+root = File.expand_path("..", __dir__)
+site = File.join(root, "_site")
+errors = []
+routes = %w[/ /studio/ /things/ /characters/ /characters/coco/ /characters/izzy/ /characters/kiwi/ /characters/freya/ /characters/lucky/]
+
+def target_for(site, path)
+  clean = URI::DEFAULT_PARSER.unescape(path.split(/[?#]/, 2).first.to_s)
+  return File.join(site, "index.html") if clean.empty? || clean == "/"
+  relative = clean.delete_prefix("/")
+  candidate = File.join(site, relative)
+  return candidate if File.file?(candidate)
+  return File.join(candidate, "index.html") if File.directory?(candidate)
+  return File.join(site, relative, "index.html") if File.extname(relative).empty?
+  candidate
+end
+
+pages = {}
+routes.each do |route|
+  file = target_for(site, route)
+  errors << "Missing public route #{route}" unless File.file?(file)
+  pages[route] = file if File.file?(file)
+end
+titles = pages.values.filter_map { |file| Nokogiri::HTML(File.read(file)).at_css("title")&.text&.strip }
+errors << "Public routes must have unique page titles" unless titles.uniq.length == titles.length
+
+html_files = Dir.glob(File.join(site, "**/*.html"))
+html_files.each do |file|
+  doc = Nokogiri::HTML(File.read(file))
+  rel = file.delete_prefix("#{site}/")
+  errors << "#{rel}: missing document language" if doc.at_css("html[lang]").nil? || doc.at_css("html[lang]")["lang"].to_s.strip.empty?
+  ids = doc.css("[id]").map { |node| node["id"] }
+  duplicates = ids.tally.select { |_id, count| count > 1 }.keys
+  errors << "#{rel}: duplicate IDs #{duplicates.join(', ')}" unless duplicates.empty?
+  errors << "#{rel}: expected one H1" unless doc.css("h1").length == 1
+  errors << "#{rel}: missing semantic banner/header landmark" unless doc.css("body > header").length == 1
+  errors << "#{rel}: expected one main landmark" unless doc.css("main").length == 1
+  errors << "#{rel}: missing semantic footer landmark" unless doc.css("body > footer").length == 1
+  doc.css("nav").each do |nav|
+    errors << "#{rel}: navigation landmark lacks an accessible name" if nav["aria-label"].to_s.strip.empty? && nav["aria-labelledby"].to_s.strip.empty?
+  end
+  %w[title meta[name='description'] link[rel='canonical'] meta[property='og:title'] meta[property='og:description'] meta[property='og:url'] meta[property='og:image'] meta[name='twitter:card']].each do |selector|
+    errors << "#{rel}: missing #{selector}" if doc.css(selector).empty?
+  end
+  errors << "#{rel}: duplicate or missing canonical link" unless doc.css("link[rel='canonical']").length == 1
+  errors << "#{rel}: missing viewport metadata" if doc.at_css("meta[name='viewport']").nil?
+  errors << "#{rel}: automatic refresh is not permitted" unless doc.css("meta[http-equiv='refresh']").empty?
+  heading_levels = doc.css("h1,h2,h3,h4,h5,h6").map { |h| h.name[1].to_i }
+  heading_levels.each_cons(2) do |previous, current|
+    errors << "#{rel}: heading level skips from H#{previous} to H#{current}" if current > previous + 1
+  end
+  doc.css("img").each do |image|
+    errors << "#{rel}: image omits the alt attribute: #{image['src']}" unless image.key?("alt")
+  end
+  doc.css("a").each do |anchor|
+    errors << "#{rel}: link has an empty destination" if anchor["href"].to_s.strip.empty?
+    accessible_name = anchor["aria-label"].to_s.strip
+    accessible_name = anchor.text.strip if accessible_name.empty?
+    accessible_name = anchor.css("img[alt]").map { |img| img["alt"].to_s }.join.strip if accessible_name.empty?
+    errors << "#{rel}: link has no accessible purpose" if accessible_name.empty?
+  end
+  doc.css("a[href], img[src]").each do |node|
+    attribute = node.name == "img" ? "src" : "href"
+    ref = node[attribute].to_s
+    next if ref.empty? || ref.start_with?("#", "mailto:", "tel:", "data:", "javascript:")
+    uri = URI.parse(ref)
+    next if uri.host || !uri.path.start_with?("/")
+    target = target_for(site, uri.path)
+    errors << "#{rel}: missing local #{attribute} target #{ref}" unless File.file?(target)
+    if uri.fragment && File.file?(target) && File.extname(target).downcase == ".html"
+      target_doc = Nokogiri::HTML(File.read(target))
+      fragment = URI::DEFAULT_PARSER.unescape(uri.fragment)
+      errors << "#{rel}: missing fragment #{fragment} in #{ref}" unless target_doc.css("[id]").any? { |el| el["id"] == fragment }
+    end
+  rescue URI::InvalidURIError
+    errors << "#{rel}: malformed local reference #{ref}"
+  end
+end
+
+%w[/ /things/ /characters/ /studio/].each do |route|
+  next unless pages[route]
+  doc = Nokogiri::HTML(File.read(pages[route]))
+  primary = doc.css("nav[aria-label='Main navigation'] a").map { |a| a.text.strip }
+  expected = %w[Things Characters Studio]
+  errors << "#{route}: navigation is empty or exposes unsupported sections: #{primary.inspect}" unless primary == expected
+end
+
+%w[coco izzy kiwi freya lucky].each do |slug|
+  route = "/characters/#{slug}/"
+  next unless pages[route]
+  doc = Nokogiri::HTML(File.read(pages[route]))
+  errors << "#{route}: missing approved hero image" unless doc.css(".character-hero img").length == 1
+  errors << "#{route}: missing Character identity" if doc.css(".character-identity").text.strip.empty?
+end
+
+things = pages["/things/"] && Nokogiri::HTML(File.read(pages["/things/"]))
+if things
+  errors << "/things/: expected five canonical Product cards" unless things.css(".thing-card").length == 5
+  errors << "/things/: Planned state missing or changed" unless things.css(".thing-card__state strong").all? { |n| n.text.strip == "Planned" }
+  errors << "/things/: commerce controls or price-like text appeared" if things.text.match?(/\bbuy now\b|\$\s*\d/i)
+end
+
+all_html = html_files.map { |f| File.read(f) }.join("\n")
+errors << "A Sparks, Watch, or Experiments navigation item is exposed without a populated section" if all_html.match?(/<nav[^>]*aria-label="(?:Main|Compact main|Footer) navigation"[^>]*>.*?\b(?:Sparks|Watch|Experiments)\b/m)
+errors << "The excluded Coco snack meme leaked into the public build" if Dir.glob(File.join(site, "**/*")).any? { |p| File.file?(p) && File.basename(p).include?("MISSION_FIND_BIGGER_SNACKS") }
+errors << "Sitemap is missing" unless File.file?(File.join(site, "sitemap.xml"))
+errors << "CNAME is missing from the build" unless File.read(File.join(site, "CNAME")).strip == "forgesparkstudios.com"
+css_path = File.join(site, "assets/css/main.css")
+css = File.file?(css_path) ? File.read(css_path) : ""
+errors << "Visible keyboard focus styling is missing" unless css.include?(":focus-visible")
+errors << "Reduced-motion support is missing" unless css.include?("prefers-reduced-motion")
+
+abort errors.uniq.join("\n") unless errors.empty?
+puts "Public site valid: #{routes.length} routes, #{html_files.length} HTML files, local references resolved, unique IDs, metadata and truthful Product states verified."

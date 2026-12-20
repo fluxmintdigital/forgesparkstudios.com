@@ -1,0 +1,25 @@
+- id: FS-PROD-COCO-CHAWEINER-TANK
+  type: Product
+  name: Coco the Chaweiner Tank
+  product_type: tank
+  state: Planned
+- id: FS-PROD-COCO-CHAWEINER-T-SHIRT
+  type: Product
+  name: Coco the Chaweiner T-Shirt
+  product_type: t-shirt
+  state: Planned
+- id: FS-PROD-COCO-CHAWEINER-HOODIE
+  type: Product
+  name: Coco the Chaweiner Hoodie
+  product_type: hoodie
+  state: Planned
+- id: FS-PROD-COCO-CHAWEINER-MUG
+  type: Product
+  name: Coco the Chaweiner Mug
+  product_type: mug
+  state: Planned
+- id: FS-PROD-COCO-CHAWEINER-STICKER
+  type: Product
+  name: Coco the Chaweiner Sticker
+  product_type: sticker
+  state: Planned

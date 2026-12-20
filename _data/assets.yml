@@ -1,0 +1,66 @@
+- id: FS-ASSET-COCO-WEB-HERO
+  type: Asset
+  role: approved-website-character-presentation
+  alt_text: Coco, the Chaweiner.
+  path: /assets/images/characters/FS_WEB_CHAR_COCO_HERO_CUTOUT_APPROVED.png
+  source_package_path: ForgeSpark_Studios_Canonical_Architecture_v1.0/24_Reference_Assets/ForgeSpark_Website_Character_Assets_v1.0/COCO/FS_WEB_CHAR_COCO_HERO_CUTOUT_APPROVED.png
+- id: FS-ASSET-COCO-CHAWEINER-MEME
+  type: Asset
+  role: approved-chaweiner-creative-artwork
+  alt_text: Approved Coco meme artwork with the phrase “Will someone ask me about my Chaweiner?”
+  path: /assets/images/memes/FS_MEME_COCO_WILL_SOMEONE_ASK_ME_ABOUT_MY_CHAWEINER.png
+  source_package_path: ForgeSpark_Studios_Canonical_Architecture_v1.0/24_Reference_Assets/ForgeSpark_Approved_Individual_Memes_v1.0/FS_MEME_COCO_WILL_SOMEONE_ASK_ME_ABOUT_MY_CHAWEINER.png
+- id: FS-ASSET-COCO-HEART-MEME
+  type: Asset
+  role: approved-meme-panel
+  alt_text: Coco in the approved “Heart of the Studio” meme artwork.
+  path: /assets/images/memes/FS_MEME_COCO_HEART_OF_THE_STUDIO.png
+  source_package_path: ForgeSpark_Studios_Canonical_Architecture_v1.0/24_Reference_Assets/ForgeSpark_Approved_Individual_Memes_v1.0/FS_MEME_COCO_HEART_OF_THE_STUDIO.png
+- id: FS-ASSET-IZZY-WEB-HERO
+  type: Asset
+  role: approved-website-character-presentation
+  alt_text: Izzy, the Pomchi.
+  path: /assets/images/characters/FS_WEB_CHAR_IZZY_HERO_CUTOUT_APPROVED.png
+  source_package_path: ForgeSpark_Studios_Canonical_Architecture_v1.0/24_Reference_Assets/ForgeSpark_Website_Character_Assets_v1.0/IZZY/FS_WEB_CHAR_IZZY_HERO_CUTOUT_APPROVED.png
+- id: FS-ASSET-IZZY-RUN-HOUSE-MEME
+  type: Asset
+  role: approved-meme-panel
+  alt_text: Izzy in the approved “Run This House” meme artwork.
+  path: /assets/images/memes/FS_MEME_IZZY_RUN_THIS_HOUSE.png
+  source_package_path: ForgeSpark_Studios_Canonical_Architecture_v1.0/24_Reference_Assets/ForgeSpark_Approved_Individual_Memes_v1.0/FS_MEME_IZZY_RUN_THIS_HOUSE.png
+- id: FS-ASSET-KIWI-WEB-HERO
+  type: Asset
+  role: approved-website-character-presentation
+  alt_text: Kiwi, the gray tabby kitten.
+  path: /assets/images/characters/FS_WEB_CHAR_KIWI_HERO_CUTOUT_APPROVED.png
+  source_package_path: ForgeSpark_Studios_Canonical_Architecture_v1.0/24_Reference_Assets/ForgeSpark_Website_Character_Assets_v1.0/KIWI/FS_WEB_CHAR_KIWI_HERO_CUTOUT_APPROVED.png
+- id: FS-ASSET-KIWI-TINY-PLANS-MEME
+  type: Asset
+  role: approved-meme-panel
+  alt_text: Kiwi in the approved “Tiny Kitty, Big Plans” meme artwork.
+  path: /assets/images/memes/FS_MEME_KIWI_TINY_KITTY_BIG_PLANS.png
+  source_package_path: ForgeSpark_Studios_Canonical_Architecture_v1.0/24_Reference_Assets/ForgeSpark_Approved_Individual_Memes_v1.0/FS_MEME_KIWI_TINY_KITTY_BIG_PLANS.png
+- id: FS-ASSET-FREYA-WEB-HERO
+  type: Asset
+  role: approved-website-character-presentation
+  alt_text: Freya, the white cat.
+  path: /assets/images/characters/FS_WEB_CHAR_FREYA_HERO_CUTOUT_APPROVED.png
+  source_package_path: ForgeSpark_Studios_Canonical_Architecture_v1.0/24_Reference_Assets/ForgeSpark_Website_Character_Assets_v1.0/FREYA/FS_WEB_CHAR_FREYA_HERO_CUTOUT_APPROVED.png
+- id: FS-ASSET-FREYA-ROYAL-NAP-MEME
+  type: Asset
+  role: approved-meme-panel
+  alt_text: Freya in the approved “Do Not Disturb, Royal Nap” meme artwork.
+  path: /assets/images/memes/FS_MEME_FREYA_DO_NOT_DISTURB_ROYAL_NAP.png
+  source_package_path: ForgeSpark_Studios_Canonical_Architecture_v1.0/24_Reference_Assets/ForgeSpark_Approved_Individual_Memes_v1.0/FS_MEME_FREYA_DO_NOT_DISTURB_ROYAL_NAP.png
+- id: FS-ASSET-LUCKY-WEB-HERO
+  type: Asset
+  role: approved-website-character-presentation
+  alt_text: Lucky, the Lab.
+  path: /assets/images/characters/FS_WEB_CHAR_LUCKY_HERO_CUTOUT_APPROVED.png
+  source_package_path: ForgeSpark_Studios_Canonical_Architecture_v1.0/24_Reference_Assets/ForgeSpark_Website_Character_Assets_v1.0/LUCKY/FS_WEB_CHAR_LUCKY_HERO_CUTOUT_APPROVED.png
+- id: FS-ASSET-LUCKY-GOOD-GIRL-MEME
+  type: Asset
+  role: approved-meme-panel
+  alt_text: Lucky in the approved “Certified Good Girl” meme artwork.
+  path: /assets/images/memes/FS_MEME_LUCKY_CERTIFIED_GOOD_GIRL.png
+  source_package_path: ForgeSpark_Studios_Canonical_Architecture_v1.0/24_Reference_Assets/ForgeSpark_Approved_Individual_Memes_v1.0/FS_MEME_LUCKY_CERTIFIED_GOOD_GIRL.png

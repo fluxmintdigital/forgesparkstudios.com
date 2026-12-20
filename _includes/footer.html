@@ -1,0 +1,7 @@
+<footer class="site-footer">
+  <p><a href="{{ '/' | relative_url }}">{{ site.data.site.tagline }}</a></p>
+  <nav aria-label="Footer navigation">
+    {% for item in site.data.site.navigation %}<a href="{{ item.url | relative_url }}">{{ item.label }}</a>{% endfor %}
+  </nav>
+  <small>© {{ site.time | date: '%Y' }} ForgeSpark Studios</small>
+</footer>
