@@ -1,0 +1,28 @@
+{
+  "package": "ForgeSpark Approved Individual Memes v1.0",
+  "status": "APPROVED",
+  "included_count": 14,
+  "excluded": [
+    {
+      "filename": "FS_MEME_COCO_MISSION_FIND_BIGGER_SNACKS.png",
+      "reason": "Misattributed image: the dog shown is Izzy, not Coco. Excluded from approved package."
+    }
+  ],
+  "included_files": [
+    "FS_MEME_COCO_WILL_SOMEONE_ASK_ME_ABOUT_MY_CHAWEINER.png",
+    "FS_MEME_COCO_HEART_OF_THE_STUDIO.png",
+    "FS_MEME_IZZY_I_HAVE_CONCERNS.png",
+    "FS_MEME_IZZY_POOR_DECISION.png",
+    "FS_MEME_IZZY_RUN_THIS_HOUSE.png",
+    "FS_MEME_KIWI_TINY_KITTY_BIG_PLANS.png",
+    "FS_MEME_KIWI_RESEARCH_IN_PROGRESS.png",
+    "FS_MEME_KIWI_IF_IT_FITS_I_SITS.png",
+    "FS_MEME_FREYA_ROYAL_JUDGMENT_IN_PROGRESS.png",
+    "FS_MEME_FREYA_DO_NOT_DISTURB_ROYAL_NAP.png",
+    "FS_MEME_FREYA_FINE_YOU_MAY_PET_ME.png",
+    "FS_MEME_LUCKY_SNACKS_COULD_SOLVE_THIS.png",
+    "FS_MEME_LUCKY_CERTIFIED_GOOD_GIRL.png",
+    "FS_MEME_LUCKY_HARD_WORK_NAPPING_DONE.png"
+  ],
+  "missing_files": []
+}

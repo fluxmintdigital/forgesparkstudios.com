@@ -1,0 +1,55 @@
+{
+  "package": "ForgeSpark_Studios_Canonical_Architecture_v1.0",
+  "status": "CANONICAL FREEZE CANDIDATE",
+  "consolidated": "2026-11-02",
+  "root_object_types": [
+    "Spark",
+    "Property/Character",
+    "Artifact",
+    "Product",
+    "Asset",
+    "Manifestation",
+    "Channel",
+    "Release",
+    "Experiment",
+    "Campaign",
+    "Relationship",
+    "Signal",
+    "Line",
+    "Collection"
+  ],
+  "target_public_ia": [
+    "Sparks",
+    "Watch",
+    "Things",
+    "Characters",
+    "Experiments",
+    "Studio"
+  ],
+  "v1_deferred": [
+    "accounts",
+    "native checkout",
+    "onsite reviews",
+    "community forum",
+    "personalization",
+    "recommendation engine",
+    "enterprise CMS",
+    "native app",
+    "autonomous publishing",
+    "large runtime database",
+    "microservices"
+  ],
+  "implementation_baseline": [
+    "Astro",
+    "TypeScript",
+    "Cloudflare Workers",
+    "Astro Content Collections",
+    "Pagefind",
+    "Plausible",
+    "Spring external commerce",
+    "R2 when justified",
+    "D1 when justified",
+    "Git"
+  ],
+  "first_fixture": "Coco \u2192 Chaweiner Artifact \u2192 5 Products \u2192 Spring Manifestations/Offers"
+}

@@ -1,0 +1,56 @@
+{
+  "package": "ForgeSpark Website Character Assets v1.0",
+  "status": "APPROVED",
+  "characters": [
+    {
+      "character_id": "FS-CHAR-COCO",
+      "name": "Coco",
+      "asset_role": "website_character_hero_cutout",
+      "status": "APPROVED",
+      "path": "COCO/FS_WEB_CHAR_COCO_HERO_CUTOUT_APPROVED.png",
+      "notes": "Approved stylized website character asset. Character identity remains governed by source photos/master reference sheets."
+    },
+    {
+      "character_id": "FS-CHAR-IZZY",
+      "name": "Izzy",
+      "asset_role": "website_character_hero_cutout",
+      "status": "APPROVED",
+      "path": "IZZY/FS_WEB_CHAR_IZZY_HERO_CUTOUT_APPROVED.png",
+      "notes": "Approved stylized website character asset. Character identity remains governed by source photos/master reference sheets."
+    },
+    {
+      "character_id": "FS-CHAR-KIWI",
+      "name": "Kiwi",
+      "asset_role": "website_character_hero_cutout",
+      "status": "APPROVED",
+      "path": "KIWI/FS_WEB_CHAR_KIWI_HERO_CUTOUT_APPROVED.png",
+      "notes": "Approved stylized website character asset. Character identity remains governed by source photos/master reference sheets."
+    },
+    {
+      "character_id": "FS-CHAR-FREYA",
+      "name": "Freya",
+      "asset_role": "website_character_hero_cutout",
+      "status": "APPROVED",
+      "path": "FREYA/FS_WEB_CHAR_FREYA_HERO_CUTOUT_APPROVED.png",
+      "notes": "Approved stylized website character asset. Character identity remains governed by source photos/master reference sheets."
+    },
+    {
+      "character_id": "FS-CHAR-LUCKY",
+      "name": "Lucky",
+      "asset_role": "website_character_hero_cutout",
+      "status": "APPROVED",
+      "path": "LUCKY/FS_WEB_CHAR_LUCKY_HERO_CUTOUT_APPROVED.png",
+      "notes": "Approved stylized website character asset. Character identity remains governed by source photos/master reference sheets."
+    }
+  ],
+  "reference_assets": [
+    {
+      "path": "REFERENCE/FS_WEB_CHARACTER_PROFILE_HERO_REFERENCE_APPROVED.png",
+      "role": "approved_character_profile_hero_reference"
+    },
+    {
+      "path": "REFERENCE/FS_WEB_CHARACTER_PROMOTIONAL_REFERENCE_APPROVED.png",
+      "role": "approved_promotional_character_reference"
+    }
+  ]
+}
