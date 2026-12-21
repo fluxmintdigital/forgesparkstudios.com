@@ -2,7 +2,7 @@
 {% if product_edges.size > 0 %}
 <section class="related-things" aria-labelledby="{{ include.heading_id | default: 'related-things-title' }}">
   <p class="eyebrow">Products connected to this Artifact</p>
-  <h2 id="{{ include.heading_id | default: 'related-things-title' }}">Related Things</h2>
+  {% if include.heading_level == 'h3' %}<h3 id="{{ include.heading_id | default: 'related-things-title' }}">Related Things</h3>{% else %}<h2 id="{{ include.heading_id | default: 'related-things-title' }}">Related Things</h2>{% endif %}
   <ul class="related-things__list">
     {% for edge in product_edges %}
       {% assign product = site.data.products | where: 'id', edge.target | first %}

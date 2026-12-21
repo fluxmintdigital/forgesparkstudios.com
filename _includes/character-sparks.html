@@ -1,0 +1,14 @@
+{% assign property_edges = site.data.relationships | where: 'type', 'belongs_to_property' | where: 'target', include.property.id %}
+{% assign sparks = '' | split: '' %}
+{% for edge in property_edges %}
+  {% assign artifact = site.data.artifacts | where: 'id', edge.source | first %}
+  {% if artifact.form == 'meme' and artifact.visibility == 'public' and artifact.slug %}{% assign sparks = sparks | push: artifact %}{% endif %}
+{% endfor %}
+{% if sparks.size > 0 %}
+<section class="related-work section-wrap character-sparks" aria-labelledby="character-sparks-title-{{ include.property.slug }}">
+  <div class="section-heading"><p class="eyebrow">Approved creative work</p><h2 id="character-sparks-title-{{ include.property.slug }}">Sparks featuring {{ include.property.name }}</h2></div>
+  {% assign featured_spark = sparks | first %}<p class="character-spark-link"><span>Featured Artifact</span><a class="button button--outline" href="{{ '/sparks/' | append: featured_spark.slug | append: '/' | relative_url }}">{{ featured_spark.title }}</a></p>
+  {% if sparks.size > 1 %}<div class="character-sparks__more"><h3>More from {{ include.property.name }}</h3><ul>{% for artifact in sparks offset:1 %}<li><a href="{{ '/sparks/' | append: artifact.slug | append: '/' | relative_url }}">{{ artifact.title }}</a></li>{% endfor %}</ul></div>{% endif %}
+  {% for artifact in sparks %}{% capture related_heading_id %}{{ artifact.id | slugify }}-things{% endcapture %}{% include related-things.html artifact_id=artifact.id heading_id=related_heading_id heading_level='h3' %}{% endfor %}
+</section>
+{% endif %}

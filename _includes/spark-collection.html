@@ -1,0 +1,12 @@
+{% assign property_edges = site.data.relationships | where: 'type', 'belongs_to_property' | where: 'target', include.property.id %}
+{% assign sparks = '' | split: '' %}
+{% for edge in property_edges %}
+  {% assign artifact = site.data.artifacts | where: 'id', edge.source | first %}
+  {% if artifact.form == 'meme' and artifact.visibility == 'public' and artifact.slug %}{% assign sparks = sparks | push: artifact %}{% endif %}
+{% endfor %}
+{% if sparks.size > 0 %}
+<section class="spark-character-group" aria-labelledby="spark-group-{{ include.property.slug }}">
+  <header class="spark-character-group__heading"><p class="eyebrow">Character · Property</p><h2 id="spark-group-{{ include.property.slug }}">{{ include.property.name }}</h2></header>
+  <div class="sparks-grid sparks-grid--group" aria-label="Sparks featuring {{ include.property.name }}">{% for artifact in sparks %}{% include spark-card.html artifact=artifact %}{% endfor %}</div>
+</section>
+{% endif %}

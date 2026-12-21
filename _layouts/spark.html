@@ -13,6 +13,7 @@ layout: default
     {% if asset %}<figure class="spark-detail__art"><img src="{{ asset.path | relative_url }}" data-asset-id="{{ asset.id }}" width="{{ asset.width }}" height="{{ asset.height }}" alt="{{ asset.alt_text | escape }}" fetchpriority="high"><figcaption>Approved Asset representing this Artifact.</figcaption></figure>{% endif %}
     <div class="spark-detail__context"><p class="eyebrow">Relationship</p><p>This Artifact belongs to <a href="{{ '/characters/' | append: character.slug | append: '/' | relative_url }}">{{ character.name }}</a>.</p></div>
     {% include related-things.html artifact_id=artifact.id heading_id='spark-related-things-title' %}
+    {% include related-sparks.html property_id=character.id property_name=character.name artifact_id=artifact.id heading_id='spark-related-sparks-title' %}
     <p class="return-link"><a href="{{ '/sparks/' | relative_url }}">← All Sparks</a></p>
   </article>
 </div>

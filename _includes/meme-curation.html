@@ -1,6 +1,6 @@
 {% assign character_edges = site.data.relationships | where: 'type', 'depicts' | where: 'target', include.property_id %}
 {% assign meme_assets = '' | split: '' %}
-{% for edge in character_edges %}{% assign asset = site.data.assets | where: 'id', edge.source | first %}{% if asset.role == 'approved-meme-panel' %}{% assign meme_assets = meme_assets | push: asset %}{% endif %}{% endfor %}
+{% for edge in character_edges %}{% assign asset = site.data.assets | where: 'id', edge.source | first %}{% assign asset_is_spark = false %}{% for artifact_edge in site.data.relationships %}{% if artifact_edge.type == 'uses_asset' and artifact_edge.target == asset.id %}{% assign linked_artifact = site.data.artifacts | where: 'id', artifact_edge.source | first %}{% if linked_artifact.form == 'meme' and linked_artifact.visibility == 'public' %}{% assign asset_is_spark = true %}{% endif %}{% endif %}{% endfor %}{% if asset.role == 'approved-meme-panel' and asset_is_spark == false %}{% assign meme_assets = meme_assets | push: asset %}{% endif %}{% endfor %}
 {% assign meme_assets = meme_assets | sort: 'placement_priority' %}
 {% assign featured = meme_assets | first %}
 {% assign featured_is_spark = false %}

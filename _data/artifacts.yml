@@ -33,3 +33,66 @@
   form: meme
   state: Final
   visibility: public
+- id: FS-ART-COCO-HEART-OF-STUDIO
+  type: Artifact
+  title: "Heart of the Studio"
+  slug: heart-of-the-studio
+  form: meme
+  state: Final
+  visibility: public
+- id: FS-ART-IZZY-POOR-DECISION
+  type: Artifact
+  title: "That Seems Like a Poor Decision."
+  slug: that-seems-like-a-poor-decision
+  form: meme
+  state: Final
+  visibility: public
+- id: FS-ART-IZZY-RUN-THIS-HOUSE
+  type: Artifact
+  title: "I’m Small, But I Run This House!"
+  slug: im-small-but-i-run-this-house
+  form: meme
+  state: Final
+  visibility: public
+- id: FS-ART-KIWI-TINY-KITTY-BIG-PLANS
+  type: Artifact
+  title: "Tiny Kitty, Big Plans."
+  slug: tiny-kitty-big-plans
+  form: meme
+  state: Final
+  visibility: public
+- id: FS-ART-KIWI-IF-IT-FITS-I-SITS
+  type: Artifact
+  title: "If It Fits… I Sits."
+  slug: if-it-fits-i-sits
+  form: meme
+  state: Final
+  visibility: public
+- id: FS-ART-FREYA-ROYAL-NAP
+  type: Artifact
+  title: "Do Not Disturb. (Royal Nap)"
+  slug: do-not-disturb-royal-nap
+  form: meme
+  state: Final
+  visibility: public
+- id: FS-ART-FREYA-FINE-YOU-MAY-PET-ME
+  type: Artifact
+  title: "Fine… You May Pet Me."
+  slug: fine-you-may-pet-me
+  form: meme
+  state: Final
+  visibility: public
+- id: FS-ART-LUCKY-CERTIFIED-GOOD-GIRL
+  type: Artifact
+  title: "Certified Good Girl."
+  slug: certified-good-girl
+  form: meme
+  state: Final
+  visibility: public
+- id: FS-ART-LUCKY-HARD-WORK-NAPPING-DONE
+  type: Artifact
+  title: "Hard Work… (Napping) Done."
+  slug: hard-work-napping-done
+  form: meme
+  state: Final
+  visibility: public

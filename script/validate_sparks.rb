@@ -18,7 +18,16 @@ expected = [
   { "id" => "FS-ART-IZZY-I-HAVE-CONCERNS", "title" => "I Have Concerns.", "slug" => "i-have-concerns", "property" => "FS-PROP-IZZY", "asset" => "FS-ASSET-IZZY-CONCERNS-MEME" },
   { "id" => "FS-ART-KIWI-RESEARCH-IN-PROGRESS", "title" => "Research in Progress", "slug" => "research-in-progress", "property" => "FS-PROP-KIWI", "asset" => "FS-ASSET-KIWI-RESEARCH-MEME" },
   { "id" => "FS-ART-FREYA-ROYAL-JUDGMENT-IN-PROGRESS", "title" => "Royal Judgment in Progress.", "slug" => "royal-judgment-in-progress", "property" => "FS-PROP-FREYA", "asset" => "FS-ASSET-FREYA-JUDGMENT-MEME" },
-  { "id" => "FS-ART-LUCKY-SNACKS-COULD-SOLVE-THIS", "title" => "Snacks Could Solve This.", "slug" => "snacks-could-solve-this", "property" => "FS-PROP-LUCKY", "asset" => "FS-ASSET-LUCKY-SNACKS-MEME" }
+  { "id" => "FS-ART-LUCKY-SNACKS-COULD-SOLVE-THIS", "title" => "Snacks Could Solve This.", "slug" => "snacks-could-solve-this", "property" => "FS-PROP-LUCKY", "asset" => "FS-ASSET-LUCKY-SNACKS-MEME" },
+  { "id" => "FS-ART-COCO-HEART-OF-STUDIO", "title" => "Heart of the Studio", "slug" => "heart-of-the-studio", "property" => "FS-PROP-COCO", "asset" => "FS-ASSET-COCO-HEART-MEME" },
+  { "id" => "FS-ART-IZZY-POOR-DECISION", "title" => "That Seems Like a Poor Decision.", "slug" => "that-seems-like-a-poor-decision", "property" => "FS-PROP-IZZY", "asset" => "FS-ASSET-IZZY-POOR-DECISION-MEME" },
+  { "id" => "FS-ART-IZZY-RUN-THIS-HOUSE", "title" => "I’m Small, But I Run This House!", "slug" => "im-small-but-i-run-this-house", "property" => "FS-PROP-IZZY", "asset" => "FS-ASSET-IZZY-RUN-HOUSE-MEME" },
+  { "id" => "FS-ART-KIWI-TINY-KITTY-BIG-PLANS", "title" => "Tiny Kitty, Big Plans.", "slug" => "tiny-kitty-big-plans", "property" => "FS-PROP-KIWI", "asset" => "FS-ASSET-KIWI-TINY-PLANS-MEME" },
+  { "id" => "FS-ART-KIWI-IF-IT-FITS-I-SITS", "title" => "If It Fits… I Sits.", "slug" => "if-it-fits-i-sits", "property" => "FS-PROP-KIWI", "asset" => "FS-ASSET-KIWI-FITS-MEME" },
+  { "id" => "FS-ART-FREYA-ROYAL-NAP", "title" => "Do Not Disturb. (Royal Nap)", "slug" => "do-not-disturb-royal-nap", "property" => "FS-PROP-FREYA", "asset" => "FS-ASSET-FREYA-ROYAL-NAP-MEME" },
+  { "id" => "FS-ART-FREYA-FINE-YOU-MAY-PET-ME", "title" => "Fine… You May Pet Me.", "slug" => "fine-you-may-pet-me", "property" => "FS-PROP-FREYA", "asset" => "FS-ASSET-FREYA-PET-MEME" },
+  { "id" => "FS-ART-LUCKY-CERTIFIED-GOOD-GIRL", "title" => "Certified Good Girl.", "slug" => "certified-good-girl", "property" => "FS-PROP-LUCKY", "asset" => "FS-ASSET-LUCKY-GOOD-GIRL-MEME" },
+  { "id" => "FS-ART-LUCKY-HARD-WORK-NAPPING-DONE", "title" => "Hard Work… (Napping) Done.", "slug" => "hard-work-napping-done", "property" => "FS-PROP-LUCKY", "asset" => "FS-ASSET-LUCKY-NAPPING-MEME" }
 ].freeze
 
 load_records = lambda do |name|
@@ -31,8 +40,9 @@ relationships = load_records.call("relationships")
 errors = []
 expected_ids = expected.map { |record| record["id"] }
 public_sparks = artifacts.select { |record| record["type"] == "Artifact" && record["form"] == "meme" && record["visibility"] == "public" }
-errors << "Expected exactly the five approved public meme Artifacts" unless public_sparks.map { |record| record["id"] }.sort == expected_ids.sort
+errors << "Expected one approved public meme Artifact for each of the 14 approved meme Assets" unless public_sparks.map { |record| record["id"] }.sort == expected_ids.sort
 errors << "Spark Artifact slugs must be unique" unless expected.map { |record| record["slug"] }.uniq.length == expected.length
+errors << "Every approved meme Asset must have one public Spark Artifact" unless expected.map { |record| record["asset"] }.sort == assets.select { |asset| asset.fetch("path", "").start_with?("/assets/images/memes/") }.map { |asset| asset["id"] }.sort
 
 manifest_path = File.join(root, "ForgeSpark_Studios_Canonical_Architecture_v1.0/24_Reference_Assets/ForgeSpark_Approved_Individual_Memes_v1.0/MEME_ASSET_MANIFEST.json")
 approved_assets = JSON.parse(File.read(manifest_path)).fetch("included_files")
@@ -57,7 +67,8 @@ if options[:site_dir]
   errors << "Missing public Sparks index" unless File.file?(index_path)
   if File.file?(index_path)
     index = Nokogiri::HTML(File.read(index_path))
-    errors << "Sparks index must contain five Artifact cards" unless index.css(".spark-card").length == expected.length
+    errors << "Sparks index must contain one Artifact card per approved work" unless index.css(".spark-card").length == expected.length
+    errors << "Sparks index must group works by the five Character Properties" unless index.css(".spark-character-group").length == 5
     expected.each do |fixture|
       errors << "Sparks index lacks #{fixture['slug']}" unless index.css("a[href='/sparks/#{fixture['slug']}/']").any?
     end
@@ -74,8 +85,26 @@ if options[:site_dir]
     errors << "/sparks/#{fixture['slug']}/: missing Sparks return link" unless doc.css("a[href='/sparks/']").any?
     related_things = doc.css(".related-things__list a").length
     errors << "/sparks/#{fixture['slug']}/: related Things do not match Artifact relationships" unless (fixture["id"] == "FS-ART-COCO-CHAWEINER-GRAPHIC" && related_things == 5) || (fixture["id"] != "FS-ART-COCO-CHAWEINER-GRAPHIC" && related_things.zero?)
+    expected_related_sparks = expected.count { |item| item["property"] == fixture["property"] } - 1
+    errors << "/sparks/#{fixture['slug']}/: same-Character Spark links are incomplete" unless doc.css(".related-sparks ul li").length == expected_related_sparks
+  end
+  %w[coco izzy kiwi freya lucky].each do |slug|
+    route = File.join(site, "characters", slug, "index.html")
+    next unless File.file?(route)
+    doc = Nokogiri::HTML(File.read(route))
+    property = properties.find { |record| record["slug"] == slug }
+    expected_character_sparks = expected.select { |record| record["property"] == property["id"] }
+    links = doc.css(".character-sparks a[href^='/sparks/']").map { |anchor| anchor["href"] }
+    expected_routes = expected_character_sparks.map { |record| "/sparks/#{record['slug']}/" }
+    errors << "/characters/#{slug}/: Spark links do not match Character relationships" unless links.sort == expected_routes.sort
+    spark_asset_paths = expected_character_sparks.map { |record| assets.find { |asset| asset["id"] == record["asset"] }["path"] }
+    errors << "/characters/#{slug}/: Spark artwork is duplicated on the Character page" if doc.css("img").any? { |image| spark_asset_paths.include?(image["src"]) }
+    expected_products = relationships.count do |edge|
+      edge["type"] == "commercialized_as" && expected_character_sparks.any? { |spark| edge["source"] == spark["id"] }
+    end
+    errors << "/characters/#{slug}/: Product links do not match Artifact relationships" unless doc.css(".related-things__list a").length == expected_products
   end
 end
 
 abort errors.uniq.join("\n") unless errors.empty?
-puts "Sparks valid: five public Artifacts, distinct approved Assets, Character relationships, and #{options[:site_dir] ? 'all public routes' : 'canonical data' } verified."
+puts "Sparks valid: 14 public Artifacts, distinct approved Assets, Character relationships, and #{options[:site_dir] ? 'all public routes' : 'canonical data' } verified."
