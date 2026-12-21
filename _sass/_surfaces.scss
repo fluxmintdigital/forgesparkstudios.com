@@ -159,6 +159,7 @@ body.mode-forge .not-found .button--outline { color: var(--white) !important; }
 .sparks-page { padding-bottom: 5rem; }
 .sparks-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 1rem; padding-block: 1rem 2rem; }
 .spark-card { min-width: 0; overflow: hidden; border: 1px solid #624783; border-top: 5px solid var(--spark-purple); border-radius: 0 0 var(--radius-lg) var(--radius-lg); background: #17151c; }
+.spark-card--text { min-height: 13rem; display: flex; align-items: center; }
 .spark-card__art { display: block; padding: .75rem; background: #f6f1e8; }
 .spark-card__art img { display: block; width: 100%; height: auto; }
 .spark-card__body { padding: 1rem 1.2rem 1.25rem; color: var(--white); }
@@ -189,9 +190,9 @@ body.mode-forge .not-found .button--outline { color: var(--white) !important; }
 .spark-detail__art figcaption { margin-top: .8rem; color: #e1dce9; font-size: .875rem; }
 .spark-detail__context { max-width: 62rem; margin-top: 2rem; padding: 1rem 1.25rem; border-left: 4px solid var(--lavender-flame); background: #19151f; }
 .spark-detail__context p:last-child { margin-bottom: 0; }
-.synthetic-disclosure, .fictional-disclosure { max-width: 62rem; margin: 1.5rem 0 1.25rem; padding: 1.1rem 1.3rem; border-left: 5px solid var(--spark-purple); border-radius: 0 var(--radius-md) var(--radius-md) 0; color: var(--forge-black); background: var(--parchment); }
-.synthetic-disclosure .eyebrow, .fictional-disclosure .eyebrow { margin-bottom: .35rem; color: #39126f; }
-.synthetic-disclosure p:last-child, .fictional-disclosure p:last-child { margin-bottom: 0; font-weight: 600; }
+.synthetic-disclosure, .fictional-disclosure, .interpretive-disclosure { max-width: 62rem; margin: 1.5rem 0 1.25rem; padding: 1.1rem 1.3rem; border-left: 5px solid var(--spark-purple); border-radius: 0 var(--radius-md) var(--radius-md) 0; color: var(--forge-black); background: var(--parchment); }
+.synthetic-disclosure .eyebrow, .fictional-disclosure .eyebrow, .interpretive-disclosure .eyebrow { margin-bottom: .35rem; color: #39126f; }
+.synthetic-disclosure p:last-child, .fictional-disclosure p:last-child, .interpretive-disclosure p:last-child { margin-bottom: 0; font-weight: 600; }
 .spark-detail__art-note { max-width: 62rem; margin: .7rem 0 0; color: #e1dce9; font-size: .9rem; }
 .spark-detail__body { max-width: 62rem; margin-top: 2.5rem; color: #f3eef8; }
 .spark-detail__body h2 { margin-top: 2.5rem; margin-bottom: .75rem; font-size: clamp(1.8rem, 4vw, 2.8rem); }

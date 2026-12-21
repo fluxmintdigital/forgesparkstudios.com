@@ -131,3 +131,24 @@
   form: what-if
   state: Final
   visibility: public
+- id: FS-ART-IZZY-THE-LOOK-BEFORE-THE-PROBLEM
+  type: Artifact
+  title: "The Problem Usually Starts Before Izzy Looks Concerned"
+  slug: the-problem-usually-starts-before-izzy-looks-concerned
+  form: sideways-observation
+  state: Final
+  visibility: public
+- id: FS-ART-KIWI-THE-BOX-IS-NOT-THE-POINT
+  type: Artifact
+  title: "The Box Is Not the Point"
+  slug: the-box-is-not-the-point
+  form: sideways-observation
+  state: Final
+  visibility: public
+- id: FS-ART-COCO-EVERY-CONVERSATION-HAS-AN-OPENING
+  type: Artifact
+  title: "Every Conversation Has an Opening"
+  slug: every-conversation-has-an-opening
+  form: sideways-observation
+  state: Final
+  visibility: public

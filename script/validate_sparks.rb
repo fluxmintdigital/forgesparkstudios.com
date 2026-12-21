@@ -34,6 +34,11 @@ concern_index = { "id" => "FS-ART-IZZY-CONCERN-INDEX", "title" => "What If Conce
 royal_approval = { "id" => "FS-ART-FREYA-ROYAL-APPROVAL-CERTIFICATION", "title" => "What If Royal Approval Required Certification?", "slug" => "what-if-royal-approval-required-certification", "property" => "FS-PROP-FREYA", "asset" => "FS-ASSET-FREYA-WEB-HERO" }.freeze
 snack_protocol = { "id" => "FS-ART-LUCKY-SNACK-TROUBLESHOOTING-PROTOCOL", "title" => "What If Snacks Were a Legitimate Troubleshooting Method?", "slug" => "what-if-snacks-were-a-legitimate-troubleshooting-method", "property" => "FS-PROP-LUCKY", "asset" => "FS-ASSET-LUCKY-WEB-HERO" }.freeze
 chaweiner_classification = { "id" => "FS-ART-COCO-CHAWEINER-DESIGN-CLASSIFICATION", "title" => "What If Chaweiner Were a Formal Design Classification?", "slug" => "what-if-chaweiner-were-a-formal-design-classification", "property" => "FS-PROP-COCO", "asset" => "FS-ASSET-COCO-WEB-HERO" }.freeze
+sideways_fixtures = [
+  { "id" => "FS-ART-IZZY-THE-LOOK-BEFORE-THE-PROBLEM", "title" => "The Problem Usually Starts Before Izzy Looks Concerned", "slug" => "the-problem-usually-starts-before-izzy-looks-concerned", "property" => "FS-PROP-IZZY", "asset" => "FS-ASSET-IZZY-WEB-HERO", "companion" => "FS-ART-IZZY-I-HAVE-CONCERNS", "disclosure" => "This is a creative interpretation of Izzy's approved concern and judgment lane, not a claim about an observed real event." },
+  { "id" => "FS-ART-KIWI-THE-BOX-IS-NOT-THE-POINT", "title" => "The Box Is Not the Point", "slug" => "the-box-is-not-the-point", "property" => "FS-PROP-KIWI", "asset" => "FS-ASSET-KIWI-WEB-HERO", "companion" => "FS-ART-KIWI-RESEARCH-IN-PROGRESS", "disclosure" => "This is a creative interpretation. It does not claim Kiwi behaved this way or make a factual claim about animal cognition." },
+  { "id" => "FS-ART-COCO-EVERY-CONVERSATION-HAS-AN-OPENING", "title" => "Every Conversation Has an Opening", "slug" => "every-conversation-has-an-opening", "property" => "FS-PROP-COCO", "asset" => "FS-ASSET-COCO-WEB-HERO", "companion" => "FS-ART-COCO-HEART-OF-STUDIO", "disclosure" => "This is a creative interpretation based on Coco's established self-promotional lane, not a claim about an actual observed conversation." }
+].freeze
 what_if_fixtures = [scenario, concern_index, royal_approval, snack_protocol, chaweiner_classification].freeze
 
 load_records = lambda do |name|
@@ -47,11 +52,14 @@ errors = []
 expected_ids = expected.map { |record| record["id"] }
 public_sparks = artifacts.select { |record| record["type"] == "Artifact" && record["form"] == "meme" && record["visibility"] == "public" }
 scenario_sparks = artifacts.select { |record| record["type"] == "Artifact" && record["form"] == "what-if" && record["visibility"] == "public" }
-all_sparks = public_sparks + scenario_sparks
-all_fixtures = expected + what_if_fixtures
+sideways_sparks = artifacts.select { |record| record["type"] == "Artifact" && record["form"] == "sideways-observation" && record["visibility"] == "public" }
+all_sparks = public_sparks + scenario_sparks + sideways_sparks
+all_fixtures = expected + what_if_fixtures + sideways_fixtures
 errors << "Expected one approved public meme Artifact for each of the 14 approved meme Assets" unless public_sparks.map { |record| record["id"] }.sort == expected_ids.sort
 errors << "Spark Artifact slugs must be unique" unless expected.map { |record| record["slug"] }.uniq.length == expected.length
 errors << "Expected exactly the Kiwi synthetic and Izzy fictional public What If? Artifacts" unless scenario_sparks.map { |record| record["id"] }.sort == what_if_fixtures.map { |record| record["id"] }.sort
+errors << "Expected exactly the three public Sideways Observation pilot Artifacts" unless sideways_sparks.map { |record| record["id"] }.sort == sideways_fixtures.map { |record| record["id"] }.sort
+errors << "Sideways Observation pilot slugs must be unique" unless sideways_fixtures.map { |record| record["slug"] }.uniq.length == sideways_fixtures.length
 errors << "All public Spark slugs must be unique" unless all_sparks.map { |record| record["slug"] }.uniq.length == all_sparks.length
 errors << "Every approved meme Asset must have one public Spark Artifact" unless expected.map { |record| record["asset"] }.sort == assets.select { |asset| asset.fetch("path", "").start_with?("/assets/images/memes/") }.map { |asset| asset["id"] }.sort
 
@@ -131,6 +139,23 @@ if chaweiner_artifact
   errors << "Chaweiner Products must remain attached only to their canonical source Artifact" if relationships.any? { |edge| edge["source"] == chaweiner_classification["id"] && edge["type"] == "commercialized_as" }
 end
 
+sideways_fixtures.each do |fixture|
+  artifact = artifacts.find { |record| record["id"] == fixture["id"] }
+  unless artifact
+    errors << "Missing Sideways Observation Artifact #{fixture['id']}"
+    next
+  end
+  errors << "#{fixture['id']}: form, title, slug, Final state, or public visibility is invalid" unless artifact.values_at("title", "slug", "form", "state", "visibility") == [fixture["title"], fixture["slug"], "sideways-observation", "Final", "public"]
+  property_edges = relationships.select { |edge| edge["source"] == fixture["id"] && edge["type"] == "belongs_to_property" }
+  errors << "#{fixture['id']}: Character Property relationship is missing or invalid" unless property_edges.length == 1 && property_edges.first["target"] == fixture["property"] && properties.any? { |property| property["id"] == fixture["property"] && property["type"] == "Character" }
+  asset_edges = relationships.select { |edge| edge["source"] == fixture["id"] && edge["type"] == "uses_asset" }
+  asset = assets.find { |record| record["id"] == fixture["asset"] }
+  errors << "#{fixture['id']}: approved Character Asset relationship is missing or invalid" unless asset_edges.length == 1 && asset_edges.first["target"] == fixture["asset"] && asset && asset["role"] == "approved-website-character-presentation" && File.file?(File.join(root, asset.fetch("path").delete_prefix("/")))
+  companion_edges = relationships.select { |edge| edge["source"] == fixture["id"] && edge["type"] == "companion_to" }
+  errors << "#{fixture['id']}: companion relationship is missing or invalid" unless companion_edges.length == 1 && companion_edges.first["target"] == fixture["companion"]
+  errors << "#{fixture['id']}: Products must remain attached to their existing canonical Artifact" if relationships.any? { |edge| edge["source"] == fixture["id"] && edge["type"] == "commercialized_as" }
+end
+
 if options[:site_dir]
   site = options[:site_dir]
   index_path = File.join(site, "sparks/index.html")
@@ -139,6 +164,7 @@ if options[:site_dir]
     index = Nokogiri::HTML(File.read(index_path))
     errors << "Sparks index must contain one Artifact card per qualified public work" unless index.css(".spark-card").length == all_fixtures.length
     errors << "Sparks index must group works by the five Character Properties" unless index.css(".spark-character-group").length == 5
+    errors << "Sparks index must contain three Sideways Observation cards" unless index.css(".spark-card__form").count { |label| label.text.strip == "Sideways Observation" } == sideways_fixtures.length
     expected.each do |fixture|
       errors << "Sparks index lacks #{fixture['slug']}" unless index.css("a[href='/sparks/#{fixture['slug']}/']").any?
     end
@@ -243,6 +269,22 @@ if options[:site_dir]
     errors << "Chaweiner Design Classification companion Artifact link is missing" unless doc.css(".artifact-companions a[href='/sparks/will-someone-ask-me-about-my-chaweiner/']").any?
     errors << "Chaweiner Design Classification must not acquire Product links" unless doc.css(".related-things__list a").empty?
   end
+  sideways_fixtures.each do |fixture|
+    route = File.join(site, "sparks", fixture["slug"], "index.html")
+    unless File.file?(route)
+      errors << "Missing Sideways Observation route /sparks/#{fixture['slug']}/"
+      next
+    end
+    doc = Nokogiri::HTML(File.read(route))
+    text = doc.text.gsub(/\s+/, " ").strip
+    disclosure = doc.at_css(".interpretive-disclosure")
+    errors << "/sparks/#{fixture['slug']}/: title, image, or Character context is missing" unless doc.css("h1").one? && doc.at_css("h1").text.strip == fixture["title"] && doc.css(".spark-detail__art img[src]").any? && doc.css(".spark-detail__byline a[href^='/characters/']").any?
+    errors << "/sparks/#{fixture['slug']}/: interpretive disclosure is missing or not prominent" unless disclosure && disclosure.at_css(".eyebrow")&.text&.strip == "Interpretive Character piece" && doc.at_css(".spark-detail__heading")&.next_element == disclosure && disclosure.next_element&.name == "figure"
+    errors << "/sparks/#{fixture['slug']}/: interpretive disclosure does not match the approved framing" unless disclosure && disclosure.text.gsub(/\s+/, " ").include?(fixture["disclosure"])
+    errors << "/sparks/#{fixture['slug']}/: companion link is missing" unless doc.css(".artifact-companions a[href='/sparks/#{artifacts.find { |item| item['id'] == fixture['companion'] }&.dig('slug')}/']").any?
+    errors << "/sparks/#{fixture['slug']}/: unsupported Product links appeared" unless doc.css(".related-things__list a").empty?
+    errors << "/sparks/#{fixture['slug']}/: unsupported documentary claim appeared" if text.match?(/(?:I )?(?:observed|witnessed|recorded) (?:Izzy|Kiwi|Coco)|(?:Izzy|Kiwi|Coco) actually did/i)
+  end
   errors << "Experiments route was created for the synthetic scenario" if File.file?(File.join(site, "experiments/index.html"))
   %w[coco izzy kiwi freya lucky].each do |slug|
     route = File.join(site, "characters", slug, "index.html")
@@ -266,4 +308,4 @@ if options[:site_dir]
 end
 
 abort errors.uniq.join("\n") unless errors.empty?
-puts "Sparks valid: 14 approved meme Artifacts and five What If? Artifacts, Character/Asset relationships, and #{options[:site_dir] ? 'all public routes' : 'canonical data'} verified."
+puts "Sparks valid: 14 approved meme Artifacts, five What If? Artifacts, and three Sideways Observation Artifacts, Character/Asset relationships, and #{options[:site_dir] ? 'all public routes' : 'canonical data'} verified."
