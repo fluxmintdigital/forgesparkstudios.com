@@ -33,7 +33,8 @@ scenario = { "id" => "FS-ART-KIWI-WHAT-WOULD-KIWI-INVESTIGATE-FIRST", "title" =>
 concern_index = { "id" => "FS-ART-IZZY-CONCERN-INDEX", "title" => "What If Concern Were a Measurement System?", "slug" => "what-if-concern-were-a-measurement-system", "property" => "FS-PROP-IZZY", "asset" => "FS-ASSET-IZZY-WEB-HERO" }.freeze
 royal_approval = { "id" => "FS-ART-FREYA-ROYAL-APPROVAL-CERTIFICATION", "title" => "What If Royal Approval Required Certification?", "slug" => "what-if-royal-approval-required-certification", "property" => "FS-PROP-FREYA", "asset" => "FS-ASSET-FREYA-WEB-HERO" }.freeze
 snack_protocol = { "id" => "FS-ART-LUCKY-SNACK-TROUBLESHOOTING-PROTOCOL", "title" => "What If Snacks Were a Legitimate Troubleshooting Method?", "slug" => "what-if-snacks-were-a-legitimate-troubleshooting-method", "property" => "FS-PROP-LUCKY", "asset" => "FS-ASSET-LUCKY-WEB-HERO" }.freeze
-what_if_fixtures = [scenario, concern_index, royal_approval, snack_protocol].freeze
+chaweiner_classification = { "id" => "FS-ART-COCO-CHAWEINER-DESIGN-CLASSIFICATION", "title" => "What If Chaweiner Were a Formal Design Classification?", "slug" => "what-if-chaweiner-were-a-formal-design-classification", "property" => "FS-PROP-COCO", "asset" => "FS-ASSET-COCO-WEB-HERO" }.freeze
+what_if_fixtures = [scenario, concern_index, royal_approval, snack_protocol, chaweiner_classification].freeze
 
 load_records = lambda do |name|
   YAML.safe_load_file(File.join(options[:data_dir], "#{name}.yml"), permitted_classes: [], aliases: false)
@@ -117,6 +118,19 @@ if snack_artifact
   errors << "Snack-Based Troubleshooting Protocol companion relationship must point to Snacks Could Solve This" unless companion_edges.length == 1 && companion_edges.first["target"] == "FS-ART-LUCKY-SNACKS-COULD-SOLVE-THIS"
 end
 
+chaweiner_artifact = artifacts.find { |record| record["id"] == chaweiner_classification["id"] }
+if chaweiner_artifact
+  errors << "Chaweiner Design Classification Artifact identity, form, lifecycle, or visibility is invalid" unless chaweiner_artifact.values_at("title", "slug", "form", "state", "visibility") == [chaweiner_classification["title"], chaweiner_classification["slug"], "what-if", "Final", "public"]
+  property_edges = relationships.select { |edge| edge["source"] == chaweiner_classification["id"] && edge["type"] == "belongs_to_property" }
+  errors << "Chaweiner Design Classification must belong to the existing Coco Character Property" unless property_edges.length == 1 && property_edges.first["target"] == chaweiner_classification["property"] && properties.any? { |property| property["id"] == chaweiner_classification["property"] && property["type"] == "Character" }
+  asset_edges = relationships.select { |edge| edge["source"] == chaweiner_classification["id"] && edge["type"] == "uses_asset" }
+  classification_asset = assets.find { |asset| asset["id"] == chaweiner_classification["asset"] }
+  errors << "Chaweiner Design Classification must use the approved Coco website Character Asset" unless asset_edges.length == 1 && asset_edges.first["target"] == chaweiner_classification["asset"] && classification_asset && classification_asset["role"] == "approved-website-character-presentation" && File.file?(File.join(root, classification_asset.fetch("path").delete_prefix("/")))
+  companion_edges = relationships.select { |edge| edge["source"] == chaweiner_classification["id"] && edge["type"] == "companion_to" }
+  errors << "Chaweiner Design Classification companion relationship must point to the existing Chaweiner Artifact" unless companion_edges.length == 1 && companion_edges.first["target"] == "FS-ART-COCO-CHAWEINER-GRAPHIC"
+  errors << "Chaweiner Products must remain attached only to their canonical source Artifact" if relationships.any? { |edge| edge["source"] == chaweiner_classification["id"] && edge["type"] == "commercialized_as" }
+end
+
 if options[:site_dir]
   site = options[:site_dir]
   index_path = File.join(site, "sparks/index.html")
@@ -137,6 +151,8 @@ if options[:site_dir]
     errors << "Royal Approval Certification is not grouped with Freya's related Sparks" unless freya_group && freya_group.css("a[href='/sparks/#{royal_approval['slug']}/']").any? && freya_group.css(".spark-card__form").any? { |label| label.text.include?("Fictional framework") }
     lucky_group = index.css(".spark-character-group").find { |group| group.at_css("#spark-group-lucky") }
     errors << "Snack-Based Troubleshooting Protocol is not grouped with Lucky's related Sparks" unless lucky_group && lucky_group.css("a[href='/sparks/#{snack_protocol['slug']}/']").any? && lucky_group.css(".spark-card__form").any? { |label| label.text.include?("Fictional framework") }
+    coco_group = index.css(".spark-character-group").find { |group| group.at_css("#spark-group-coco") }
+    errors << "Chaweiner Design Classification is not grouped with Coco's related Sparks" unless coco_group && coco_group.css("a[href='/sparks/#{chaweiner_classification['slug']}/']").any? && coco_group.css(".spark-card__form").any? { |label| label.text.include?("Fictional framework") }
   end
   all_fixtures.each do |fixture|
     route = File.join(site, "sparks", fixture["slug"], "index.html")
@@ -212,6 +228,21 @@ if options[:site_dir]
     errors << "Snack-Based Troubleshooting Protocol companion Artifact link is missing" unless doc.css(".artifact-companions a[href='/sparks/snacks-could-solve-this/']").any?
     errors << "Snack-Based Troubleshooting Protocol must not fabricate Product links" unless doc.css(".related-things__list a").empty?
   end
+  chaweiner_route = File.join(site, "sparks", chaweiner_classification["slug"], "index.html")
+  if File.file?(chaweiner_route)
+    doc = Nokogiri::HTML(File.read(chaweiner_route))
+    text = doc.text.gsub(/\s+/, " ").strip
+    disclosure = doc.at_css(".fictional-disclosure")
+    required_disclosure = "The Chaweiner Design Classification is a humorous ForgeSpark concept. It is not a recognized breed, veterinary, genetic, breeding, or kennel-club standard."
+    errors << "Chaweiner Design Classification fictional disclosure is missing or unclear" unless disclosure && disclosure.at_css(".eyebrow")&.text&.strip == "Fictional framework" && disclosure.text.gsub(/\s+/, " ").include?(required_disclosure)
+    errors << "Chaweiner Design Classification disclosure must appear before its artwork" unless disclosure && doc.at_css(".spark-detail__heading")&.next_element == disclosure && disclosure.next_element&.name == "figure"
+    required_content = ["CD-01 — Chaweiner", "Overall length", "Vertical economy", "Ear architecture", "Facial expression", "Confidence-to-mass ratio", "CD-01A", "CD-01B", "CD-01C", "Companion Mode", "Snack Detection Mode", "Lap Compatibility", "Surveillance Mode", "Nonconforming configurations", "Worked evaluation — Coco", "The standard was built around him", "Reality first. Terminology afterward.", "What we can claim"]
+    errors << "Chaweiner Design Classification content is incomplete" unless required_content.all? { |phrase| text.include?(phrase) }
+    positive_claim_text = text.split(/(?<=[.!?])\s+/).reject { |sentence| sentence.match?(/cannot claim|not a recognized|not a veterinary|not an engineering/i) }.join(" ")
+    errors << "Chaweiner Design Classification must not claim recognized breed or veterinary authority" if positive_claim_text.match?(/Chaweiner is (?:an )?officially recognized breed|this (?:is|constitutes) a veterinary standard|the classification has veterinary (?:or genetic )?validity/i)
+    errors << "Chaweiner Design Classification companion Artifact link is missing" unless doc.css(".artifact-companions a[href='/sparks/will-someone-ask-me-about-my-chaweiner/']").any?
+    errors << "Chaweiner Design Classification must not acquire Product links" unless doc.css(".related-things__list a").empty?
+  end
   errors << "Experiments route was created for the synthetic scenario" if File.file?(File.join(site, "experiments/index.html"))
   %w[coco izzy kiwi freya lucky].each do |slug|
     route = File.join(site, "characters", slug, "index.html")
@@ -235,4 +266,4 @@ if options[:site_dir]
 end
 
 abort errors.uniq.join("\n") unless errors.empty?
-puts "Sparks valid: 14 approved meme Artifacts and four What If? Artifacts, Character/Asset relationships, and #{options[:site_dir] ? 'all public routes' : 'canonical data'} verified."
+puts "Sparks valid: 14 approved meme Artifacts and five What If? Artifacts, Character/Asset relationships, and #{options[:site_dir] ? 'all public routes' : 'canonical data'} verified."
