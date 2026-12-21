@@ -1,6 +1,8 @@
 brand_name: ForgeSpark Studios
 tagline: We make things worth passing around.
 navigation:
+  - label: Sparks
+    url: /sparks/
   - label: Things
     url: /things/
   - label: Characters

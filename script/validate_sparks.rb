@@ -1,0 +1,81 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+require "json"
+require "nokogiri"
+require "optparse"
+require "yaml"
+
+root = File.expand_path("..", __dir__)
+options = { data_dir: File.join(root, "_data"), site_dir: nil }
+OptionParser.new do |parser|
+  parser.on("--data-dir PATH") { |path| options[:data_dir] = path }
+  parser.on("--site-dir PATH") { |path| options[:site_dir] = path }
+end.parse!
+
+expected = [
+  { "id" => "FS-ART-COCO-CHAWEINER-GRAPHIC", "title" => "Will Someone Ask Me About My Chaweiner?!", "slug" => "will-someone-ask-me-about-my-chaweiner", "property" => "FS-PROP-COCO", "asset" => "FS-ASSET-COCO-CHAWEINER-MEME" },
+  { "id" => "FS-ART-IZZY-I-HAVE-CONCERNS", "title" => "I Have Concerns.", "slug" => "i-have-concerns", "property" => "FS-PROP-IZZY", "asset" => "FS-ASSET-IZZY-CONCERNS-MEME" },
+  { "id" => "FS-ART-KIWI-RESEARCH-IN-PROGRESS", "title" => "Research in Progress", "slug" => "research-in-progress", "property" => "FS-PROP-KIWI", "asset" => "FS-ASSET-KIWI-RESEARCH-MEME" },
+  { "id" => "FS-ART-FREYA-ROYAL-JUDGMENT-IN-PROGRESS", "title" => "Royal Judgment in Progress.", "slug" => "royal-judgment-in-progress", "property" => "FS-PROP-FREYA", "asset" => "FS-ASSET-FREYA-JUDGMENT-MEME" },
+  { "id" => "FS-ART-LUCKY-SNACKS-COULD-SOLVE-THIS", "title" => "Snacks Could Solve This.", "slug" => "snacks-could-solve-this", "property" => "FS-PROP-LUCKY", "asset" => "FS-ASSET-LUCKY-SNACKS-MEME" }
+].freeze
+
+load_records = lambda do |name|
+  YAML.safe_load_file(File.join(options[:data_dir], "#{name}.yml"), permitted_classes: [], aliases: false)
+end
+artifacts = load_records.call("artifacts")
+assets = load_records.call("assets")
+properties = load_records.call("properties")
+relationships = load_records.call("relationships")
+errors = []
+expected_ids = expected.map { |record| record["id"] }
+public_sparks = artifacts.select { |record| record["type"] == "Artifact" && record["form"] == "meme" && record["visibility"] == "public" }
+errors << "Expected exactly the five approved public meme Artifacts" unless public_sparks.map { |record| record["id"] }.sort == expected_ids.sort
+errors << "Spark Artifact slugs must be unique" unless expected.map { |record| record["slug"] }.uniq.length == expected.length
+
+manifest_path = File.join(root, "ForgeSpark_Studios_Canonical_Architecture_v1.0/24_Reference_Assets/ForgeSpark_Approved_Individual_Memes_v1.0/MEME_ASSET_MANIFEST.json")
+approved_assets = JSON.parse(File.read(manifest_path)).fetch("included_files")
+expected.each do |fixture|
+  artifact = artifacts.find { |record| record["id"] == fixture["id"] }
+  unless artifact
+    errors << "Missing Artifact #{fixture['id']}"
+    next
+  end
+  errors << "#{fixture['id']}: title, slug, form, Final state, or public visibility is invalid" unless artifact.values_at("title", "slug", "form", "state", "visibility") == [fixture["title"], fixture["slug"], "meme", "Final", "public"]
+  property_edges = relationships.select { |edge| edge["source"] == fixture["id"] && edge["type"] == "belongs_to_property" }
+  errors << "#{fixture['id']}: expected one correct Character Property relationship" unless property_edges.length == 1 && property_edges.first["target"] == fixture["property"] && properties.any? { |property| property["id"] == fixture["property"] && property["type"] == "Character" }
+  asset_edges = relationships.select { |edge| edge["source"] == fixture["id"] && edge["type"] == "uses_asset" }
+  asset = assets.find { |record| record["id"] == fixture["asset"] }
+  errors << "#{fixture['id']}: expected one correct approved Asset relationship" unless asset_edges.length == 1 && asset_edges.first["target"] == fixture["asset"] && asset && approved_assets.include?(File.basename(asset.fetch("path", "")))
+  errors << "#{fixture['id']}: approved Asset file is missing" if asset && !File.file?(File.join(root, asset.fetch("path").delete_prefix("/")))
+end
+
+if options[:site_dir]
+  site = options[:site_dir]
+  index_path = File.join(site, "sparks/index.html")
+  errors << "Missing public Sparks index" unless File.file?(index_path)
+  if File.file?(index_path)
+    index = Nokogiri::HTML(File.read(index_path))
+    errors << "Sparks index must contain five Artifact cards" unless index.css(".spark-card").length == expected.length
+    expected.each do |fixture|
+      errors << "Sparks index lacks #{fixture['slug']}" unless index.css("a[href='/sparks/#{fixture['slug']}/']").any?
+    end
+  end
+  expected.each do |fixture|
+    route = File.join(site, "sparks", fixture["slug"], "index.html")
+    unless File.file?(route)
+      errors << "Missing Spark detail route /sparks/#{fixture['slug']}/"
+      next
+    end
+    doc = Nokogiri::HTML(File.read(route))
+    errors << "/sparks/#{fixture['slug']}/: title or approved image is missing" unless doc.css("h1").one? && doc.at_css("h1").text.strip == fixture["title"] && doc.css(".spark-detail__art img[src]").any?
+    errors << "/sparks/#{fixture['slug']}/: missing Character relationship link" unless doc.css("a[href^='/characters/']").any?
+    errors << "/sparks/#{fixture['slug']}/: missing Sparks return link" unless doc.css("a[href='/sparks/']").any?
+    related_things = doc.css(".related-things__list a").length
+    errors << "/sparks/#{fixture['slug']}/: related Things do not match Artifact relationships" unless (fixture["id"] == "FS-ART-COCO-CHAWEINER-GRAPHIC" && related_things == 5) || (fixture["id"] != "FS-ART-COCO-CHAWEINER-GRAPHIC" && related_things.zero?)
+  end
+end
+
+abort errors.uniq.join("\n") unless errors.empty?
+puts "Sparks valid: five public Artifacts, distinct approved Assets, Character relationships, and #{options[:site_dir] ? 'all public routes' : 'canonical data' } verified."

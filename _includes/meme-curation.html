@@ -2,8 +2,11 @@
 {% assign meme_assets = '' | split: '' %}
 {% for edge in character_edges %}{% assign asset = site.data.assets | where: 'id', edge.source | first %}{% if asset.role == 'approved-meme-panel' %}{% assign meme_assets = meme_assets | push: asset %}{% endif %}{% endfor %}
 {% assign meme_assets = meme_assets | sort: 'placement_priority' %}
-{% if include.position == 'feature' and meme_assets.size > 0 %}
-<section class="meme-feature section-wrap" aria-labelledby="meme-feature-{{ include.property_id | slugify }}"><div class="meme-feature__copy"><p class="eyebrow">Approved meme</p><h2 id="meme-feature-{{ include.property_id | slugify }}">A signal from {{ include.character_name }}</h2></div><div class="meme-feature__art">{% assign featured = meme_assets | first %}{% include meme-card.html asset_id=featured.id size='featured' %}</div></section>
+{% assign featured = meme_assets | first %}
+{% assign featured_is_spark = false %}
+{% for edge in site.data.relationships %}{% if edge.type == 'uses_asset' and edge.target == featured.id %}{% assign linked_artifact = site.data.artifacts | where: 'id', edge.source | first %}{% if linked_artifact.form == 'meme' and linked_artifact.visibility == 'public' %}{% assign featured_is_spark = true %}{% endif %}{% endif %}{% endfor %}
+{% if include.position == 'feature' and meme_assets.size > 0 and featured_is_spark == false %}
+<section class="meme-feature section-wrap" aria-labelledby="meme-feature-{{ include.property_id | slugify }}"><div class="meme-feature__copy"><p class="eyebrow">Approved meme</p><h2 id="meme-feature-{{ include.property_id | slugify }}">A signal from {{ include.character_name }}</h2></div><div class="meme-feature__art">{% include meme-card.html asset_id=featured.id size='featured' %}</div></section>
 {% elsif include.position == 'secondary' and meme_assets.size > 1 %}
 <section class="meme-secondary section-wrap" aria-labelledby="meme-secondary-{{ include.property_id | slugify }}"><div class="section-heading"><p class="eyebrow">More approved work</p><h2 id="meme-secondary-{{ include.property_id | slugify }}">Other sides of {{ include.character_name }}</h2></div><div class="meme-secondary__grid">{% for meme in meme_assets offset:1 limit:2 %}{% include meme-card.html asset_id=meme.id size='compact' %}{% endfor %}</div></section>
 {% endif %}

@@ -1,0 +1,11 @@
+{% assign artifact = include.artifact %}
+{% assign asset_edge = site.data.relationships | where: 'source', artifact.id | where: 'type', 'uses_asset' | first %}
+{% assign asset = site.data.assets | where: 'id', asset_edge.target | first %}
+{% assign property_edge = site.data.relationships | where: 'source', artifact.id | where: 'type', 'belongs_to_property' | first %}
+{% assign character = site.data.properties | where: 'id', property_edge.target | first %}
+{% if artifact and asset and character %}
+<article class="spark-card">
+  <a class="spark-card__art" href="{{ '/sparks/' | append: artifact.slug | append: '/' | relative_url }}" aria-label="View Spark: {{ artifact.title }}"><img src="{{ asset.path | relative_url }}" data-asset-id="{{ asset.id }}" width="{{ asset.width }}" height="{{ asset.height }}" alt="" loading="lazy"></a>
+  <div class="spark-card__body"><p class="eyebrow">Artifact · {{ character.name }}</p><h2><a href="{{ '/sparks/' | append: artifact.slug | append: '/' | relative_url }}">{{ artifact.title }}</a></h2><p>Featuring <a href="{{ '/characters/' | append: character.slug | append: '/' | relative_url }}">{{ character.name }}</a></p></div>
+</article>
+{% endif %}

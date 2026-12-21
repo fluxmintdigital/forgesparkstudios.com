@@ -1,0 +1,18 @@
+---
+layout: default
+---
+{% assign artifact = site.data.artifacts | where: 'id', page.artifact_id | first %}
+{% assign asset_edge = site.data.relationships | where: 'source', artifact.id | where: 'type', 'uses_asset' | first %}
+{% assign asset = site.data.assets | where: 'id', asset_edge.target | first %}
+{% assign property_edge = site.data.relationships | where: 'source', artifact.id | where: 'type', 'belongs_to_property' | first %}
+{% assign character = site.data.properties | where: 'id', property_edge.target | first %}
+<div class="spark-detail">
+  {% include breadcrumbs.html section_label='Sparks' section_url='/sparks/' current_label=artifact.title %}
+  <article class="spark-detail__content section-wrap">
+    <header class="spark-detail__heading"><p class="eyebrow">Artifact · Approved creative work</p><h1>{{ artifact.title }}</h1><p class="spark-detail__byline">Connected to <a href="{{ '/characters/' | append: character.slug | append: '/' | relative_url }}">{{ character.name }}</a></p></header>
+    {% if asset %}<figure class="spark-detail__art"><img src="{{ asset.path | relative_url }}" data-asset-id="{{ asset.id }}" width="{{ asset.width }}" height="{{ asset.height }}" alt="{{ asset.alt_text | escape }}" fetchpriority="high"><figcaption>Approved Asset representing this Artifact.</figcaption></figure>{% endif %}
+    <div class="spark-detail__context"><p class="eyebrow">Relationship</p><p>This Artifact belongs to <a href="{{ '/characters/' | append: character.slug | append: '/' | relative_url }}">{{ character.name }}</a>.</p></div>
+    {% include related-things.html artifact_id=artifact.id heading_id='spark-related-things-title' %}
+    <p class="return-link"><a href="{{ '/sparks/' | relative_url }}">← All Sparks</a></p>
+  </article>
+</div>

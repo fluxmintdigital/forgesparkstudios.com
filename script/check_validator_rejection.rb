@@ -9,6 +9,7 @@ require "yaml"
 
 root = File.expand_path("..", __dir__)
 validator = File.join(__dir__, "validate_foundation.rb")
+sparks_validator = File.join(__dir__, "validate_sparks.rb")
 names = %w[properties artifacts products offers assets channels manifestations relationships]
 cases = {
   "unknown relationship vocabulary" => lambda { |d|
@@ -40,5 +41,27 @@ Dir.mktmpdir("forgespark-validator-") do |tmp|
     _out, _err, status = Open3.capture3(RbConfig.ruby, validator, "--data-dir", dir, "--cname", File.join(root, "CNAME"))
     abort "Validator accepted malformed fixture: #{label}" if status.success?
     puts "Rejected malformed fixture: #{label}"
+  end
+
+  spark_cases = {
+    "duplicate Spark slug" => lambda { |d|
+      rows = YAML.safe_load_file(File.join(d, "artifacts.yml"))
+      rows.find { |r| r["id"] == "FS-ART-IZZY-I-HAVE-CONCERNS" }["slug"] = "will-someone-ask-me-about-my-chaweiner"
+      File.write(File.join(d, "artifacts.yml"), rows.to_yaml)
+    },
+    "Spark Artifact uses the wrong approved Asset" => lambda { |d|
+      rows = YAML.safe_load_file(File.join(d, "relationships.yml"))
+      rows.find { |r| r["source"] == "FS-ART-IZZY-I-HAVE-CONCERNS" && r["type"] == "uses_asset" }["target"] = "FS-ASSET-IZZY-RUN-HOUSE-MEME"
+      File.write(File.join(d, "relationships.yml"), rows.to_yaml)
+    }
+  }
+  spark_cases.each do |label, mutate|
+    dir = File.join(tmp, "spark-#{label.gsub(/[^a-z0-9]+/i, '-').downcase}")
+    FileUtils.mkdir_p(dir)
+    names.each { |name| FileUtils.cp(File.join(root, "_data/#{name}.yml"), dir) }
+    mutate.call(dir)
+    _out, _err, status = Open3.capture3(RbConfig.ruby, sparks_validator, "--data-dir", dir)
+    abort "Sparks validator accepted malformed fixture: #{label}" if status.success?
+    puts "Rejected malformed Spark fixture: #{label}"
   end
 end

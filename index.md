@@ -28,6 +28,7 @@ page_class: home
   <section class="home-explore section-wrap" aria-label="Explore ForgeSpark">
     <a class="explore-card explore-card--light" href="{{ '/characters/' | relative_url }}"><span class="eyebrow">Properties</span><h2>Characters</h2><p>Coco, Izzy, Kiwi, Freya, and Lucky.</p><span class="card-arrow">Meet them <span aria-hidden="true">↗</span></span></a>
     <a class="explore-card explore-card--accent" href="{{ '/things/' | relative_url }}"><span class="eyebrow">Canonical Products</span><h2>Things</h2><p>Explore the Product identities and their current recorded states.</p><span class="card-arrow">See Things <span aria-hidden="true">↗</span></span></a>
+    <a class="explore-card explore-card--quiet" href="{{ '/sparks/' | relative_url }}"><span class="eyebrow">Creative work</span><h2>Sparks</h2><p>Explore approved Artifact works connected to the Characters.</p><span class="card-arrow">Explore Sparks <span aria-hidden="true">↗</span></span></a>
     <a class="explore-card explore-card--quiet" href="{{ '/studio/' | relative_url }}"><span class="eyebrow">The Studio</span><h2>Studio</h2><p>What ForgeSpark is and how it approaches the work.</p><span class="card-arrow">About ForgeSpark <span aria-hidden="true">↗</span></span></a>
   </section>
 </div>

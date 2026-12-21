@@ -14,7 +14,7 @@ layout: default
   {% include meme-curation.html position='feature' property_id=character.id character_name=character.name %}
   {% for edge in property_edges %}{% assign artifact = site.data.artifacts | where: 'id', edge.source | first %}{% if artifact %}
   <section class="related-work section-wrap" aria-labelledby="related-work-title"><div class="section-heading"><p class="eyebrow">From this Property</p><h2 id="related-work-title">Related work</h2></div>
-    {% include artifact-feature.html artifact_id=artifact.id %}
+    {% if artifact.form == 'meme' and artifact.slug %}<p class="character-spark-link"><span>Approved creative work</span><a class="button button--outline" href="{{ '/sparks/' | append: artifact.slug | append: '/' | relative_url }}">See {{ artifact.title }}</a></p>{% else %}{% include artifact-feature.html artifact_id=artifact.id %}{% endif %}
     {% include related-things.html artifact_id=artifact.id heading_id='character-related-things-title' %}
   </section>{% endif %}{% endfor %}
   {% include meme-curation.html position='secondary' property_id=character.id character_name=character.name %}

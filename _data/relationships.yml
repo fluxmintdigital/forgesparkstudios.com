@@ -2,6 +2,38 @@
   source: FS-ART-COCO-CHAWEINER-GRAPHIC
   type: belongs_to_property
   target: FS-PROP-COCO
+- id: FS-REL-ART-IZZY-CONCERNS-PROPERTY
+  source: FS-ART-IZZY-I-HAVE-CONCERNS
+  type: belongs_to_property
+  target: FS-PROP-IZZY
+- id: FS-REL-ART-IZZY-CONCERNS-ASSET
+  source: FS-ART-IZZY-I-HAVE-CONCERNS
+  type: uses_asset
+  target: FS-ASSET-IZZY-CONCERNS-MEME
+- id: FS-REL-ART-KIWI-RESEARCH-PROPERTY
+  source: FS-ART-KIWI-RESEARCH-IN-PROGRESS
+  type: belongs_to_property
+  target: FS-PROP-KIWI
+- id: FS-REL-ART-KIWI-RESEARCH-ASSET
+  source: FS-ART-KIWI-RESEARCH-IN-PROGRESS
+  type: uses_asset
+  target: FS-ASSET-KIWI-RESEARCH-MEME
+- id: FS-REL-ART-FREYA-JUDGMENT-PROPERTY
+  source: FS-ART-FREYA-ROYAL-JUDGMENT-IN-PROGRESS
+  type: belongs_to_property
+  target: FS-PROP-FREYA
+- id: FS-REL-ART-FREYA-JUDGMENT-ASSET
+  source: FS-ART-FREYA-ROYAL-JUDGMENT-IN-PROGRESS
+  type: uses_asset
+  target: FS-ASSET-FREYA-JUDGMENT-MEME
+- id: FS-REL-ART-LUCKY-SNACKS-PROPERTY
+  source: FS-ART-LUCKY-SNACKS-COULD-SOLVE-THIS
+  type: belongs_to_property
+  target: FS-PROP-LUCKY
+- id: FS-REL-ART-LUCKY-SNACKS-ASSET
+  source: FS-ART-LUCKY-SNACKS-COULD-SOLVE-THIS
+  type: uses_asset
+  target: FS-ASSET-LUCKY-SNACKS-MEME
 - id: FS-REL-COCO-CHAWEINER-ARTWORK
   source: FS-ART-COCO-CHAWEINER-GRAPHIC
   type: uses_asset

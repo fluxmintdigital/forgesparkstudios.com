@@ -7,7 +7,7 @@
 <article class="thing-card">
   {% if artwork and include.show_art %}<a class="thing-card__art" href="{{ '/things/' | append: include.product.slug | append: '/' | relative_url }}" aria-label="View {{ include.product.name }}; image is source artwork, not a product mockup"><img src="{{ artwork.path | relative_url }}" width="{{ artwork.width }}" height="{{ artwork.height }}" alt="" loading="lazy"></a>{% endif %}
   <p class="eyebrow">{{ include.product.product_type | capitalize }} · Product</p><h2><a href="{{ '/things/' | append: include.product.slug | append: '/' | relative_url }}">{{ include.product.name }}</a></h2>
-  {% if character %}<p>Featuring <a href="{{ '/characters/' | append: character.slug | append: '/' | relative_url }}">{{ character.name }}</a>{% if artifact %}, from the <a href="{{ '/characters/' | append: character.slug | append: '/' | relative_url }}#{{ artifact.id | slugify }}">{{ artifact.title }}</a>{% endif %}.</p>{% endif %}
+  {% if character %}<p>Featuring <a href="{{ '/characters/' | append: character.slug | append: '/' | relative_url }}">{{ character.name }}</a>{% if artifact %}, from the {% if artifact.slug %}<a href="{{ '/sparks/' | append: artifact.slug | append: '/' | relative_url }}">{{ artifact.title }}</a>{% else %}{{ artifact.title }}{% endif %}{% endif %}.</p>{% endif %}
   <div class="thing-card__state"><span class="state-label">Product state</span><strong>{{ include.product.state }}</strong></div>
   <a class="text-link thing-card__more" href="{{ '/things/' | append: include.product.slug | append: '/' | relative_url }}">View canonical Product details</a>
 </article>

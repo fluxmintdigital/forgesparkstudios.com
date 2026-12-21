@@ -1,4 +1,35 @@
 - id: FS-ART-COCO-CHAWEINER-GRAPHIC
   type: Artifact
   title: "Will Someone Ask Me About My Chaweiner?!"
+  slug: will-someone-ask-me-about-my-chaweiner
+  form: meme
+  state: Final
+  visibility: public
+- id: FS-ART-IZZY-I-HAVE-CONCERNS
+  type: Artifact
+  title: "I Have Concerns."
+  slug: i-have-concerns
+  form: meme
+  state: Final
+  visibility: public
+- id: FS-ART-KIWI-RESEARCH-IN-PROGRESS
+  type: Artifact
+  title: "Research in Progress"
+  slug: research-in-progress
+  form: meme
+  state: Final
+  visibility: public
+- id: FS-ART-FREYA-ROYAL-JUDGMENT-IN-PROGRESS
+  type: Artifact
+  title: "Royal Judgment in Progress."
+  slug: royal-judgment-in-progress
+  form: meme
+  state: Final
+  visibility: public
+- id: FS-ART-LUCKY-SNACKS-COULD-SOLVE-THIS
+  type: Artifact
+  title: "Snacks Could Solve This."
+  slug: snacks-could-solve-this
+  form: meme
+  state: Final
   visibility: public

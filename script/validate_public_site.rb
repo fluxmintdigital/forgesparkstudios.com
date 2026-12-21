@@ -30,13 +30,15 @@ approved_meme_assets.each do |asset|
   rendered_files.each do |file|
     doc = Nokogiri::HTML(File.read(file))
     doc.css("img").select { |image| image["src"] == asset["path"] }.each do |image|
-      errors << "#{file.delete_prefix("#{site}/")}: alt text does not match #{asset['id']} data" unless image["alt"] == asset["alt_text"]
+      spark_card_image = image.ancestors("a.spark-card__art").any? && image["alt"].to_s.empty?
+      errors << "#{file.delete_prefix("#{site}/")}: alt text does not match #{asset['id']} data" unless image["alt"] == asset["alt_text"] || spark_card_image
     end
   end
 end
 product_slugs = products.map { |product| product.fetch("slug", "") }
 errors << "Product slugs must be present, URL-safe, and unique" unless product_slugs.all? { |slug| slug.match?(/\A[a-z0-9]+(?:-[a-z0-9]+)*\z/) } && product_slugs.uniq.length == product_slugs.length
-routes = %w[/ /studio/ /things/ /characters/ /characters/coco/ /characters/izzy/ /characters/kiwi/ /characters/freya/ /characters/lucky/ /404.html] + product_slugs.map { |slug| "/things/#{slug}/" }
+public_spark_artifacts = artifacts.select { |artifact| artifact["form"] == "meme" && artifact["visibility"] == "public" }
+routes = %w[/ /studio/ /things/ /sparks/ /characters/ /characters/coco/ /characters/izzy/ /characters/kiwi/ /characters/freya/ /characters/lucky/ /404.html] + product_slugs.map { |slug| "/things/#{slug}/" } + public_spark_artifacts.map { |artifact| "/sparks/#{artifact.fetch('slug')}/" }
 
 def target_for(site, path)
   clean = URI::DEFAULT_PARSER.unescape(path.split(/[?#]/, 2).first.to_s)
@@ -125,11 +127,11 @@ if doc_404
   errors << "404 page should not appear in sitemap" if File.file?(File.join(site, "sitemap.xml")) && File.read(File.join(site, "sitemap.xml")).include?("https://forgesparkstudios.com/404.html")
 end
 
-%w[/ /things/ /characters/ /studio/].each do |route|
+%w[/ /things/ /sparks/ /characters/ /studio/].each do |route|
   next unless pages[route]
   doc = Nokogiri::HTML(File.read(pages[route]))
   primary = doc.css("nav[aria-label='Main navigation'] a").map { |a| a.text.strip }
-  expected = %w[Things Characters Studio]
+  expected = %w[Sparks Things Characters Studio]
   errors << "#{route}: navigation is empty or exposes unsupported sections: #{primary.inspect}" unless primary == expected
 end
 
@@ -143,8 +145,15 @@ end
   related_meme_assets = approved_meme_assets.select do |asset|
     relationships.any? { |rel| rel["source"] == asset["id"] && rel["type"] == "depicts" && rel["target"] == property["id"] }
   end
-  missing_meme_files = related_meme_assets.reject { |asset| File.read(pages[route]).include?(asset["path"]) }
-  errors << "#{route}: missing approved related meme Assets #{missing_meme_files.map { |asset| File.basename(asset['path']) }.join(', ')}" unless missing_meme_files.empty?
+  missing_meme_files = related_meme_assets.reject do |asset|
+    source = File.read(pages[route])
+    source.include?(asset["path"]) || public_spark_artifacts.any? do |artifact|
+      linked = relationships.any? { |edge| edge["source"] == artifact["id"] && edge["type"] == "uses_asset" && edge["target"] == asset["id"] }
+      belongs = relationships.any? { |edge| edge["source"] == artifact["id"] && edge["type"] == "belongs_to_property" && edge["target"] == property["id"] }
+      linked && belongs && source.include?("/sparks/#{artifact['slug']}/")
+    end
+  end
+  errors << "#{route}: missing approved related meme Assets or relationship-derived Spark links #{missing_meme_files.map { |asset| File.basename(asset['path']) }.join(', ')}" unless missing_meme_files.empty?
 end
 
 things = pages["/things/"] && Nokogiri::HTML(File.read(pages["/things/"]))
@@ -170,12 +179,14 @@ products.each do |product|
   errors << "#{route}: Offer or Product availability schema must not be emitted" if doc.css("script[type='application/ld+json']").text.match?(/Offer|availability/i)
   if artifact && character
     errors << "#{route}: Thing detail lacks graph-derived Character link" unless doc.css("a[href='/characters/#{character['slug']}/']").any?
-    errors << "#{route}: Thing detail lacks graph-derived Artifact context" unless doc.css("a[href*='##{artifact['id'].downcase}']").any? || doc.text.include?(artifact["title"])
+    errors << "#{route}: Thing detail lacks graph-derived Spark link" unless artifact["slug"] && doc.css("a[href='/sparks/#{artifact['slug']}/']").any?
   end
 end
 
 all_html = html_files.map { |f| File.read(f) }.join("\n")
-errors << "A Sparks, Watch, or Experiments navigation item is exposed without a populated section" if all_html.match?(/<nav[^>]*aria-label="(?:Main|Compact main|Footer) navigation"[^>]*>.*?\b(?:Sparks|Watch|Experiments)\b/m)
+errors << "An unpopulated Watch or Experiments section is exposed" if all_html.match?(/<nav[^>]*aria-label="(?:Main|Compact main|Footer) navigation"[^>]*>.*?\b(?:Watch|Experiments)\b/m)
+errors << "Sparks is exposed without five qualifying public Artifacts" if all_html.match?(/aria-label="(?:Main|Compact main|Footer) navigation"/) && public_spark_artifacts.length != 5
+errors << "A public Spark Artifact lacks a stable slug" unless public_spark_artifacts.all? { |artifact| artifact["slug"].to_s.match?(/\A[a-z0-9]+(?:-[a-z0-9]+)*\z/) } && public_spark_artifacts.map { |artifact| artifact["slug"] }.uniq.length == public_spark_artifacts.length
 errors << "The excluded Coco snack meme leaked into the public build" if Dir.glob(File.join(site, "**/*")).any? { |p| File.file?(p) && File.basename(p).include?("MISSION_FIND_BIGGER_SNACKS") }
 errors << "Sitemap is missing" unless File.file?(File.join(site, "sitemap.xml"))
 robots_path = File.join(site, "robots.txt")
