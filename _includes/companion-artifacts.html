@@ -1,0 +1,7 @@
+{% assign companion_edges = site.data.relationships | where: 'source', include.artifact_id | where: 'type', 'companion_to' %}
+{% if companion_edges.size > 0 %}
+<section class="artifact-companions" aria-label="Companion creative work">
+  <p class="eyebrow">Companion work</p>
+  <ul>{% for edge in companion_edges %}{% assign companion = site.data.artifacts | where: 'id', edge.target | first %}{% if companion and companion.slug %}<li><a href="{{ '/sparks/' | append: companion.slug | append: '/' | relative_url }}">{{ companion.title }}</a></li>{% endif %}{% endfor %}</ul>
+</section>
+{% endif %}

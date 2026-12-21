@@ -6,6 +6,7 @@ permalink: /sparks/what-would-kiwi-investigate-first/
 mode: forge
 page_class: spark-detail spark-detail--what-if
 artifact_id: FS-ART-KIWI-WHAT-WOULD-KIWI-INVESTIGATE-FIRST
+card_label: Synthetic scenario
 synthetic_disclosure: true
 image:
   path: /assets/images/characters/FS_WEB_CHAR_KIWI_HERO_CUTOUT_APPROVED.png

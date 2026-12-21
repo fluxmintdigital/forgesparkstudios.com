@@ -189,9 +189,9 @@ body.mode-forge .not-found .button--outline { color: var(--white) !important; }
 .spark-detail__art figcaption { margin-top: .8rem; color: #e1dce9; font-size: .875rem; }
 .spark-detail__context { max-width: 62rem; margin-top: 2rem; padding: 1rem 1.25rem; border-left: 4px solid var(--lavender-flame); background: #19151f; }
 .spark-detail__context p:last-child { margin-bottom: 0; }
-.synthetic-disclosure { max-width: 62rem; margin: 1.5rem 0 1.25rem; padding: 1.1rem 1.3rem; border-left: 5px solid var(--spark-purple); border-radius: 0 var(--radius-md) var(--radius-md) 0; color: var(--forge-black); background: var(--parchment); }
-.synthetic-disclosure .eyebrow { margin-bottom: .35rem; color: #39126f; }
-.synthetic-disclosure p:last-child { margin-bottom: 0; font-weight: 600; }
+.synthetic-disclosure, .fictional-disclosure { max-width: 62rem; margin: 1.5rem 0 1.25rem; padding: 1.1rem 1.3rem; border-left: 5px solid var(--spark-purple); border-radius: 0 var(--radius-md) var(--radius-md) 0; color: var(--forge-black); background: var(--parchment); }
+.synthetic-disclosure .eyebrow, .fictional-disclosure .eyebrow { margin-bottom: .35rem; color: #39126f; }
+.synthetic-disclosure p:last-child, .fictional-disclosure p:last-child { margin-bottom: 0; font-weight: 600; }
 .spark-detail__art-note { max-width: 62rem; margin: .7rem 0 0; color: #e1dce9; font-size: .9rem; }
 .spark-detail__body { max-width: 62rem; margin-top: 2.5rem; color: #f3eef8; }
 .spark-detail__body h2 { margin-top: 2.5rem; margin-bottom: .75rem; font-size: clamp(1.8rem, 4vw, 2.8rem); }
@@ -202,6 +202,10 @@ body.mode-forge .not-found .button--outline { color: var(--white) !important; }
 .spark-detail__body th { color: var(--forge-black); background: var(--lavender-flame); }
 .spark-detail__body td { background: #17151c; }
 .spark-detail__body ol, .spark-detail__body ul { padding-left: 1.5rem; }
+.artifact-companions { margin-top: 1.5rem; padding: 1rem 1.2rem; border-left: 4px solid var(--lavender-flame); background: #19151f; }
+.artifact-companions .eyebrow { margin-bottom: .3rem; }
+.artifact-companions ul { margin: 0; padding: 0; list-style: none; }
+.artifact-companions a { min-height: 2.75rem; display: inline-flex; align-items: center; font-weight: 700; }
 .character-spark-link { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem 1rem; }
 .character-spark-link > span { color: #e1dce9; }
 .home-ensemble { padding-block: 2.5rem 4rem; }

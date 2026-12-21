@@ -1,8 +1,10 @@
 {% assign property_edges = site.data.relationships | where: 'type', 'belongs_to_property' | where: 'target', include.property_id %}
+{% assign companion_edges = site.data.relationships | where: 'source', include.artifact_id | where: 'type', 'companion_to' %}
 {% assign related_sparks = '' | split: '' %}
 {% for edge in property_edges %}
   {% assign artifact = site.data.artifacts | where: 'id', edge.source | first %}
-  {% if artifact.id != include.artifact_id and artifact.type == 'Artifact' and artifact.visibility == 'public' and artifact.slug %}{% assign related_sparks = related_sparks | push: artifact %}{% endif %}
+  {% assign is_companion = false %}{% for companion_edge in companion_edges %}{% if companion_edge.target == artifact.id %}{% assign is_companion = true %}{% endif %}{% endfor %}
+  {% if artifact.id != include.artifact_id and is_companion == false and artifact.type == 'Artifact' and artifact.visibility == 'public' and artifact.slug %}{% assign related_sparks = related_sparks | push: artifact %}{% endif %}
 {% endfor %}
 {% if related_sparks.size > 0 %}
 <section class="related-sparks" aria-labelledby="{{ include.heading_id | default: 'related-sparks-title' }}">

@@ -103,3 +103,10 @@
   form: what-if
   state: Final
   visibility: public
+- id: FS-ART-IZZY-CONCERN-INDEX
+  type: Artifact
+  title: "What If Concern Were a Measurement System?"
+  slug: what-if-concern-were-a-measurement-system
+  form: what-if
+  state: Final
+  visibility: public

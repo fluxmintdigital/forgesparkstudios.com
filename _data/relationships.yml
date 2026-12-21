@@ -114,6 +114,18 @@
   source: FS-ART-KIWI-WHAT-WOULD-KIWI-INVESTIGATE-FIRST
   type: uses_asset
   target: FS-ASSET-KIWI-WEB-HERO
+- id: FS-REL-ART-IZZY-ICI-PROPERTY
+  source: FS-ART-IZZY-CONCERN-INDEX
+  type: belongs_to_property
+  target: FS-PROP-IZZY
+- id: FS-REL-ART-IZZY-ICI-ARTWORK
+  source: FS-ART-IZZY-CONCERN-INDEX
+  type: uses_asset
+  target: FS-ASSET-IZZY-WEB-HERO
+- id: FS-REL-ART-IZZY-ICI-COMPANION
+  source: FS-ART-IZZY-CONCERN-INDEX
+  type: companion_to
+  target: FS-ART-IZZY-I-HAVE-CONCERNS
 - id: FS-REL-COCO-CHAWEINER-ARTWORK
   source: FS-ART-COCO-CHAWEINER-GRAPHIC
   type: uses_asset
