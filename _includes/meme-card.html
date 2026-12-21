@@ -1,2 +1,2 @@
 {% assign meme = site.data.assets | where: 'id', include.asset_id | first %}
-{% if meme and meme.role == 'approved-meme-panel' %}<figure class="meme-card meme-card--{{ include.size | default: 'compact' }}" data-asset-id="{{ meme.id }}"><img src="{{ meme.path | relative_url }}" alt="{{ meme.alt_text | escape }}" loading="lazy"></figure>{% endif %}
+{% if meme and meme.role == 'approved-meme-panel' %}<figure class="meme-card meme-card--{{ include.size | default: 'compact' }}" data-asset-id="{{ meme.id }}"><img src="{{ meme.path | relative_url }}" width="{{ meme.width }}" height="{{ meme.height }}" alt="{{ meme.alt_text | escape }}" loading="lazy"></figure>{% endif %}

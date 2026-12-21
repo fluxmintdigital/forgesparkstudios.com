@@ -4,7 +4,11 @@ url: "https://forgesparkstudios.com"
 baseurl: ""
 lang: en
 logo: /assets/images/brand/FS_BRAND_HORIZONTAL_FULLCOLOR_LIGHT.png
-image: /assets/images/brand/FS_BRAND_SOCIAL_AVATAR_1024.png
+image:
+  path: /assets/images/brand/FS_BRAND_SOCIAL_AVATAR_1024.png
+  alt: ForgeSpark Studios social avatar.
+  width: 1024
+  height: 1024
 social:
   name: ForgeSpark Studios
 
@@ -37,7 +41,11 @@ defaults:
       path: ""
     values:
       layout: default
-      image: /assets/images/brand/FS_BRAND_SOCIAL_AVATAR_1024.png
+      image:
+        path: /assets/images/brand/FS_BRAND_SOCIAL_AVATAR_1024.png
+        alt: ForgeSpark Studios social avatar.
+        width: 1024
+        height: 1024
 
 exclude:
   - Gemfile

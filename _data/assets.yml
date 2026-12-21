@@ -11,6 +11,8 @@
   path: /assets/images/memes/FS_MEME_COCO_WILL_SOMEONE_ASK_ME_ABOUT_MY_CHAWEINER.png
   source_package_path: ForgeSpark_Studios_Canonical_Architecture_v1.0/24_Reference_Assets/ForgeSpark_Approved_Individual_Memes_v1.0/FS_MEME_COCO_WILL_SOMEONE_ASK_ME_ABOUT_MY_CHAWEINER.png
   placement_priority: 1
+  width: 498
+  height: 317
 - id: FS-ASSET-COCO-HEART-MEME
   type: Asset
   role: approved-meme-panel
@@ -18,6 +20,8 @@
   path: /assets/images/memes/FS_MEME_COCO_HEART_OF_THE_STUDIO.png
   source_package_path: ForgeSpark_Studios_Canonical_Architecture_v1.0/24_Reference_Assets/ForgeSpark_Approved_Individual_Memes_v1.0/FS_MEME_COCO_HEART_OF_THE_STUDIO.png
   placement_priority: 1
+  width: 498
+  height: 317
 - id: FS-ASSET-IZZY-WEB-HERO
   type: Asset
   role: approved-website-character-presentation
@@ -31,6 +35,8 @@
   path: /assets/images/memes/FS_MEME_IZZY_RUN_THIS_HOUSE.png
   source_package_path: ForgeSpark_Studios_Canonical_Architecture_v1.0/24_Reference_Assets/ForgeSpark_Approved_Individual_Memes_v1.0/FS_MEME_IZZY_RUN_THIS_HOUSE.png
   placement_priority: 3
+  width: 503
+  height: 410
 - id: FS-ASSET-IZZY-CONCERNS-MEME
   type: Asset
   role: approved-meme-panel
@@ -38,6 +44,8 @@
   path: /assets/images/memes/FS_MEME_IZZY_I_HAVE_CONCERNS.png
   source_package_path: ForgeSpark_Studios_Canonical_Architecture_v1.0/24_Reference_Assets/ForgeSpark_Approved_Individual_Memes_v1.0/FS_MEME_IZZY_I_HAVE_CONCERNS.png
   placement_priority: 1
+  width: 500
+  height: 410
 - id: FS-ASSET-IZZY-POOR-DECISION-MEME
   type: Asset
   role: approved-meme-panel
@@ -45,6 +53,8 @@
   path: /assets/images/memes/FS_MEME_IZZY_POOR_DECISION.png
   source_package_path: ForgeSpark_Studios_Canonical_Architecture_v1.0/24_Reference_Assets/ForgeSpark_Approved_Individual_Memes_v1.0/FS_MEME_IZZY_POOR_DECISION.png
   placement_priority: 2
+  width: 497
+  height: 410
 - id: FS-ASSET-KIWI-WEB-HERO
   type: Asset
   role: approved-website-character-presentation
@@ -58,6 +68,8 @@
   path: /assets/images/memes/FS_MEME_KIWI_TINY_KITTY_BIG_PLANS.png
   source_package_path: ForgeSpark_Studios_Canonical_Architecture_v1.0/24_Reference_Assets/ForgeSpark_Approved_Individual_Memes_v1.0/FS_MEME_KIWI_TINY_KITTY_BIG_PLANS.png
   placement_priority: 2
+  width: 475
+  height: 315
 - id: FS-ASSET-KIWI-RESEARCH-MEME
   type: Asset
   role: approved-meme-panel
@@ -65,6 +77,8 @@
   path: /assets/images/memes/FS_MEME_KIWI_RESEARCH_IN_PROGRESS.png
   source_package_path: ForgeSpark_Studios_Canonical_Architecture_v1.0/24_Reference_Assets/ForgeSpark_Approved_Individual_Memes_v1.0/FS_MEME_KIWI_RESEARCH_IN_PROGRESS.png
   placement_priority: 1
+  width: 527
+  height: 315
 - id: FS-ASSET-KIWI-FITS-MEME
   type: Asset
   role: approved-meme-panel
@@ -72,6 +86,8 @@
   path: /assets/images/memes/FS_MEME_KIWI_IF_IT_FITS_I_SITS.png
   source_package_path: ForgeSpark_Studios_Canonical_Architecture_v1.0/24_Reference_Assets/ForgeSpark_Approved_Individual_Memes_v1.0/FS_MEME_KIWI_IF_IT_FITS_I_SITS.png
   placement_priority: 3
+  width: 493
+  height: 315
 - id: FS-ASSET-FREYA-WEB-HERO
   type: Asset
   role: approved-website-character-presentation
@@ -85,6 +101,8 @@
   path: /assets/images/memes/FS_MEME_FREYA_DO_NOT_DISTURB_ROYAL_NAP.png
   source_package_path: ForgeSpark_Studios_Canonical_Architecture_v1.0/24_Reference_Assets/ForgeSpark_Approved_Individual_Memes_v1.0/FS_MEME_FREYA_DO_NOT_DISTURB_ROYAL_NAP.png
   placement_priority: 2
+  width: 527
+  height: 315
 - id: FS-ASSET-FREYA-JUDGMENT-MEME
   type: Asset
   role: approved-meme-panel
@@ -92,6 +110,8 @@
   path: /assets/images/memes/FS_MEME_FREYA_ROYAL_JUDGMENT_IN_PROGRESS.png
   source_package_path: ForgeSpark_Studios_Canonical_Architecture_v1.0/24_Reference_Assets/ForgeSpark_Approved_Individual_Memes_v1.0/FS_MEME_FREYA_ROYAL_JUDGMENT_IN_PROGRESS.png
   placement_priority: 1
+  width: 475
+  height: 315
 - id: FS-ASSET-FREYA-PET-MEME
   type: Asset
   role: approved-meme-panel
@@ -99,6 +119,8 @@
   path: /assets/images/memes/FS_MEME_FREYA_FINE_YOU_MAY_PET_ME.png
   source_package_path: ForgeSpark_Studios_Canonical_Architecture_v1.0/24_Reference_Assets/ForgeSpark_Approved_Individual_Memes_v1.0/FS_MEME_FREYA_FINE_YOU_MAY_PET_ME.png
   placement_priority: 3
+  width: 493
+  height: 315
 - id: FS-ASSET-LUCKY-WEB-HERO
   type: Asset
   role: approved-website-character-presentation
@@ -112,6 +134,8 @@
   path: /assets/images/memes/FS_MEME_LUCKY_CERTIFIED_GOOD_GIRL.png
   source_package_path: ForgeSpark_Studios_Canonical_Architecture_v1.0/24_Reference_Assets/ForgeSpark_Approved_Individual_Memes_v1.0/FS_MEME_LUCKY_CERTIFIED_GOOD_GIRL.png
   placement_priority: 2
+  width: 535
+  height: 312
 - id: FS-ASSET-LUCKY-SNACKS-MEME
   type: Asset
   role: approved-meme-panel
@@ -119,6 +143,8 @@
   path: /assets/images/memes/FS_MEME_LUCKY_SNACKS_COULD_SOLVE_THIS.png
   source_package_path: ForgeSpark_Studios_Canonical_Architecture_v1.0/24_Reference_Assets/ForgeSpark_Approved_Individual_Memes_v1.0/FS_MEME_LUCKY_SNACKS_COULD_SOLVE_THIS.png
   placement_priority: 1
+  width: 472
+  height: 312
 - id: FS-ASSET-LUCKY-NAPPING-MEME
   type: Asset
   role: approved-meme-panel
@@ -126,3 +152,5 @@
   path: /assets/images/memes/FS_MEME_LUCKY_HARD_WORK_NAPPING_DONE.png
   source_package_path: ForgeSpark_Studios_Canonical_Architecture_v1.0/24_Reference_Assets/ForgeSpark_Approved_Individual_Memes_v1.0/FS_MEME_LUCKY_HARD_WORK_NAPPING_DONE.png
   placement_priority: 3
+  width: 488
+  height: 312

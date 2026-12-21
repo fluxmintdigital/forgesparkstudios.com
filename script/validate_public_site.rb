@@ -36,7 +36,7 @@ approved_meme_assets.each do |asset|
 end
 product_slugs = products.map { |product| product.fetch("slug", "") }
 errors << "Product slugs must be present, URL-safe, and unique" unless product_slugs.all? { |slug| slug.match?(/\A[a-z0-9]+(?:-[a-z0-9]+)*\z/) } && product_slugs.uniq.length == product_slugs.length
-routes = %w[/ /studio/ /things/ /characters/ /characters/coco/ /characters/izzy/ /characters/kiwi/ /characters/freya/ /characters/lucky/] + product_slugs.map { |slug| "/things/#{slug}/" }
+routes = %w[/ /studio/ /things/ /characters/ /characters/coco/ /characters/izzy/ /characters/kiwi/ /characters/freya/ /characters/lucky/ /404.html] + product_slugs.map { |slug| "/things/#{slug}/" }
 
 def target_for(site, path)
   clean = URI::DEFAULT_PARSER.unescape(path.split(/[?#]/, 2).first.to_s)
@@ -76,11 +76,16 @@ html_files.each do |file|
   doc.css("nav").each do |nav|
     errors << "#{rel}: navigation landmark lacks an accessible name" if nav["aria-label"].to_s.strip.empty? && nav["aria-labelledby"].to_s.strip.empty?
   end
-  %w[title meta[name='description'] link[rel='canonical'] meta[property='og:title'] meta[property='og:description'] meta[property='og:url'] meta[property='og:image'] meta[name='twitter:card']].each do |selector|
+  %w[title meta[name='description'] link[rel='canonical'] meta[property='og:title'] meta[property='og:description'] meta[property='og:url'] meta[property='og:image'] meta[property='og:image:alt'] meta[name='twitter:card']].each do |selector|
     errors << "#{rel}: missing #{selector}" if doc.css(selector).empty?
   end
   errors << "#{rel}: duplicate or missing canonical link" unless doc.css("link[rel='canonical']").length == 1
   errors << "#{rel}: missing viewport metadata" if doc.at_css("meta[name='viewport']").nil?
+  doc.css("img").each do |image|
+    errors << "#{rel}: image lacks intrinsic dimensions: #{image['src']}" unless image["width"].to_i.positive? && image["height"].to_i.positive?
+  end
+  empty_sections = doc.css("section").select { |section| section.text.strip.empty? && section.css("img, a, video, audio, iframe").empty? }
+  errors << "#{rel}: empty public section" unless empty_sections.empty?
   errors << "#{rel}: automatic refresh is not permitted" unless doc.css("meta[http-equiv='refresh']").empty?
   heading_levels = doc.css("h1,h2,h3,h4,h5,h6").map { |h| h.name[1].to_i }
   heading_levels.each_cons(2) do |previous, current|
@@ -112,6 +117,12 @@ html_files.each do |file|
   rescue URI::InvalidURIError
     errors << "#{rel}: malformed local reference #{ref}"
   end
+end
+
+doc_404 = pages["/404.html"] && Nokogiri::HTML(File.read(pages["/404.html"]))
+if doc_404
+  errors << "404 page lacks Home, Characters, or Things recovery links" unless %w[/ /characters/ /things/].all? { |href| doc_404.css("a[href='#{href}']").any? }
+  errors << "404 page should not appear in sitemap" if File.file?(File.join(site, "sitemap.xml")) && File.read(File.join(site, "sitemap.xml")).include?("https://forgesparkstudios.com/404.html")
 end
 
 %w[/ /things/ /characters/ /studio/].each do |route|
@@ -167,11 +178,43 @@ all_html = html_files.map { |f| File.read(f) }.join("\n")
 errors << "A Sparks, Watch, or Experiments navigation item is exposed without a populated section" if all_html.match?(/<nav[^>]*aria-label="(?:Main|Compact main|Footer) navigation"[^>]*>.*?\b(?:Sparks|Watch|Experiments)\b/m)
 errors << "The excluded Coco snack meme leaked into the public build" if Dir.glob(File.join(site, "**/*")).any? { |p| File.file?(p) && File.basename(p).include?("MISSION_FIND_BIGGER_SNACKS") }
 errors << "Sitemap is missing" unless File.file?(File.join(site, "sitemap.xml"))
+robots_path = File.join(site, "robots.txt")
+errors << "robots.txt is missing or does not point to the canonical sitemap" unless File.file?(robots_path) && File.read(robots_path).include?("Sitemap: https://forgesparkstudios.com/sitemap.xml")
+if File.file?(File.join(site, "sitemap.xml"))
+  sitemap = File.read(File.join(site, "sitemap.xml"))
+  errors << "Sitemap contains an incorrect production host" unless sitemap.scan(%r{<loc>(.*?)</loc>}).flatten.all? { |url| URI.parse(url).host == "forgesparkstudios.com" && URI.parse(url).scheme == "https" }
+end
+html_files.each do |file|
+  doc = Nokogiri::HTML(File.read(file))
+  canonical = doc.at_css("link[rel='canonical']")&.[]("href")
+  social_url = doc.at_css("meta[property='og:url']")&.[]("content")
+  canonical_uri = canonical && URI.parse(canonical)
+  errors << "#{file.delete_prefix("#{site}/")}: canonical URL is not on the ForgeSpark production domain" unless canonical_uri&.scheme == "https" && canonical_uri.host == "forgesparkstudios.com"
+  errors << "#{file.delete_prefix("#{site}/")}: Open Graph URL differs from canonical URL" unless social_url == canonical
+end
+public_output = html_files.map { |file| File.read(file) }.join("\n")
+errors << "Public output contains a development or noncanonical production URL" if public_output.match?(%r{localhost|127\.0\.0\.1|github\.io|fluxmintdigital\.com}i)
+errors << "Reference-only assets or package directories leaked into public output" if Dir.glob(File.join(site, "**/*")).any? { |path| path.match?(%r{/ForgeSpark_Studios_Canonical_Architecture_v1\.0/|/assets/images/references/}) }
+production_sources = ["_config.yml", "_data/site.yml", "index.md", "characters.md", "things.md", "studio.md", "404.html", "robots.txt"] + Dir.glob(%w[_includes/**/* _layouts/**/* characters/**/* things/**/* _sass/**/* assets/css/**/*])
+source_output = production_sources.select { |path| File.file?(File.join(root, path)) }.map { |path| File.read(File.join(root, path)) }.join("\n")
+errors << "Production source contains a development or noncanonical URL" if source_output.match?(%r{localhost|127\.0\.0\.1|github\.io|fluxmintdigital\.com}i)
+config = File.read(File.join(root, "_config.yml"))
+errors << "Jekyll URL/baseurl do not match the canonical ForgeSpark domain" unless config.match?(/^url:\s*["']?https:\/\/forgesparkstudios\.com["']?\s*$/) && config.match?(/^baseurl:\s*["']?["']?\s*$/)
 errors << "CNAME is missing from the build" unless File.read(File.join(site, "CNAME")).strip == "forgesparkstudios.com"
 css_path = File.join(site, "assets/css/main.css")
 css = File.file?(css_path) ? File.read(css_path) : ""
 errors << "Visible keyboard focus styling is missing" unless css.include?(":focus-visible")
 errors << "Reduced-motion support is missing" unless css.include?("prefers-reduced-motion")
+font_faces = css.scan(/@font-face\{([^}]*)\}/).flatten
+required_font_faces = %w[Anton Montserrat].all? do |family|
+  font_faces.any? { |face| face.include?(%Q(font-family:"#{family}")) && face.include?("font-display:swap") && face.match?(%r{url\("/assets/fonts/}) }
+end
+errors << "Anton or Montserrat is missing local font-display swap styling" unless required_font_faces && font_faces.length == 2 && File.file?(File.join(site, "assets/fonts/ANTON-OFL.txt")) && File.file?(File.join(site, "assets/fonts/MONTSERRAT-OFL.txt"))
+errors << "A third-party JavaScript runtime was introduced" if html_files.any? { |file| Nokogiri::HTML(File.read(file)).css("script[src]").any? }
+errors << "Approved favicon, PNG icon, or Apple touch icon links are missing" if html_files.any? do |file|
+  doc = Nokogiri::HTML(File.read(file))
+  doc.css("link[rel='icon']").length < 5 || doc.css("link[rel='apple-touch-icon']").empty?
+end
 
 abort errors.uniq.join("\n") unless errors.empty?
 puts "Public site valid: #{routes.length} routes, #{html_files.length} HTML files, approved meme allowlist, Character relationships, alt text and placements, local references, breadcrumbs, metadata and truthful Product states verified."

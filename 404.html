@@ -1,0 +1,19 @@
+---
+layout: default
+title: Page not found
+description: This ForgeSpark page could not be found. Explore Characters, Things, or return home.
+permalink: /404.html
+mode: forge
+page_class: not-found
+sitemap: false
+---
+<section class="not-found section-wrap" aria-labelledby="not-found-title">
+  <p class="eyebrow">ForgeSpark Studios</p>
+  <h1 id="not-found-title">That page is out of the frame.</h1>
+  <p class="lede">The address didn’t lead to a ForgeSpark page. Choose a path back in.</p>
+  <nav class="not-found__links" aria-label="Where to go next">
+    <a class="button button--primary" href="{{ '/' | relative_url }}">Home</a>
+    <a class="button button--outline" href="{{ '/characters/' | relative_url }}">Characters</a>
+    <a class="button button--outline" href="{{ '/things/' | relative_url }}">Things</a>
+  </nav>
+</section>

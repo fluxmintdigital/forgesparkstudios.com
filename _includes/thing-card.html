@@ -5,7 +5,7 @@
 {% assign artwork_edge = site.data.relationships | where: 'source', artifact.id | where: 'type', 'uses_asset' | first %}
 {% assign artwork = site.data.assets | where: 'id', artwork_edge.target | first %}
 <article class="thing-card">
-  {% if artwork and include.show_art %}<a class="thing-card__art" href="{{ '/things/' | append: include.product.slug | append: '/' | relative_url }}" aria-label="View {{ include.product.name }}; image is source artwork, not a product mockup"><img src="{{ artwork.path | relative_url }}" alt="" loading="lazy"></a>{% endif %}
+  {% if artwork and include.show_art %}<a class="thing-card__art" href="{{ '/things/' | append: include.product.slug | append: '/' | relative_url }}" aria-label="View {{ include.product.name }}; image is source artwork, not a product mockup"><img src="{{ artwork.path | relative_url }}" width="{{ artwork.width }}" height="{{ artwork.height }}" alt="" loading="lazy"></a>{% endif %}
   <p class="eyebrow">{{ include.product.product_type | capitalize }} · Product</p><h2><a href="{{ '/things/' | append: include.product.slug | append: '/' | relative_url }}">{{ include.product.name }}</a></h2>
   {% if character %}<p>Featuring <a href="{{ '/characters/' | append: character.slug | append: '/' | relative_url }}">{{ character.name }}</a>{% if artifact %}, from the <a href="{{ '/characters/' | append: character.slug | append: '/' | relative_url }}#{{ artifact.id | slugify }}">{{ artifact.title }}</a>{% endif %}.</p>{% endif %}
   <div class="thing-card__state"><span class="state-label">Product state</span><strong>{{ include.product.state }}</strong></div>
