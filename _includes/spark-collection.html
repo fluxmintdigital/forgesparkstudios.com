@@ -2,7 +2,7 @@
 {% assign sparks = '' | split: '' %}
 {% for edge in property_edges %}
   {% assign artifact = site.data.artifacts | where: 'id', edge.source | first %}
-  {% if artifact.form == 'meme' and artifact.visibility == 'public' and artifact.slug %}{% assign sparks = sparks | push: artifact %}{% endif %}
+  {% if artifact.type == 'Artifact' and artifact.visibility == 'public' and artifact.slug %}{% assign sparks = sparks | push: artifact %}{% endif %}
 {% endfor %}
 {% if sparks.size > 0 %}
 <section class="spark-character-group" aria-labelledby="spark-group-{{ include.property.slug }}">

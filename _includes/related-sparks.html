@@ -2,7 +2,7 @@
 {% assign related_sparks = '' | split: '' %}
 {% for edge in property_edges %}
   {% assign artifact = site.data.artifacts | where: 'id', edge.source | first %}
-  {% if artifact.id != include.artifact_id and artifact.form == 'meme' and artifact.visibility == 'public' and artifact.slug %}{% assign related_sparks = related_sparks | push: artifact %}{% endif %}
+  {% if artifact.id != include.artifact_id and artifact.type == 'Artifact' and artifact.visibility == 'public' and artifact.slug %}{% assign related_sparks = related_sparks | push: artifact %}{% endif %}
 {% endfor %}
 {% if related_sparks.size > 0 %}
 <section class="related-sparks" aria-labelledby="{{ include.heading_id | default: 'related-sparks-title' }}">

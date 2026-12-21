@@ -6,6 +6,6 @@
 {% if artifact and asset and character %}
 <article class="spark-card">
   <a class="spark-card__art" href="{{ '/sparks/' | append: artifact.slug | append: '/' | relative_url }}" aria-label="View Spark: {{ artifact.title }}"><img src="{{ asset.path | relative_url }}" data-asset-id="{{ asset.id }}" width="{{ asset.width }}" height="{{ asset.height }}" alt="" loading="lazy"></a>
-  <div class="spark-card__body"><p class="eyebrow">Artifact · {{ character.name }}</p><h3><a href="{{ '/sparks/' | append: artifact.slug | append: '/' | relative_url }}">{{ artifact.title }}</a></h3><p>Featuring <a href="{{ '/characters/' | append: character.slug | append: '/' | relative_url }}">{{ character.name }}</a></p></div>
+  <div class="spark-card__body"><p class="eyebrow">Artifact · {{ character.name }}</p>{% if artifact.form == 'what-if' %}<p class="spark-card__form">What If? · Synthetic scenario</p>{% endif %}<h3><a href="{{ '/sparks/' | append: artifact.slug | append: '/' | relative_url }}">{{ artifact.title }}</a></h3><p>Featuring <a href="{{ '/characters/' | append: character.slug | append: '/' | relative_url }}">{{ character.name }}</a></p></div>
 </article>
 {% endif %}

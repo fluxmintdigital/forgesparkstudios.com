@@ -96,3 +96,10 @@
   form: meme
   state: Final
   visibility: public
+- id: FS-ART-KIWI-WHAT-WOULD-KIWI-INVESTIGATE-FIRST
+  type: Artifact
+  title: "Research in Progress: What Would Kiwi Investigate First?"
+  slug: what-would-kiwi-investigate-first
+  form: what-if
+  state: Final
+  visibility: public

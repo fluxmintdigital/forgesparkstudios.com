@@ -9,9 +9,12 @@ layout: default
 <div class="spark-detail">
   {% include breadcrumbs.html section_label='Sparks' section_url='/sparks/' current_label=artifact.title %}
   <article class="spark-detail__content section-wrap">
-    <header class="spark-detail__heading"><p class="eyebrow">Artifact · Approved creative work</p><h1>{{ artifact.title }}</h1><p class="spark-detail__byline">Connected to <a href="{{ '/characters/' | append: character.slug | append: '/' | relative_url }}">{{ character.name }}</a></p></header>
-    {% if asset %}<figure class="spark-detail__art"><img src="{{ asset.path | relative_url }}" data-asset-id="{{ asset.id }}" width="{{ asset.width }}" height="{{ asset.height }}" alt="{{ asset.alt_text | escape }}" fetchpriority="high"><figcaption>Approved Asset representing this Artifact.</figcaption></figure>{% endif %}
+    <header class="spark-detail__heading"><p class="eyebrow">Artifact · {% if artifact.form == 'what-if' %}What If?{% else %}Approved creative work{% endif %}</p><h1>{{ artifact.title }}</h1><p class="spark-detail__byline">Connected to <a href="{{ '/characters/' | append: character.slug | append: '/' | relative_url }}">{{ character.name }}</a></p></header>
+    {% if page.synthetic_disclosure %}<aside class="synthetic-disclosure" aria-labelledby="synthetic-disclosure-title"><p class="eyebrow" id="synthetic-disclosure-title">Synthetic scenario</p><p>Kiwi did not physically participate. This is a structured hypothetical exploration, not observed animal-behavior data.</p></aside>{% endif %}
+    {% if asset %}<figure class="spark-detail__art"><img src="{{ asset.path | relative_url }}" data-asset-id="{{ asset.id }}" width="{{ asset.width }}" height="{{ asset.height }}" alt="{{ asset.alt_text | escape }}" fetchpriority="high"><figcaption>Approved artwork representing this Artifact.</figcaption></figure>{% endif %}
+    {% if page.synthetic_disclosure %}<p class="spark-detail__art-note">Approved Kiwi artwork illustrates the creative connection; it does not show a physical trial.</p>{% endif %}
     <div class="spark-detail__context"><p class="eyebrow">Relationship</p><p>This Artifact belongs to <a href="{{ '/characters/' | append: character.slug | append: '/' | relative_url }}">{{ character.name }}</a>.</p></div>
+    {% if content != '' %}<div class="spark-detail__body">{{ content }}</div>{% endif %}
     {% include related-things.html artifact_id=artifact.id heading_id='spark-related-things-title' %}
     {% include related-sparks.html property_id=character.id property_name=character.name artifact_id=artifact.id heading_id='spark-related-sparks-title' %}
     <p class="return-link"><a href="{{ '/sparks/' | relative_url }}">← All Sparks</a></p>

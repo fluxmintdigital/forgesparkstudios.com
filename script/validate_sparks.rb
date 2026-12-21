@@ -29,6 +29,7 @@ expected = [
   { "id" => "FS-ART-LUCKY-CERTIFIED-GOOD-GIRL", "title" => "Certified Good Girl.", "slug" => "certified-good-girl", "property" => "FS-PROP-LUCKY", "asset" => "FS-ASSET-LUCKY-GOOD-GIRL-MEME" },
   { "id" => "FS-ART-LUCKY-HARD-WORK-NAPPING-DONE", "title" => "Hard Work… (Napping) Done.", "slug" => "hard-work-napping-done", "property" => "FS-PROP-LUCKY", "asset" => "FS-ASSET-LUCKY-NAPPING-MEME" }
 ].freeze
+scenario = { "id" => "FS-ART-KIWI-WHAT-WOULD-KIWI-INVESTIGATE-FIRST", "title" => "Research in Progress: What Would Kiwi Investigate First?", "slug" => "what-would-kiwi-investigate-first", "property" => "FS-PROP-KIWI", "asset" => "FS-ASSET-KIWI-WEB-HERO" }.freeze
 
 load_records = lambda do |name|
   YAML.safe_load_file(File.join(options[:data_dir], "#{name}.yml"), permitted_classes: [], aliases: false)
@@ -40,8 +41,13 @@ relationships = load_records.call("relationships")
 errors = []
 expected_ids = expected.map { |record| record["id"] }
 public_sparks = artifacts.select { |record| record["type"] == "Artifact" && record["form"] == "meme" && record["visibility"] == "public" }
+scenario_sparks = artifacts.select { |record| record["type"] == "Artifact" && record["form"] == "what-if" && record["visibility"] == "public" }
+all_sparks = public_sparks + scenario_sparks
+all_fixtures = expected + [scenario]
 errors << "Expected one approved public meme Artifact for each of the 14 approved meme Assets" unless public_sparks.map { |record| record["id"] }.sort == expected_ids.sort
 errors << "Spark Artifact slugs must be unique" unless expected.map { |record| record["slug"] }.uniq.length == expected.length
+errors << "Expected exactly one public What If? Artifact for the Kiwi synthetic scenario" unless scenario_sparks.map { |record| record["id"] } == [scenario["id"]]
+errors << "All public Spark slugs must be unique" unless all_sparks.map { |record| record["slug"] }.uniq.length == all_sparks.length
 errors << "Every approved meme Asset must have one public Spark Artifact" unless expected.map { |record| record["asset"] }.sort == assets.select { |asset| asset.fetch("path", "").start_with?("/assets/images/memes/") }.map { |asset| asset["id"] }.sort
 
 manifest_path = File.join(root, "ForgeSpark_Studios_Canonical_Architecture_v1.0/24_Reference_Assets/ForgeSpark_Approved_Individual_Memes_v1.0/MEME_ASSET_MANIFEST.json")
@@ -61,19 +67,32 @@ expected.each do |fixture|
   errors << "#{fixture['id']}: approved Asset file is missing" if asset && !File.file?(File.join(root, asset.fetch("path").delete_prefix("/")))
 end
 
+scenario_artifact = artifacts.find { |record| record["id"] == scenario["id"] }
+if scenario_artifact
+  errors << "Kiwi scenario Artifact identity, form, lifecycle, or visibility is invalid" unless scenario_artifact.values_at("title", "slug", "form", "state", "visibility") == [scenario["title"], scenario["slug"], "what-if", "Final", "public"]
+  property_edges = relationships.select { |edge| edge["source"] == scenario["id"] && edge["type"] == "belongs_to_property" }
+  errors << "Kiwi scenario must belong to the existing Kiwi Character Property" unless property_edges.length == 1 && property_edges.first["target"] == scenario["property"] && properties.any? { |property| property["id"] == scenario["property"] && property["type"] == "Character" }
+  asset_edges = relationships.select { |edge| edge["source"] == scenario["id"] && edge["type"] == "uses_asset" }
+  scenario_asset = assets.find { |asset| asset["id"] == scenario["asset"] }
+  errors << "Kiwi scenario must use the approved Kiwi website Character Asset" unless asset_edges.length == 1 && asset_edges.first["target"] == scenario["asset"] && scenario_asset && scenario_asset["role"] == "approved-website-character-presentation" && File.file?(File.join(root, scenario_asset.fetch("path").delete_prefix("/")))
+end
+
 if options[:site_dir]
   site = options[:site_dir]
   index_path = File.join(site, "sparks/index.html")
   errors << "Missing public Sparks index" unless File.file?(index_path)
   if File.file?(index_path)
     index = Nokogiri::HTML(File.read(index_path))
-    errors << "Sparks index must contain one Artifact card per approved work" unless index.css(".spark-card").length == expected.length
+    errors << "Sparks index must contain one Artifact card per approved work" unless index.css(".spark-card").length == expected.length + 1
     errors << "Sparks index must group works by the five Character Properties" unless index.css(".spark-character-group").length == 5
     expected.each do |fixture|
       errors << "Sparks index lacks #{fixture['slug']}" unless index.css("a[href='/sparks/#{fixture['slug']}/']").any?
     end
+    errors << "Sparks index lacks the Kiwi synthetic scenario" unless index.css("a[href='/sparks/#{scenario['slug']}/']").any?
+    kiwi_group = index.css(".spark-character-group").find { |group| group.at_css("#spark-group-kiwi") }
+    errors << "Kiwi synthetic scenario is not grouped with Kiwi's related Sparks" unless kiwi_group && kiwi_group.css("a[href='/sparks/#{scenario['slug']}/']").any? && kiwi_group.css(".spark-card__form").any? { |label| label.text.include?("Synthetic scenario") }
   end
-  expected.each do |fixture|
+  (expected + [scenario]).each do |fixture|
     route = File.join(site, "sparks", fixture["slug"], "index.html")
     unless File.file?(route)
       errors << "Missing Spark detail route /sparks/#{fixture['slug']}/"
@@ -85,19 +104,38 @@ if options[:site_dir]
     errors << "/sparks/#{fixture['slug']}/: missing Sparks return link" unless doc.css("a[href='/sparks/']").any?
     related_things = doc.css(".related-things__list a").length
     errors << "/sparks/#{fixture['slug']}/: related Things do not match Artifact relationships" unless (fixture["id"] == "FS-ART-COCO-CHAWEINER-GRAPHIC" && related_things == 5) || (fixture["id"] != "FS-ART-COCO-CHAWEINER-GRAPHIC" && related_things.zero?)
-    expected_related_sparks = expected.count { |item| item["property"] == fixture["property"] } - 1
+    expected_related_sparks = all_fixtures.count { |item| item["property"] == fixture["property"] } - 1
     errors << "/sparks/#{fixture['slug']}/: same-Character Spark links are incomplete" unless doc.css(".related-sparks ul li").length == expected_related_sparks
   end
+  scenario_route = File.join(site, "sparks", scenario["slug"], "index.html")
+  if File.file?(scenario_route)
+    doc = Nokogiri::HTML(File.read(scenario_route))
+    text = doc.text.gsub(/\s+/, " ").strip
+    disclosure = doc.at_css(".synthetic-disclosure")
+    required_disclosure = "Kiwi did not physically participate. This is a structured hypothetical exploration, not observed animal-behavior data."
+    errors << "Kiwi scenario disclosure is missing or unclear" unless disclosure && disclosure.at_css(".eyebrow")&.text&.strip == "Synthetic scenario" && disclosure.text.gsub(/\s+/, " ").include?(required_disclosure)
+    errors << "Kiwi scenario disclosure must appear before its artwork" unless disclosure && doc.at_css(".spark-detail__heading")&.next_element == disclosure && disclosure.next_element&.name == "figure"
+    required_content = ["The five contenders", "Open cardboard box", "Soft fleece ball", "Reflective metal bowl", "Crinkle ball", "Wooden geometric object", "Synthetic observation record", "Simulated result", "What this scenario can and cannot say", "Synthetic only"]
+    errors << "Kiwi scenario content is incomplete" unless required_content.all? { |phrase| text.include?(phrase) }
+    errors << "Unsupported cat preference claim remains in the Kiwi scenario" if text.match?(/young cats commonly show interest|cats commonly prefer/i) || (text.match?(/the real Kiwi prefers/i) && !text.match?(/cannot say[^.]*the real Kiwi prefers/i))
+    errors << "Kiwi scenario contains a physical participation assertion" if text.match?(/Kiwi (?:physically )?participated\b(?!\. This is)/i) && !text.include?("cannot say Kiwi participated")
+    errors << "Kiwi scenario must not be treated as a Product Artifact" unless doc.css(".related-things__list a").empty?
+    errors << "Kiwi scenario must link to the existing Research in Progress Spark" unless doc.css(".related-sparks a[href='/sparks/research-in-progress/']").any?
+  end
+  errors << "Experiments route was created for the synthetic scenario" if File.file?(File.join(site, "experiments/index.html"))
   %w[coco izzy kiwi freya lucky].each do |slug|
     route = File.join(site, "characters", slug, "index.html")
     next unless File.file?(route)
     doc = Nokogiri::HTML(File.read(route))
     property = properties.find { |record| record["slug"] == slug }
-    expected_character_sparks = expected.select { |record| record["property"] == property["id"] }
+    expected_character_sparks = all_fixtures.select { |record| record["property"] == property["id"] }
     links = doc.css(".character-sparks a[href^='/sparks/']").map { |anchor| anchor["href"] }
     expected_routes = expected_character_sparks.map { |record| "/sparks/#{record['slug']}/" }
     errors << "/characters/#{slug}/: Spark links do not match Character relationships" unless links.sort == expected_routes.sort
-    spark_asset_paths = expected_character_sparks.map { |record| assets.find { |asset| asset["id"] == record["asset"] }["path"] }
+    spark_asset_paths = expected_character_sparks.filter_map do |record|
+      asset = assets.find { |item| item["id"] == record["asset"] }
+      asset["path"] if asset && asset.fetch("path", "").start_with?("/assets/images/memes/")
+    end
     errors << "/characters/#{slug}/: Spark artwork is duplicated on the Character page" if doc.css("img").any? { |image| spark_asset_paths.include?(image["src"]) }
     expected_products = relationships.count do |edge|
       edge["type"] == "commercialized_as" && expected_character_sparks.any? { |spark| edge["source"] == spark["id"] }
@@ -107,4 +145,4 @@ if options[:site_dir]
 end
 
 abort errors.uniq.join("\n") unless errors.empty?
-puts "Sparks valid: 14 public Artifacts, distinct approved Assets, Character relationships, and #{options[:site_dir] ? 'all public routes' : 'canonical data' } verified."
+puts "Sparks valid: 14 approved meme Artifacts and one Kiwi What If? Artifact, Character/Asset relationships, and #{options[:site_dir] ? 'all public routes' : 'canonical data' } verified."

@@ -37,7 +37,7 @@ approved_meme_assets.each do |asset|
 end
 product_slugs = products.map { |product| product.fetch("slug", "") }
 errors << "Product slugs must be present, URL-safe, and unique" unless product_slugs.all? { |slug| slug.match?(/\A[a-z0-9]+(?:-[a-z0-9]+)*\z/) } && product_slugs.uniq.length == product_slugs.length
-public_spark_artifacts = artifacts.select { |artifact| artifact["form"] == "meme" && artifact["visibility"] == "public" }
+public_spark_artifacts = artifacts.select { |artifact| artifact["type"] == "Artifact" && artifact["visibility"] == "public" && !artifact["slug"].to_s.empty? }
 routes = %w[/ /studio/ /things/ /sparks/ /characters/ /characters/coco/ /characters/izzy/ /characters/kiwi/ /characters/freya/ /characters/lucky/ /404.html] + product_slugs.map { |slug| "/things/#{slug}/" } + public_spark_artifacts.map { |artifact| "/sparks/#{artifact.fetch('slug')}/" }
 
 def target_for(site, path)
@@ -185,7 +185,7 @@ end
 
 all_html = html_files.map { |f| File.read(f) }.join("\n")
 errors << "An unpopulated Watch or Experiments section is exposed" if all_html.match?(/<nav[^>]*aria-label="(?:Main|Compact main|Footer) navigation"[^>]*>.*?\b(?:Watch|Experiments)\b/m)
-errors << "Sparks is exposed without fourteen qualifying public Artifacts" if all_html.match?(/aria-label="(?:Main|Compact main|Footer) navigation"/) && public_spark_artifacts.length != 14
+errors << "Sparks is exposed without fifteen qualifying public Artifacts" if all_html.match?(/aria-label="(?:Main|Compact main|Footer) navigation"/) && public_spark_artifacts.length != 15
 errors << "A public Spark Artifact lacks a stable slug" unless public_spark_artifacts.all? { |artifact| artifact["slug"].to_s.match?(/\A[a-z0-9]+(?:-[a-z0-9]+)*\z/) } && public_spark_artifacts.map { |artifact| artifact["slug"] }.uniq.length == public_spark_artifacts.length
 errors << "The excluded Coco snack meme leaked into the public build" if Dir.glob(File.join(site, "**/*")).any? { |p| File.file?(p) && File.basename(p).include?("MISSION_FIND_BIGGER_SNACKS") }
 errors << "Sitemap is missing" unless File.file?(File.join(site, "sitemap.xml"))
