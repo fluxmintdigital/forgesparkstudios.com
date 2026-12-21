@@ -38,7 +38,7 @@ end
 product_slugs = products.map { |product| product.fetch("slug", "") }
 errors << "Product slugs must be present, URL-safe, and unique" unless product_slugs.all? { |slug| slug.match?(/\A[a-z0-9]+(?:-[a-z0-9]+)*\z/) } && product_slugs.uniq.length == product_slugs.length
 public_spark_artifacts = artifacts.select { |artifact| artifact["type"] == "Artifact" && artifact["visibility"] == "public" && !artifact["slug"].to_s.empty? }
-routes = %w[/ /studio/ /things/ /sparks/ /characters/ /characters/coco/ /characters/izzy/ /characters/kiwi/ /characters/freya/ /characters/lucky/ /404.html] + product_slugs.map { |slug| "/things/#{slug}/" } + public_spark_artifacts.map { |artifact| "/sparks/#{artifact.fetch('slug')}/" }
+routes = %w[/ /studio/ /privacy/ /things/ /sparks/ /characters/ /characters/coco/ /characters/izzy/ /characters/kiwi/ /characters/freya/ /characters/lucky/ /404.html] + product_slugs.map { |slug| "/things/#{slug}/" } + public_spark_artifacts.map { |artifact| "/sparks/#{artifact.fetch('slug')}/" }
 
 def target_for(site, path)
   clean = URI::DEFAULT_PARSER.unescape(path.split(/[?#]/, 2).first.to_s)
@@ -206,12 +206,44 @@ end
 public_output = html_files.map { |file| File.read(file) }.join("\n")
 errors << "Public output contains a development or noncanonical production URL" if public_output.match?(%r{localhost|127\.0\.0\.1|github\.io|fluxmintdigital\.com}i)
 errors << "Reference-only assets or package directories leaked into public output" if Dir.glob(File.join(site, "**/*")).any? { |path| path.match?(%r{/ForgeSpark_Studios_Canonical_Architecture_v1\.0/|/assets/images/references/}) }
-production_sources = ["_config.yml", "_data/site.yml", "index.md", "characters.md", "things.md", "studio.md", "404.html", "robots.txt"] + Dir.glob(%w[_includes/**/* _layouts/**/* characters/**/* things/**/* _sass/**/* assets/css/**/*])
+production_sources = ["_config.yml", "_data/site.yml", "index.md", "characters.md", "things.md", "studio.md", "privacy.md", "404.html", "robots.txt"] + Dir.glob(%w[_includes/**/* _layouts/**/* characters/**/* things/**/* _sass/**/* assets/css/**/*])
 source_output = production_sources.select { |path| File.file?(File.join(root, path)) }.map { |path| File.read(File.join(root, path)) }.join("\n")
 errors << "Production source contains a development or noncanonical URL" if source_output.match?(%r{localhost|127\.0\.0\.1|github\.io|fluxmintdigital\.com}i)
 config = File.read(File.join(root, "_config.yml"))
 errors << "Jekyll URL/baseurl do not match the canonical ForgeSpark domain" unless config.match?(/^url:\s*["']?https:\/\/forgesparkstudios\.com["']?\s*$/) && config.match?(/^baseurl:\s*["']?["']?\s*$/)
 errors << "CNAME is missing from the build" unless File.read(File.join(site, "CNAME")).strip == "forgesparkstudios.com"
+privacy_file = pages["/privacy/"]
+privacy_doc = privacy_file && Nokogiri::HTML(File.read(privacy_file))
+privacy_text = privacy_doc&.text.to_s
+errors << "Privacy page is missing or does not disclose the disabled analytics state" unless privacy_doc && privacy_text.include?("Cloudflare Web Analytics") && privacy_text.include?("currently disabled until")
+errors << "Privacy page omits the provider's cookie/storage description" unless privacy_text.include?("does not store or access cookies, local storage, or session storage")
+errors << "Privacy link is missing from a footer" unless html_files.all? { |file| Nokogiri::HTML(File.read(file)).css("footer nav[aria-label='Footer navigation'] a[href='/privacy/']").any? }
+site_data = YAML.safe_load_file(File.join(root, "_data/site.yml"), permitted_classes: [], aliases: false)
+analytics_token = site_data.dig("analytics", "cloudflare_web_analytics_token").to_s
+errors << "Analytics provider configuration is missing or unexpected" unless site_data.dig("analytics", "provider") == "cloudflare-web-analytics"
+errors << "Analytics beacon rendered without a configured token" if analytics_token.empty? && html_files.any? { |file| File.read(file).include?("static.cloudflareinsights.com/beacon.min.js") }
+analytics_include = File.read(File.join(root, "_includes/analytics.html"))
+errors << "Analytics include is missing production and canonical-domain guards" unless analytics_include.include?("jekyll.environment == 'production'") && analytics_include.include?("site.url == 'https://forgesparkstudios.com'")
+errors << "Analytics include does not use Cloudflare's module beacon format" unless analytics_include.include?("type=\"module\"") && analytics_include.include?("data-cf-beacon") && analytics_include.include?("cloudflareinsights.com/beacon.min.js")
+begin
+  require "liquid"
+  analytics_template = Liquid::Template.parse(analytics_include)
+  render_analytics = lambda do |environment, url, token|
+    analytics_template.render(
+      "jekyll" => { "environment" => environment },
+      "site" => { "url" => url, "data" => { "site" => { "analytics" => { "cloudflare_web_analytics_token" => token } } } }
+    ).strip
+  end
+  configured_beacon = render_analytics.call("production", "https://forgesparkstudios.com", "fixture-token-123")
+  errors << "Configured production analytics fixture did not render the expected Cloudflare beacon" unless configured_beacon.include?("static.cloudflareinsights.com/beacon.min.js") && configured_beacon.include?(%q(data-cf-beacon='{"token":"fixture-token-123"}'))
+  errors << "Analytics must not render in development" unless render_analytics.call("development", "https://forgesparkstudios.com", "fixture-token-123").empty?
+  errors << "Analytics must not render for a noncanonical host" unless render_analytics.call("production", "http://localhost:4000", "fixture-token-123").empty?
+  errors << "Analytics must not render without a token" unless render_analytics.call("production", "https://forgesparkstudios.com", "").empty?
+rescue LoadError, Liquid::Error => error
+  errors << "Analytics conditional fixture could not be evaluated: #{error.message}"
+end
+errors << "Advertising or Google Analytics source was introduced" if source_output.match?(/adsbygoogle|googletagmanager|google-analytics|gtag\s*\(|adsense/i)
+errors << "Unexpected consent or browser storage tooling was introduced" if source_output.match?(/cookiebot|onetrust|consentmanager|localStorage|sessionStorage/i)
 css_path = File.join(site, "assets/css/main.css")
 css = File.file?(css_path) ? File.read(css_path) : ""
 errors << "Visible keyboard focus styling is missing" unless css.include?(":focus-visible")
@@ -221,7 +253,12 @@ required_font_faces = %w[Anton Montserrat].all? do |family|
   font_faces.any? { |face| face.include?(%Q(font-family:"#{family}")) && face.include?("font-display:swap") && face.match?(%r{url\("/assets/fonts/}) }
 end
 errors << "Anton or Montserrat is missing local font-display swap styling" unless required_font_faces && font_faces.length == 2 && File.file?(File.join(site, "assets/fonts/ANTON-OFL.txt")) && File.file?(File.join(site, "assets/fonts/MONTSERRAT-OFL.txt"))
-errors << "A third-party JavaScript runtime was introduced" if html_files.any? { |file| Nokogiri::HTML(File.read(file)).css("script[src]").any? }
+html_files.each do |file|
+  unexpected_scripts = Nokogiri::HTML(File.read(file)).css("script[src]").reject do |script|
+    script["src"] == "https://static.cloudflareinsights.com/beacon.min.js" && script["type"] == "module"
+  end
+  errors << "#{file.delete_prefix("#{site}/")}: unexpected external JavaScript was introduced" unless unexpected_scripts.empty?
+end
 errors << "Approved favicon, PNG icon, or Apple touch icon links are missing" if html_files.any? do |file|
   doc = Nokogiri::HTML(File.read(file))
   doc.css("link[rel='icon']").length < 5 || doc.css("link[rel='apple-touch-icon']").empty?
