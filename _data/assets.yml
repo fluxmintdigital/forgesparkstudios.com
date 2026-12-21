@@ -7,15 +7,17 @@
 - id: FS-ASSET-COCO-CHAWEINER-MEME
   type: Asset
   role: approved-chaweiner-creative-artwork
-  alt_text: Approved Coco meme artwork with the phrase “Will someone ask me about my Chaweiner?”
+  alt_text: Coco looks toward the viewer beside bold lettering.
   path: /assets/images/memes/FS_MEME_COCO_WILL_SOMEONE_ASK_ME_ABOUT_MY_CHAWEINER.png
   source_package_path: ForgeSpark_Studios_Canonical_Architecture_v1.0/24_Reference_Assets/ForgeSpark_Approved_Individual_Memes_v1.0/FS_MEME_COCO_WILL_SOMEONE_ASK_ME_ABOUT_MY_CHAWEINER.png
+  placement_priority: 1
 - id: FS-ASSET-COCO-HEART-MEME
   type: Asset
   role: approved-meme-panel
-  alt_text: Coco in the approved “Heart of the Studio” meme artwork.
+  alt_text: Coco reclining under the words “Coco est. 1912. The heart of the Studio (and a Chaweiner icon).”
   path: /assets/images/memes/FS_MEME_COCO_HEART_OF_THE_STUDIO.png
   source_package_path: ForgeSpark_Studios_Canonical_Architecture_v1.0/24_Reference_Assets/ForgeSpark_Approved_Individual_Memes_v1.0/FS_MEME_COCO_HEART_OF_THE_STUDIO.png
+  placement_priority: 1
 - id: FS-ASSET-IZZY-WEB-HERO
   type: Asset
   role: approved-website-character-presentation
@@ -25,9 +27,24 @@
 - id: FS-ASSET-IZZY-RUN-HOUSE-MEME
   type: Asset
   role: approved-meme-panel
-  alt_text: Izzy in the approved “Run This House” meme artwork.
+  alt_text: Izzy with an open mouth beside the words “I’m small, but I run this house!”
   path: /assets/images/memes/FS_MEME_IZZY_RUN_THIS_HOUSE.png
   source_package_path: ForgeSpark_Studios_Canonical_Architecture_v1.0/24_Reference_Assets/ForgeSpark_Approved_Individual_Memes_v1.0/FS_MEME_IZZY_RUN_THIS_HOUSE.png
+  placement_priority: 3
+- id: FS-ASSET-IZZY-CONCERNS-MEME
+  type: Asset
+  role: approved-meme-panel
+  alt_text: Izzy looks concerned beside the words “I have concerns.”
+  path: /assets/images/memes/FS_MEME_IZZY_I_HAVE_CONCERNS.png
+  source_package_path: ForgeSpark_Studios_Canonical_Architecture_v1.0/24_Reference_Assets/ForgeSpark_Approved_Individual_Memes_v1.0/FS_MEME_IZZY_I_HAVE_CONCERNS.png
+  placement_priority: 1
+- id: FS-ASSET-IZZY-POOR-DECISION-MEME
+  type: Asset
+  role: approved-meme-panel
+  alt_text: Izzy gives a side-eye beside the words “That seems like a poor decision.”
+  path: /assets/images/memes/FS_MEME_IZZY_POOR_DECISION.png
+  source_package_path: ForgeSpark_Studios_Canonical_Architecture_v1.0/24_Reference_Assets/ForgeSpark_Approved_Individual_Memes_v1.0/FS_MEME_IZZY_POOR_DECISION.png
+  placement_priority: 2
 - id: FS-ASSET-KIWI-WEB-HERO
   type: Asset
   role: approved-website-character-presentation
@@ -37,9 +54,24 @@
 - id: FS-ASSET-KIWI-TINY-PLANS-MEME
   type: Asset
   role: approved-meme-panel
-  alt_text: Kiwi in the approved “Tiny Kitty, Big Plans” meme artwork.
+  alt_text: Wide-eyed Kiwi beside the words “Tiny kitty, big plans.”
   path: /assets/images/memes/FS_MEME_KIWI_TINY_KITTY_BIG_PLANS.png
   source_package_path: ForgeSpark_Studios_Canonical_Architecture_v1.0/24_Reference_Assets/ForgeSpark_Approved_Individual_Memes_v1.0/FS_MEME_KIWI_TINY_KITTY_BIG_PLANS.png
+  placement_priority: 2
+- id: FS-ASSET-KIWI-RESEARCH-MEME
+  type: Asset
+  role: approved-meme-panel
+  alt_text: Kiwi in goggles at a table beside the words “Research in progress (it involves knocking things over).”
+  path: /assets/images/memes/FS_MEME_KIWI_RESEARCH_IN_PROGRESS.png
+  source_package_path: ForgeSpark_Studios_Canonical_Architecture_v1.0/24_Reference_Assets/ForgeSpark_Approved_Individual_Memes_v1.0/FS_MEME_KIWI_RESEARCH_IN_PROGRESS.png
+  placement_priority: 1
+- id: FS-ASSET-KIWI-FITS-MEME
+  type: Asset
+  role: approved-meme-panel
+  alt_text: Kiwi peeks over a box beside the words “If it fits… I sits.”
+  path: /assets/images/memes/FS_MEME_KIWI_IF_IT_FITS_I_SITS.png
+  source_package_path: ForgeSpark_Studios_Canonical_Architecture_v1.0/24_Reference_Assets/ForgeSpark_Approved_Individual_Memes_v1.0/FS_MEME_KIWI_IF_IT_FITS_I_SITS.png
+  placement_priority: 3
 - id: FS-ASSET-FREYA-WEB-HERO
   type: Asset
   role: approved-website-character-presentation
@@ -49,9 +81,24 @@
 - id: FS-ASSET-FREYA-ROYAL-NAP-MEME
   type: Asset
   role: approved-meme-panel
-  alt_text: Freya in the approved “Do Not Disturb, Royal Nap” meme artwork.
+  alt_text: Sleeping Freya beside the words “Do not disturb. (Royal nap)”
   path: /assets/images/memes/FS_MEME_FREYA_DO_NOT_DISTURB_ROYAL_NAP.png
   source_package_path: ForgeSpark_Studios_Canonical_Architecture_v1.0/24_Reference_Assets/ForgeSpark_Approved_Individual_Memes_v1.0/FS_MEME_FREYA_DO_NOT_DISTURB_ROYAL_NAP.png
+  placement_priority: 2
+- id: FS-ASSET-FREYA-JUDGMENT-MEME
+  type: Asset
+  role: approved-meme-panel
+  alt_text: Crowned Freya beside the words “Royal judgment in progress.”
+  path: /assets/images/memes/FS_MEME_FREYA_ROYAL_JUDGMENT_IN_PROGRESS.png
+  source_package_path: ForgeSpark_Studios_Canonical_Architecture_v1.0/24_Reference_Assets/ForgeSpark_Approved_Individual_Memes_v1.0/FS_MEME_FREYA_ROYAL_JUDGMENT_IN_PROGRESS.png
+  placement_priority: 1
+- id: FS-ASSET-FREYA-PET-MEME
+  type: Asset
+  role: approved-meme-panel
+  alt_text: Freya accepts a head rub beside the words “Fine… you may pet me.”
+  path: /assets/images/memes/FS_MEME_FREYA_FINE_YOU_MAY_PET_ME.png
+  source_package_path: ForgeSpark_Studios_Canonical_Architecture_v1.0/24_Reference_Assets/ForgeSpark_Approved_Individual_Memes_v1.0/FS_MEME_FREYA_FINE_YOU_MAY_PET_ME.png
+  placement_priority: 3
 - id: FS-ASSET-LUCKY-WEB-HERO
   type: Asset
   role: approved-website-character-presentation
@@ -61,6 +108,21 @@
 - id: FS-ASSET-LUCKY-GOOD-GIRL-MEME
   type: Asset
   role: approved-meme-panel
-  alt_text: Lucky in the approved “Certified Good Girl” meme artwork.
+  alt_text: Happy Lucky beside the words “Certified good girl.”
   path: /assets/images/memes/FS_MEME_LUCKY_CERTIFIED_GOOD_GIRL.png
   source_package_path: ForgeSpark_Studios_Canonical_Architecture_v1.0/24_Reference_Assets/ForgeSpark_Approved_Individual_Memes_v1.0/FS_MEME_LUCKY_CERTIFIED_GOOD_GIRL.png
+  placement_priority: 2
+- id: FS-ASSET-LUCKY-SNACKS-MEME
+  type: Asset
+  role: approved-meme-panel
+  alt_text: Lucky looks hopeful beside the words “Snacks could solve this.”
+  path: /assets/images/memes/FS_MEME_LUCKY_SNACKS_COULD_SOLVE_THIS.png
+  source_package_path: ForgeSpark_Studios_Canonical_Architecture_v1.0/24_Reference_Assets/ForgeSpark_Approved_Individual_Memes_v1.0/FS_MEME_LUCKY_SNACKS_COULD_SOLVE_THIS.png
+  placement_priority: 1
+- id: FS-ASSET-LUCKY-NAPPING-MEME
+  type: Asset
+  role: approved-meme-panel
+  alt_text: Sleeping Lucky beside the words “Hard work… (napping) done.”
+  path: /assets/images/memes/FS_MEME_LUCKY_HARD_WORK_NAPPING_DONE.png
+  source_package_path: ForgeSpark_Studios_Canonical_Architecture_v1.0/24_Reference_Assets/ForgeSpark_Approved_Individual_Memes_v1.0/FS_MEME_LUCKY_HARD_WORK_NAPPING_DONE.png
+  placement_priority: 3

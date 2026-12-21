@@ -18,6 +18,14 @@
   source: FS-ASSET-COCO-HEART-MEME
   type: depicts
   target: FS-PROP-COCO
+- id: FS-REL-IZZY-CONCERNS-MEME
+  source: FS-ASSET-IZZY-CONCERNS-MEME
+  type: depicts
+  target: FS-PROP-IZZY
+- id: FS-REL-IZZY-POOR-DECISION-MEME
+  source: FS-ASSET-IZZY-POOR-DECISION-MEME
+  type: depicts
+  target: FS-PROP-IZZY
 - id: FS-REL-IZZY-WEB-HERO
   source: FS-ASSET-IZZY-WEB-HERO
   type: depicts
@@ -34,6 +42,14 @@
   source: FS-ASSET-KIWI-TINY-PLANS-MEME
   type: depicts
   target: FS-PROP-KIWI
+- id: FS-REL-KIWI-RESEARCH-MEME
+  source: FS-ASSET-KIWI-RESEARCH-MEME
+  type: depicts
+  target: FS-PROP-KIWI
+- id: FS-REL-KIWI-FITS-MEME
+  source: FS-ASSET-KIWI-FITS-MEME
+  type: depicts
+  target: FS-PROP-KIWI
 - id: FS-REL-FREYA-WEB-HERO
   source: FS-ASSET-FREYA-WEB-HERO
   type: depicts
@@ -42,12 +58,28 @@
   source: FS-ASSET-FREYA-ROYAL-NAP-MEME
   type: depicts
   target: FS-PROP-FREYA
+- id: FS-REL-FREYA-JUDGMENT-MEME
+  source: FS-ASSET-FREYA-JUDGMENT-MEME
+  type: depicts
+  target: FS-PROP-FREYA
+- id: FS-REL-FREYA-PET-MEME
+  source: FS-ASSET-FREYA-PET-MEME
+  type: depicts
+  target: FS-PROP-FREYA
 - id: FS-REL-LUCKY-WEB-HERO
   source: FS-ASSET-LUCKY-WEB-HERO
   type: depicts
   target: FS-PROP-LUCKY
 - id: FS-REL-LUCKY-GOOD-GIRL-MEME
   source: FS-ASSET-LUCKY-GOOD-GIRL-MEME
+  type: depicts
+  target: FS-PROP-LUCKY
+- id: FS-REL-LUCKY-SNACKS-MEME
+  source: FS-ASSET-LUCKY-SNACKS-MEME
+  type: depicts
+  target: FS-PROP-LUCKY
+- id: FS-REL-LUCKY-NAPPING-MEME
+  source: FS-ASSET-LUCKY-NAPPING-MEME
   type: depicts
   target: FS-PROP-LUCKY
 - id: FS-REL-COCO-TANK

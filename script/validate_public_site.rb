@@ -4,6 +4,7 @@
 require "nokogiri"
 require "uri"
 require "yaml"
+require "json"
 
 root = File.expand_path("..", __dir__)
 site = File.join(root, "_site")
@@ -12,6 +13,27 @@ products = YAML.safe_load_file(File.join(root, "_data/products.yml"), permitted_
 relationships = YAML.safe_load_file(File.join(root, "_data/relationships.yml"), permitted_classes: [], aliases: false)
 artifacts = YAML.safe_load_file(File.join(root, "_data/artifacts.yml"), permitted_classes: [], aliases: false)
 properties = YAML.safe_load_file(File.join(root, "_data/properties.yml"), permitted_classes: [], aliases: false)
+assets = YAML.safe_load_file(File.join(root, "_data/assets.yml"), permitted_classes: [], aliases: false)
+manifest_path = File.join(root, "ForgeSpark_Studios_Canonical_Architecture_v1.0/24_Reference_Assets/ForgeSpark_Approved_Individual_Memes_v1.0/MEME_ASSET_MANIFEST.json")
+meme_manifest = JSON.parse(File.read(manifest_path))
+approved_meme_names = meme_manifest.fetch("included_files")
+approved_meme_assets = assets.select { |asset| asset.fetch("path", "").start_with?("/assets/images/memes/") }
+actual_meme_names = approved_meme_assets.map { |asset| File.basename(asset.fetch("path")) }
+errors << "Approved meme Asset records do not match the package allowlist" unless actual_meme_names.sort == approved_meme_names.sort
+errors << "An excluded/misattributed meme has an Asset record" if assets.any? { |asset| File.basename(asset.fetch("path", "")).include?("MISSION_FIND_BIGGER_SNACKS") }
+approved_meme_assets.each do |asset|
+  errors << "#{asset['id']}: approved meme is missing meaningful alt text" if asset["alt_text"].to_s.strip.empty?
+  depiction = relationships.find { |rel| rel["source"] == asset["id"] && rel["type"] == "depicts" }
+  errors << "#{asset['id']}: approved meme lacks a Character depiction relationship" unless depiction && properties.any? { |property| property["id"] == depiction["target"] && property["type"] == "Character" }
+  errors << "#{asset['id']}: approved meme lacks a numeric curation priority" unless asset["placement_priority"].is_a?(Integer)
+  rendered_files = Dir.glob(File.join(site, "**/*.html"))
+  rendered_files.each do |file|
+    doc = Nokogiri::HTML(File.read(file))
+    doc.css("img").select { |image| image["src"] == asset["path"] }.each do |image|
+      errors << "#{file.delete_prefix("#{site}/")}: alt text does not match #{asset['id']} data" unless image["alt"] == asset["alt_text"]
+    end
+  end
+end
 product_slugs = products.map { |product| product.fetch("slug", "") }
 errors << "Product slugs must be present, URL-safe, and unique" unless product_slugs.all? { |slug| slug.match?(/\A[a-z0-9]+(?:-[a-z0-9]+)*\z/) } && product_slugs.uniq.length == product_slugs.length
 routes = %w[/ /studio/ /things/ /characters/ /characters/coco/ /characters/izzy/ /characters/kiwi/ /characters/freya/ /characters/lucky/] + product_slugs.map { |slug| "/things/#{slug}/" }
@@ -44,6 +66,9 @@ html_files.each do |file|
   ids = doc.css("[id]").map { |node| node["id"] }
   duplicates = ids.tally.select { |_id, count| count > 1 }.keys
   errors << "#{rel}: duplicate IDs #{duplicates.join(', ')}" unless duplicates.empty?
+  asset_ids = doc.css("[data-asset-id]").map { |node| node["data-asset-id"] }
+  repeated_assets = asset_ids.tally.select { |_id, count| count > 1 }.keys
+  errors << "#{rel}: duplicate Asset placement IDs #{repeated_assets.join(', ')}" unless repeated_assets.empty?
   errors << "#{rel}: expected one H1" unless doc.css("h1").length == 1
   errors << "#{rel}: missing semantic banner/header landmark" unless doc.css("body > header").length == 1
   errors << "#{rel}: expected one main landmark" unless doc.css("main").length == 1
@@ -103,6 +128,12 @@ end
   doc = Nokogiri::HTML(File.read(pages[route]))
   errors << "#{route}: missing approved hero image" unless doc.css(".character-hero img").length == 1
   errors << "#{route}: missing Character identity" if doc.css(".character-identity").text.strip.empty?
+  property = properties.find { |item| item["slug"] == slug }
+  related_meme_assets = approved_meme_assets.select do |asset|
+    relationships.any? { |rel| rel["source"] == asset["id"] && rel["type"] == "depicts" && rel["target"] == property["id"] }
+  end
+  missing_meme_files = related_meme_assets.reject { |asset| File.read(pages[route]).include?(asset["path"]) }
+  errors << "#{route}: missing approved related meme Assets #{missing_meme_files.map { |asset| File.basename(asset['path']) }.join(', ')}" unless missing_meme_files.empty?
 end
 
 things = pages["/things/"] && Nokogiri::HTML(File.read(pages["/things/"]))
@@ -143,4 +174,4 @@ errors << "Visible keyboard focus styling is missing" unless css.include?(":focu
 errors << "Reduced-motion support is missing" unless css.include?("prefers-reduced-motion")
 
 abort errors.uniq.join("\n") unless errors.empty?
-puts "Public site valid: #{routes.length} routes, #{html_files.length} HTML files, local references resolved, unique Product slugs, breadcrumbs, relationships, metadata and truthful Product states verified."
+puts "Public site valid: #{routes.length} routes, #{html_files.length} HTML files, approved meme allowlist, Character relationships, alt text and placements, local references, breadcrumbs, metadata and truthful Product states verified."

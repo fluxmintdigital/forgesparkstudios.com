@@ -4,7 +4,7 @@
 {% for edge in hero_edges %}{% assign candidate = site.data.assets | where: 'id', edge.source | first %}{% if candidate.role == 'approved-website-character-presentation' %}{% assign hero = candidate %}{% endif %}{% endfor %}
 <article class="character-card character-card--{{ include.character.slug }}">
   <a class="character-card__link" href="{{ '/characters/' | append: include.character.slug | append: '/' | relative_url }}">
-    <div class="character-card__image">{% if hero %}<img src="{{ hero.path | relative_url }}" alt="" loading="lazy" width="720" height="720">{% endif %}</div>
+    <div class="character-card__image">{% if hero %}<img src="{{ hero.path | relative_url }}" data-asset-id="{{ hero.id }}" alt="" loading="lazy" width="720" height="720">{% endif %}</div>
     <div class="character-card__body"><p class="eyebrow">Character / Property</p><h2>{{ include.character.name }}</h2><p class="character-card__identity">{{ include.character.identity }}</p>{% if signals %}<p class="character-card__signals">{{ signals.signals | join: ' · ' }}</p>{% endif %}<span class="card-arrow">Explore {{ include.character.name }} <span aria-hidden="true">↗</span></span></div>
   </a>
 </article>

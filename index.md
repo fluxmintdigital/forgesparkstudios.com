@@ -17,11 +17,13 @@ page_class: home
     <div class="home-hero__mark" aria-hidden="true"><span class="orbit orbit--one"></span><span class="orbit orbit--two"></span><span class="spark-dot spark-dot--one"></span><span class="spark-dot spark-dot--two"></span></div>
   </section>
 
+  {% include character-ensemble.html %}
+
   <section class="home-feature section-wrap" aria-labelledby="home-feature-title">
     {% include artifact-feature.html artifact_id='FS-ART-COCO-CHAWEINER-GRAPHIC' heading_id='home-feature-title' %}
   </section>
 
-  <section class="home-characters section-wrap" aria-labelledby="home-characters-title"><div class="section-heading"><p class="eyebrow">Recurring Properties</p><h2 id="home-characters-title">Characters in the work</h2></div><div class="character-grid">{% for character in site.data.properties limit: 3 %}{% include character-card.html character=character %}{% endfor %}</div><p><a class="text-link" href="{{ '/characters/' | relative_url }}">Explore all five Characters</a></p></section>
+  <section class="home-meme" aria-labelledby="home-meme-title"><div class="home-meme__intro"><p class="eyebrow">A moment from the work</p><h2 id="home-meme-title">An Izzy moment.</h2><p>An approved meme from the ForgeSpark package.</p><a class="text-link" href="{{ '/characters/izzy/' | relative_url }}">Explore Izzy’s Character page</a></div>{% include meme-card.html asset_id='FS-ASSET-IZZY-CONCERNS-MEME' size='featured' %}</section>
 
   <section class="home-explore section-wrap" aria-label="Explore ForgeSpark">
     <a class="explore-card explore-card--light" href="{{ '/characters/' | relative_url }}"><span class="eyebrow">Properties</span><h2>Characters</h2><p>Coco, Izzy, Kiwi, Freya, and Lucky.</p><span class="card-arrow">Meet them <span aria-hidden="true">↗</span></span></a>

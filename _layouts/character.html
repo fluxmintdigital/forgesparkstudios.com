@@ -9,14 +9,14 @@ layout: default
   {% include breadcrumbs.html section_label='Characters' section_url='/characters/' current_label=character.name %}
   <header class="character-hero">
     <div class="character-hero__copy"><p class="eyebrow">Character / Property</p><h1>{{ character.name }}</h1><p class="character-identity">{{ character.identity }}</p>{% if signals %}<p class="character-signal-label">In the work:</p><ul class="character-signals">{% for signal in signals.signals %}<li>{{ signal }}</li>{% endfor %}</ul>{% endif %}</div>
-    <div class="character-hero__art">{% for edge in hero_edges %}{% assign asset = site.data.assets | where: 'id', edge.source | first %}{% if asset.role == 'approved-website-character-presentation' %}<img src="{{ asset.path | relative_url }}" alt="" width="900" height="900" fetchpriority="high">{% endif %}{% endfor %}</div>
+    <div class="character-hero__art">{% for edge in hero_edges %}{% assign asset = site.data.assets | where: 'id', edge.source | first %}{% if asset.role == 'approved-website-character-presentation' %}<img src="{{ asset.path | relative_url }}" data-asset-id="{{ asset.id }}" alt="" width="900" height="900" fetchpriority="high">{% endif %}{% endfor %}</div>
   </header>
+  {% include meme-curation.html position='feature' property_id=character.id character_name=character.name %}
   {% for edge in property_edges %}{% assign artifact = site.data.artifacts | where: 'id', edge.source | first %}{% if artifact %}
   <section class="related-work section-wrap" aria-labelledby="related-work-title"><div class="section-heading"><p class="eyebrow">From this Property</p><h2 id="related-work-title">Related work</h2></div>
     {% include artifact-feature.html artifact_id=artifact.id %}
     {% include related-things.html artifact_id=artifact.id heading_id='character-related-things-title' %}
   </section>{% endif %}{% endfor %}
-  {% assign meme_count = 0 %}{% for edge in hero_edges %}{% assign asset = site.data.assets | where: 'id', edge.source | first %}{% if asset.role == 'approved-meme-panel' %}{% assign meme_count = meme_count | plus: 1 %}{% endif %}{% endfor %}
-  {% if meme_count > 0 %}<section class="meme-section section-wrap" aria-labelledby="memes-title"><div class="section-heading"><p class="eyebrow">Approved creative</p><h2 id="memes-title">{{ character.name }} in the work</h2></div><div class="meme-grid">{% for edge in hero_edges %}{% assign asset = site.data.assets | where: 'id', edge.source | first %}{% if asset.role == 'approved-meme-panel' %}<figure><img src="{{ asset.path | relative_url }}" alt="{{ asset.alt_text | escape }}" loading="lazy"></figure>{% endif %}{% endfor %}</div></section>{% endif %}
+  {% include meme-curation.html position='secondary' property_id=character.id character_name=character.name %}
   <p class="return-link"><a href="{{ '/characters/' | relative_url }}">← All Characters</a></p>
 </div>

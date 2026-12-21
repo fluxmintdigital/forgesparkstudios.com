@@ -162,6 +162,30 @@ h2 { font-size: clamp(2.1rem, 4vw, 3.5rem); }
 .related-things__list a { min-height: 3.2rem; padding: .65rem .8rem; display: flex; align-items: center; justify-content: space-between; gap: .65rem; border: 1px solid #624783; border-radius: var(--radius-md); color: var(--white); text-decoration: none; }
 .home-characters { padding-block: 1rem 3rem; }
 .home-characters > p { margin-top: 1.4rem; }
+.home-ensemble { padding-block: 2.5rem 4rem; }
+.home-ensemble .character-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .8rem; padding-block: 1rem 1.2rem; }
+.home-ensemble .character-card__body { padding: .9rem; }
+.home-ensemble .character-card h2 { font-size: clamp(1.45rem, 2vw, 2rem); }
+.home-ensemble .character-card__signals { font-size: .78rem; }
+.home-ensemble__link { margin: 0; }
+.meme-card { margin: 0; overflow: hidden; border: 1px solid #654c7e; border-radius: var(--radius-md); background: #17151c; }
+.meme-card img { display: block; width: 100%; height: auto; }
+.meme-feature { margin-block: 1rem 3.5rem; padding-block: 2.5rem; display: grid; grid-template-columns: minmax(12rem, .55fr) minmax(0, 1fr); align-items: center; gap: clamp(1.5rem, 5vw, 5rem); border-block: 1px solid var(--line-dark); }
+.meme-feature__copy h2 { max-width: 12ch; font-size: clamp(2.5rem, 5.5vw, 4.5rem); }
+.meme-feature__art { min-width: 0; }
+.meme-card--featured { border-radius: var(--radius-lg); }
+.meme-secondary { padding-block: 2.5rem; border-top: 1px solid var(--line-dark); }
+.meme-secondary__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 1rem; }
+.things-artifact { padding-block: 2rem; }
+.home-meme { margin-block: 1rem 4rem; padding: clamp(1.25rem, 5vw, 4rem) var(--page-gutter); display: grid; grid-template-columns: minmax(12rem, .55fr) minmax(0, .85fr); align-items: center; gap: clamp(1.5rem, 6vw, 6rem); color: var(--forge-black); background: var(--parchment); }
+.home-meme__intro { max-width: 32rem; }
+.home-meme__intro h2 { max-width: 10ch; font-size: clamp(2.7rem, 5vw, 4.8rem); }
+.home-meme__intro > p:not(.eyebrow) { color: #393640; }
+.home-meme .text-link { color: #39126f; }
+.home-meme .meme-card { width: min(100%, 46rem); justify-self: center; }
+@media (max-width: 66rem) {
+  .home-ensemble .character-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 @media (max-width: 66rem) {
   .thing-detail__hero { gap: 2rem; }
   .character-page--kiwi .character-hero { grid-template-columns: .9fr 1.1fr; }
@@ -177,6 +201,7 @@ h2 { font-size: clamp(2.1rem, 4vw, 3.5rem); }
   .site-brand img { width: min(11rem, 53vw); }
   .site-footer { align-items: flex-start; flex-direction: column; }
   .character-grid, .things-grid, .home-explore { grid-template-columns: 1fr; }
+  .home-ensemble .character-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .character-grid { gap: .8rem; }
   .character-card__link { display: grid; grid-template-columns: minmax(7rem, .62fr) 1fr; align-items: center; }
   .character-card__image { min-height: 11rem; aspect-ratio: 1 / 1.05; }
@@ -189,6 +214,16 @@ h2 { font-size: clamp(2.1rem, 4vw, 3.5rem); }
   .character-hero__copy { padding-block: 2.4rem .5rem; }
   .character-hero__art { height: min(110vw, 34rem); margin-inline: calc(-1 * var(--page-gutter)); }
   .artifact-feature, .things-source, .home-feature, .thing-detail__hero { grid-template-columns: 1fr; }
+  .meme-feature, .home-meme { grid-template-columns: 1fr; gap: 1rem; }
+  .meme-feature { padding-block: 2rem; }
+  .meme-feature__copy h2, .home-meme__intro h2 { max-width: 14ch; }
+  .meme-secondary__grid { grid-template-columns: 1fr; gap: .8rem; }
+  .meme-secondary { padding-block: 2rem; }
+  .home-ensemble { padding-block: 1rem 2.5rem; }
+  .home-ensemble .character-card__link { display: block; }
+  .home-ensemble .character-card__image { min-height: 0; aspect-ratio: 1 / .82; }
+  .home-ensemble .character-card__body { padding: .75rem; }
+  .home-ensemble .character-card h2 { font-size: 1.45rem; }
   .artifact-feature img { max-height: 21rem; }
   .things-source { padding: 1.25rem var(--page-gutter); }
   .things-source img { max-height: 17rem; }
