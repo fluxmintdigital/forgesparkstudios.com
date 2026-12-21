@@ -31,7 +31,8 @@ expected = [
 ].freeze
 scenario = { "id" => "FS-ART-KIWI-WHAT-WOULD-KIWI-INVESTIGATE-FIRST", "title" => "Research in Progress: What Would Kiwi Investigate First?", "slug" => "what-would-kiwi-investigate-first", "property" => "FS-PROP-KIWI", "asset" => "FS-ASSET-KIWI-WEB-HERO" }.freeze
 concern_index = { "id" => "FS-ART-IZZY-CONCERN-INDEX", "title" => "What If Concern Were a Measurement System?", "slug" => "what-if-concern-were-a-measurement-system", "property" => "FS-PROP-IZZY", "asset" => "FS-ASSET-IZZY-WEB-HERO" }.freeze
-what_if_fixtures = [scenario, concern_index].freeze
+royal_approval = { "id" => "FS-ART-FREYA-ROYAL-APPROVAL-CERTIFICATION", "title" => "What If Royal Approval Required Certification?", "slug" => "what-if-royal-approval-required-certification", "property" => "FS-PROP-FREYA", "asset" => "FS-ASSET-FREYA-WEB-HERO" }.freeze
+what_if_fixtures = [scenario, concern_index, royal_approval].freeze
 
 load_records = lambda do |name|
   YAML.safe_load_file(File.join(options[:data_dir], "#{name}.yml"), permitted_classes: [], aliases: false)
@@ -91,6 +92,18 @@ if concern_artifact
   errors << "Izzy Concern Index companion relationship must point to the existing I Have Concerns Artifact" unless companion_edges.length == 1 && companion_edges.first["target"] == "FS-ART-IZZY-I-HAVE-CONCERNS"
 end
 
+royal_artifact = artifacts.find { |record| record["id"] == royal_approval["id"] }
+if royal_artifact
+  errors << "Royal Approval Certification Artifact identity, form, lifecycle, or visibility is invalid" unless royal_artifact.values_at("title", "slug", "form", "state", "visibility") == [royal_approval["title"], royal_approval["slug"], "what-if", "Final", "public"]
+  property_edges = relationships.select { |edge| edge["source"] == royal_approval["id"] && edge["type"] == "belongs_to_property" }
+  errors << "Royal Approval Certification must belong to the existing Freya Character Property" unless property_edges.length == 1 && property_edges.first["target"] == royal_approval["property"] && properties.any? { |property| property["id"] == royal_approval["property"] && property["type"] == "Character" }
+  asset_edges = relationships.select { |edge| edge["source"] == royal_approval["id"] && edge["type"] == "uses_asset" }
+  royal_asset = assets.find { |asset| asset["id"] == royal_approval["asset"] }
+  errors << "Royal Approval Certification must use the approved Freya website Character Asset" unless asset_edges.length == 1 && asset_edges.first["target"] == royal_approval["asset"] && royal_asset && royal_asset["role"] == "approved-website-character-presentation" && File.file?(File.join(root, royal_asset.fetch("path").delete_prefix("/")))
+  companion_edges = relationships.select { |edge| edge["source"] == royal_approval["id"] && edge["type"] == "companion_to" }
+  errors << "Royal Approval Certification companion relationship must point to Royal Judgment in Progress" unless companion_edges.length == 1 && companion_edges.first["target"] == "FS-ART-FREYA-ROYAL-JUDGMENT-IN-PROGRESS"
+end
+
 if options[:site_dir]
   site = options[:site_dir]
   index_path = File.join(site, "sparks/index.html")
@@ -107,6 +120,8 @@ if options[:site_dir]
     errors << "Kiwi synthetic scenario is not grouped with Kiwi's related Sparks" unless kiwi_group && kiwi_group.css("a[href='/sparks/#{scenario['slug']}/']").any? && kiwi_group.css(".spark-card__form").any? { |label| label.text.include?("Synthetic scenario") }
     izzy_group = index.css(".spark-character-group").find { |group| group.at_css("#spark-group-izzy") }
     errors << "Izzy Concern Index is not grouped with Izzy's related Sparks" unless izzy_group && izzy_group.css("a[href='/sparks/#{concern_index['slug']}/']").any? && izzy_group.css(".spark-card__form").any? { |label| label.text.include?("Fictional framework") }
+    freya_group = index.css(".spark-character-group").find { |group| group.at_css("#spark-group-freya") }
+    errors << "Royal Approval Certification is not grouped with Freya's related Sparks" unless freya_group && freya_group.css("a[href='/sparks/#{royal_approval['slug']}/']").any? && freya_group.css(".spark-card__form").any? { |label| label.text.include?("Fictional framework") }
   end
   all_fixtures.each do |fixture|
     route = File.join(site, "sparks", fixture["slug"], "index.html")
@@ -153,6 +168,20 @@ if options[:site_dir]
     errors << "Izzy Concern Index companion Artifact link is missing" unless doc.css(".artifact-companions a[href='/sparks/i-have-concerns/']").any?
     errors << "Izzy Concern Index must not fabricate Product links" unless doc.css(".related-things__list a").empty?
   end
+  royal_route = File.join(site, "sparks", royal_approval["slug"], "index.html")
+  if File.file?(royal_route)
+    doc = Nokogiri::HTML(File.read(royal_route))
+    text = doc.text.gsub(/\s+/, " ").strip
+    disclosure = doc.at_css(".fictional-disclosure")
+    required_disclosure = "The Royal Approval Certification is a humorous ForgeSpark concept. It is not an animal-behavior, veterinary, product-testing, or real certification system, and Freya did not evaluate the scenarios described here."
+    errors << "Royal Approval Certification fictional disclosure is missing or unclear" unless disclosure && disclosure.at_css(".eyebrow")&.text&.strip == "Fictional framework" && disclosure.text.gsub(/\s+/, " ").include?(required_disclosure)
+    errors << "Royal Approval Certification disclosure must appear before its artwork" unless disclosure && doc.at_css(".spark-detail__heading")&.next_element == disclosure && disclosure.next_element&.name == "figure"
+    required_content = ["RAC-P", "RAC-C", "RAC-A", "RAC-R", "RAC-D", "Folded blanket on the sofa", "Expensive cat bed", "Sunny windowsill", "Newly washed blanket", "Laptop keyboard", "Certification rules", "Important limitation", "The standards are published"]
+    errors << "Royal Approval Certification content is incomplete" unless required_content.all? { |phrase| text.include?(phrase) }
+    errors << "Royal Approval Certification must not claim a real evaluation or approval" if text.match?(/Freya actually (?:evaluated|approved|certified)|Freya-approved product/i)
+    errors << "Royal Approval Certification companion Artifact link is missing" unless doc.css(".artifact-companions a[href='/sparks/royal-judgment-in-progress/']").any?
+    errors << "Royal Approval Certification must not fabricate Product links" unless doc.css(".related-things__list a").empty?
+  end
   errors << "Experiments route was created for the synthetic scenario" if File.file?(File.join(site, "experiments/index.html"))
   %w[coco izzy kiwi freya lucky].each do |slug|
     route = File.join(site, "characters", slug, "index.html")
@@ -176,4 +205,4 @@ if options[:site_dir]
 end
 
 abort errors.uniq.join("\n") unless errors.empty?
-puts "Sparks valid: 14 approved meme Artifacts and two What If? Artifacts, Character/Asset relationships, and #{options[:site_dir] ? 'all public routes' : 'canonical data'} verified."
+puts "Sparks valid: 14 approved meme Artifacts and three What If? Artifacts, Character/Asset relationships, and #{options[:site_dir] ? 'all public routes' : 'canonical data'} verified."

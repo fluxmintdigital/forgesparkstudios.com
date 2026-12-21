@@ -185,7 +185,7 @@ end
 
 all_html = html_files.map { |f| File.read(f) }.join("\n")
 errors << "An unpopulated Watch or Experiments section is exposed" if all_html.match?(/<nav[^>]*aria-label="(?:Main|Compact main|Footer) navigation"[^>]*>.*?\b(?:Watch|Experiments)\b/m)
-errors << "Sparks is exposed without sixteen qualifying public Artifacts" if all_html.match?(/aria-label="(?:Main|Compact main|Footer) navigation"/) && public_spark_artifacts.length != 16
+errors << "Sparks is exposed without seventeen qualifying public Artifacts" if all_html.match?(/aria-label="(?:Main|Compact main|Footer) navigation"/) && public_spark_artifacts.length != 17
 errors << "A public Spark Artifact lacks a stable slug" unless public_spark_artifacts.all? { |artifact| artifact["slug"].to_s.match?(/\A[a-z0-9]+(?:-[a-z0-9]+)*\z/) } && public_spark_artifacts.map { |artifact| artifact["slug"] }.uniq.length == public_spark_artifacts.length
 errors << "The excluded Coco snack meme leaked into the public build" if Dir.glob(File.join(site, "**/*")).any? { |p| File.file?(p) && File.basename(p).include?("MISSION_FIND_BIGGER_SNACKS") }
 errors << "Sitemap is missing" unless File.file?(File.join(site, "sitemap.xml"))

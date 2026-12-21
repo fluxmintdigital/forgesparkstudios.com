@@ -7,7 +7,8 @@ mode: forge
 page_class: spark-detail spark-detail--what-if
 artifact_id: FS-ART-IZZY-CONCERN-INDEX
 card_label: Fictional framework
-fictional_disclosure: true
+fictional_disclosure: "The Izzy Concern Index is a humorous ForgeSpark concept. It is not a safety, engineering, behavioral, or scientific measurement system, and Izzy did not evaluate the scenarios described here."
+artwork_note: "Approved Izzy artwork represents the Character; it does not depict an actual evaluation."
 image:
   path: /assets/images/characters/FS_WEB_CHAR_IZZY_HERO_CUTOUT_APPROVED.png
   alt: Izzy, the Pomchi.

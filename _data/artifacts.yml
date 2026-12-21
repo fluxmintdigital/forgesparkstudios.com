@@ -110,3 +110,10 @@
   form: what-if
   state: Final
   visibility: public
+- id: FS-ART-FREYA-ROYAL-APPROVAL-CERTIFICATION
+  type: Artifact
+  title: "What If Royal Approval Required Certification?"
+  slug: what-if-royal-approval-required-certification
+  form: what-if
+  state: Final
+  visibility: public
