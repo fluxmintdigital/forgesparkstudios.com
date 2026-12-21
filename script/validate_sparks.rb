@@ -32,7 +32,8 @@ expected = [
 scenario = { "id" => "FS-ART-KIWI-WHAT-WOULD-KIWI-INVESTIGATE-FIRST", "title" => "Research in Progress: What Would Kiwi Investigate First?", "slug" => "what-would-kiwi-investigate-first", "property" => "FS-PROP-KIWI", "asset" => "FS-ASSET-KIWI-WEB-HERO" }.freeze
 concern_index = { "id" => "FS-ART-IZZY-CONCERN-INDEX", "title" => "What If Concern Were a Measurement System?", "slug" => "what-if-concern-were-a-measurement-system", "property" => "FS-PROP-IZZY", "asset" => "FS-ASSET-IZZY-WEB-HERO" }.freeze
 royal_approval = { "id" => "FS-ART-FREYA-ROYAL-APPROVAL-CERTIFICATION", "title" => "What If Royal Approval Required Certification?", "slug" => "what-if-royal-approval-required-certification", "property" => "FS-PROP-FREYA", "asset" => "FS-ASSET-FREYA-WEB-HERO" }.freeze
-what_if_fixtures = [scenario, concern_index, royal_approval].freeze
+snack_protocol = { "id" => "FS-ART-LUCKY-SNACK-TROUBLESHOOTING-PROTOCOL", "title" => "What If Snacks Were a Legitimate Troubleshooting Method?", "slug" => "what-if-snacks-were-a-legitimate-troubleshooting-method", "property" => "FS-PROP-LUCKY", "asset" => "FS-ASSET-LUCKY-WEB-HERO" }.freeze
+what_if_fixtures = [scenario, concern_index, royal_approval, snack_protocol].freeze
 
 load_records = lambda do |name|
   YAML.safe_load_file(File.join(options[:data_dir], "#{name}.yml"), permitted_classes: [], aliases: false)
@@ -104,6 +105,18 @@ if royal_artifact
   errors << "Royal Approval Certification companion relationship must point to Royal Judgment in Progress" unless companion_edges.length == 1 && companion_edges.first["target"] == "FS-ART-FREYA-ROYAL-JUDGMENT-IN-PROGRESS"
 end
 
+snack_artifact = artifacts.find { |record| record["id"] == snack_protocol["id"] }
+if snack_artifact
+  errors << "Snack-Based Troubleshooting Protocol Artifact identity, form, lifecycle, or visibility is invalid" unless snack_artifact.values_at("title", "slug", "form", "state", "visibility") == [snack_protocol["title"], snack_protocol["slug"], "what-if", "Final", "public"]
+  property_edges = relationships.select { |edge| edge["source"] == snack_protocol["id"] && edge["type"] == "belongs_to_property" }
+  errors << "Snack-Based Troubleshooting Protocol must belong to the existing Lucky Character Property" unless property_edges.length == 1 && property_edges.first["target"] == snack_protocol["property"] && properties.any? { |property| property["id"] == snack_protocol["property"] && property["type"] == "Character" }
+  asset_edges = relationships.select { |edge| edge["source"] == snack_protocol["id"] && edge["type"] == "uses_asset" }
+  snack_asset = assets.find { |asset| asset["id"] == snack_protocol["asset"] }
+  errors << "Snack-Based Troubleshooting Protocol must use the approved Lucky website Character Asset" unless asset_edges.length == 1 && asset_edges.first["target"] == snack_protocol["asset"] && snack_asset && snack_asset["role"] == "approved-website-character-presentation" && File.file?(File.join(root, snack_asset.fetch("path").delete_prefix("/")))
+  companion_edges = relationships.select { |edge| edge["source"] == snack_protocol["id"] && edge["type"] == "companion_to" }
+  errors << "Snack-Based Troubleshooting Protocol companion relationship must point to Snacks Could Solve This" unless companion_edges.length == 1 && companion_edges.first["target"] == "FS-ART-LUCKY-SNACKS-COULD-SOLVE-THIS"
+end
+
 if options[:site_dir]
   site = options[:site_dir]
   index_path = File.join(site, "sparks/index.html")
@@ -122,6 +135,8 @@ if options[:site_dir]
     errors << "Izzy Concern Index is not grouped with Izzy's related Sparks" unless izzy_group && izzy_group.css("a[href='/sparks/#{concern_index['slug']}/']").any? && izzy_group.css(".spark-card__form").any? { |label| label.text.include?("Fictional framework") }
     freya_group = index.css(".spark-character-group").find { |group| group.at_css("#spark-group-freya") }
     errors << "Royal Approval Certification is not grouped with Freya's related Sparks" unless freya_group && freya_group.css("a[href='/sparks/#{royal_approval['slug']}/']").any? && freya_group.css(".spark-card__form").any? { |label| label.text.include?("Fictional framework") }
+    lucky_group = index.css(".spark-character-group").find { |group| group.at_css("#spark-group-lucky") }
+    errors << "Snack-Based Troubleshooting Protocol is not grouped with Lucky's related Sparks" unless lucky_group && lucky_group.css("a[href='/sparks/#{snack_protocol['slug']}/']").any? && lucky_group.css(".spark-card__form").any? { |label| label.text.include?("Fictional framework") }
   end
   all_fixtures.each do |fixture|
     route = File.join(site, "sparks", fixture["slug"], "index.html")
@@ -182,6 +197,21 @@ if options[:site_dir]
     errors << "Royal Approval Certification companion Artifact link is missing" unless doc.css(".artifact-companions a[href='/sparks/royal-judgment-in-progress/']").any?
     errors << "Royal Approval Certification must not fabricate Product links" unless doc.css(".related-things__list a").empty?
   end
+  snack_route = File.join(site, "sparks", snack_protocol["slug"], "index.html")
+  if File.file?(snack_route)
+    doc = Nokogiri::HTML(File.read(snack_route))
+    text = doc.text.gsub(/\s+/, " ").strip
+    disclosure = doc.at_css(".fictional-disclosure")
+    required_disclosure = "The Snack-Based Troubleshooting Protocol is a humorous ForgeSpark concept. It is not an engineering, diagnostic, medical, nutritional, or safety procedure, and Lucky did not evaluate the scenarios described here."
+    errors << "Snack-Based Troubleshooting Protocol fictional disclosure is missing or unclear" unless disclosure && disclosure.at_css(".eyebrow")&.text&.strip == "Fictional framework" && disclosure.text.gsub(/\s+/, " ").include?(required_disclosure)
+    errors << "Snack-Based Troubleshooting Protocol disclosure must appear before its artwork" unless disclosure && doc.at_css(".spark-detail__heading")&.next_element == disclosure && disclosure.next_element&.name == "figure"
+    required_content = ["Step 1 — Identify the Problem", "Snack-compatible examples", "Not snack-compatible", "Establish the Baseline", "Model A — Human Intervention", "Model B — Lucky Intervention", "SBTP-A", "SBTP-B", "SBTP-C", "SBTP-D", "Printer failure", "Furniture assembly", "Creative block", "Lucky has not had a snack recently", "Protocol constraints", "Correlation is not causation", "We cannot claim"]
+    errors << "Snack-Based Troubleshooting Protocol content is incomplete" unless required_content.all? { |phrase| text.include?(phrase) }
+    positive_claim_text = text.split(/(?<=[.!?])\s+/).reject { |sentence| sentence.match?(/cannot claim|not an engineering|did not evaluate/i) }.join(" ")
+    errors << "Snack-Based Troubleshooting Protocol must not claim actual Lucky participation or technical efficacy" if positive_claim_text.match?(/Lucky actually (?:evaluated|participated|developed)|snacks (?:actually )?(?:repair|fix) technical systems/i)
+    errors << "Snack-Based Troubleshooting Protocol companion Artifact link is missing" unless doc.css(".artifact-companions a[href='/sparks/snacks-could-solve-this/']").any?
+    errors << "Snack-Based Troubleshooting Protocol must not fabricate Product links" unless doc.css(".related-things__list a").empty?
+  end
   errors << "Experiments route was created for the synthetic scenario" if File.file?(File.join(site, "experiments/index.html"))
   %w[coco izzy kiwi freya lucky].each do |slug|
     route = File.join(site, "characters", slug, "index.html")
@@ -205,4 +235,4 @@ if options[:site_dir]
 end
 
 abort errors.uniq.join("\n") unless errors.empty?
-puts "Sparks valid: 14 approved meme Artifacts and three What If? Artifacts, Character/Asset relationships, and #{options[:site_dir] ? 'all public routes' : 'canonical data'} verified."
+puts "Sparks valid: 14 approved meme Artifacts and four What If? Artifacts, Character/Asset relationships, and #{options[:site_dir] ? 'all public routes' : 'canonical data'} verified."

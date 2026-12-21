@@ -117,3 +117,10 @@
   form: what-if
   state: Final
   visibility: public
+- id: FS-ART-LUCKY-SNACK-TROUBLESHOOTING-PROTOCOL
+  type: Artifact
+  title: "What If Snacks Were a Legitimate Troubleshooting Method?"
+  slug: what-if-snacks-were-a-legitimate-troubleshooting-method
+  form: what-if
+  state: Final
+  visibility: public
