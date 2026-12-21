@@ -152,3 +152,17 @@
   form: sideways-observation
   state: Final
   visibility: public
+- id: FS-ART-FREYA-THE-EXPENSIVE-OPTION-IS-NOT-AUTHORITY
+  type: Artifact
+  title: "The Expensive Option Is Not an Authority"
+  slug: the-expensive-option-is-not-an-authority
+  form: sideways-observation
+  state: Final
+  visibility: public
+- id: FS-ART-LUCKY-SOMETIMES-THE-JOB-IS-BEING-THERE
+  type: Artifact
+  title: "Sometimes the Job Is Just Being There"
+  slug: sometimes-the-job-is-just-being-there
+  form: sideways-observation
+  state: Final
+  visibility: public

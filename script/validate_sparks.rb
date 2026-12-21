@@ -37,7 +37,9 @@ chaweiner_classification = { "id" => "FS-ART-COCO-CHAWEINER-DESIGN-CLASSIFICATIO
 sideways_fixtures = [
   { "id" => "FS-ART-IZZY-THE-LOOK-BEFORE-THE-PROBLEM", "title" => "The Problem Usually Starts Before Izzy Looks Concerned", "slug" => "the-problem-usually-starts-before-izzy-looks-concerned", "property" => "FS-PROP-IZZY", "asset" => "FS-ASSET-IZZY-WEB-HERO", "companion" => "FS-ART-IZZY-I-HAVE-CONCERNS", "disclosure" => "This is a creative interpretation of Izzy's approved concern and judgment lane, not a claim about an observed real event." },
   { "id" => "FS-ART-KIWI-THE-BOX-IS-NOT-THE-POINT", "title" => "The Box Is Not the Point", "slug" => "the-box-is-not-the-point", "property" => "FS-PROP-KIWI", "asset" => "FS-ASSET-KIWI-WEB-HERO", "companion" => "FS-ART-KIWI-RESEARCH-IN-PROGRESS", "disclosure" => "This is a creative interpretation. It does not claim Kiwi behaved this way or make a factual claim about animal cognition." },
-  { "id" => "FS-ART-COCO-EVERY-CONVERSATION-HAS-AN-OPENING", "title" => "Every Conversation Has an Opening", "slug" => "every-conversation-has-an-opening", "property" => "FS-PROP-COCO", "asset" => "FS-ASSET-COCO-WEB-HERO", "companion" => "FS-ART-COCO-HEART-OF-STUDIO", "disclosure" => "This is a creative interpretation based on Coco's established self-promotional lane, not a claim about an actual observed conversation." }
+  { "id" => "FS-ART-COCO-EVERY-CONVERSATION-HAS-AN-OPENING", "title" => "Every Conversation Has an Opening", "slug" => "every-conversation-has-an-opening", "property" => "FS-PROP-COCO", "asset" => "FS-ASSET-COCO-WEB-HERO", "companion" => "FS-ART-COCO-HEART-OF-STUDIO", "disclosure" => "This is a creative interpretation based on Coco's established self-promotional lane, not a claim about an actual observed conversation." },
+  { "id" => "FS-ART-FREYA-THE-EXPENSIVE-OPTION-IS-NOT-AUTHORITY", "title" => "The Expensive Option Is Not an Authority", "slug" => "the-expensive-option-is-not-an-authority", "property" => "FS-PROP-FREYA", "asset" => "FS-ASSET-FREYA-WEB-HERO", "companion" => "FS-ART-FREYA-ROYAL-JUDGMENT-IN-PROGRESS", "disclosure" => "This is an interpretive creative piece based on Freya's established regal-judgment lane, not a claim about an observed purchase, preference, or real event." },
+  { "id" => "FS-ART-LUCKY-SOMETIMES-THE-JOB-IS-BEING-THERE", "title" => "Sometimes the Job Is Just Being There", "slug" => "sometimes-the-job-is-just-being-there", "property" => "FS-PROP-LUCKY", "asset" => "FS-ASSET-LUCKY-WEB-HERO", "companion" => "FS-ART-LUCKY-CERTIFIED-GOOD-GIRL", "disclosure" => "This is an interpretive creative piece based on Lucky's established loyal-companion lane, not a claim about a specific observed event or Lucky's internal state." }
 ].freeze
 what_if_fixtures = [scenario, concern_index, royal_approval, snack_protocol, chaweiner_classification].freeze
 
@@ -164,7 +166,7 @@ if options[:site_dir]
     index = Nokogiri::HTML(File.read(index_path))
     errors << "Sparks index must contain one Artifact card per qualified public work" unless index.css(".spark-card").length == all_fixtures.length
     errors << "Sparks index must group works by the five Character Properties" unless index.css(".spark-character-group").length == 5
-    errors << "Sparks index must contain three Sideways Observation cards" unless index.css(".spark-card__form").count { |label| label.text.strip == "Sideways Observation" } == sideways_fixtures.length
+    errors << "Sparks index must contain #{sideways_fixtures.length} Sideways Observation cards" unless index.css(".spark-card__form").count { |label| label.text.strip == "Sideways Observation" } == sideways_fixtures.length
     expected.each do |fixture|
       errors << "Sparks index lacks #{fixture['slug']}" unless index.css("a[href='/sparks/#{fixture['slug']}/']").any?
     end
@@ -308,4 +310,4 @@ if options[:site_dir]
 end
 
 abort errors.uniq.join("\n") unless errors.empty?
-puts "Sparks valid: 14 approved meme Artifacts, five What If? Artifacts, and three Sideways Observation Artifacts, Character/Asset relationships, and #{options[:site_dir] ? 'all public routes' : 'canonical data'} verified."
+puts "Sparks valid: 14 approved meme Artifacts, five What If? Artifacts, and #{sideways_fixtures.length} Sideways Observation Artifacts, Character/Asset relationships, and #{options[:site_dir] ? 'all public routes' : 'canonical data'} verified."
