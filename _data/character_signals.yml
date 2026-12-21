@@ -1,0 +1,27 @@
+- property_id: FS-PROP-COCO
+  signals:
+    - Wordplay
+    - Playful self-promotion
+    - Charming absurdity
+- property_id: FS-PROP-IZZY
+  signals:
+    - Concern
+    - Judgment
+    - Side-eye
+    - Tiny authority
+- property_id: FS-PROP-KIWI
+  signals:
+    - Curiosity
+    - Experimentation
+    - Tiny troublemaker
+- property_id: FS-PROP-FREYA
+  signals:
+    - Regal judgment
+    - Cozy elegance
+    - Affection on her terms
+- property_id: FS-PROP-LUCKY
+  signals:
+    - Loyal companion
+    - Good girl energy
+    - Relaxed and cozy
+    - Snack logic

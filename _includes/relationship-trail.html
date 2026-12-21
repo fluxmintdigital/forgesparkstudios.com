@@ -1,0 +1,7 @@
+<aside class="relationship-trail" aria-label="Related canonical records">
+  <p class="eyebrow">Connected work</p>
+  <ul>
+    {% if include.character %}<li><span>Character</span><a href="{{ '/characters/' | append: include.character.slug | append: '/' | relative_url }}">{{ include.character.name }}</a></li>{% endif %}
+    {% if include.artifact %}<li><span>Artifact</span><a href="{{ include.artifact_url | default: '/characters/coco/' | relative_url }}#{{ include.artifact.id | slugify }}">{{ include.artifact.title }}</a></li>{% endif %}
+  </ul>
+</aside>

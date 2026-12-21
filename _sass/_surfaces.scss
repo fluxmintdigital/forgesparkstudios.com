@@ -116,6 +116,56 @@ h2 { font-size: clamp(2.1rem, 4vw, 3.5rem); }
 .explore-card--quiet { color: var(--white) !important; background: #17151c; }
 .explore-card--quiet .eyebrow, .explore-card--quiet .card-arrow { color: var(--lavender-flame); }
 .explore-card:hover { transform: translateY(-2px); }
+.breadcrumbs ol { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; }
+.breadcrumbs li + li::before { content: "/"; margin-right: .45rem; color: var(--lavender-flame); }
+.breadcrumbs li { display: inline-flex; align-items: center; }
+.character-card__identity { margin-bottom: .2rem !important; color: var(--lavender-flame) !important; }
+.character-card__signals { margin-block: .7rem 1rem !important; font-size: .86rem; line-height: 1.5; color: #f3eef8 !important; }
+.character-signal-label { margin: 1.8rem 0 .35rem; font-size: .88rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.character-signals { max-width: 30rem; display: flex; flex-wrap: wrap; gap: .45rem; padding: 0; margin: 0; list-style: none; }
+.character-signals li { padding: .45rem .7rem; border: 1px solid #70588c; border-radius: 999px; color: #f4eff9; background: #19151f; }
+.character-page--izzy .character-hero__copy { order: 2; }
+.character-page--izzy .character-hero__art { order: 1; }
+.character-page--kiwi .character-hero { grid-template-columns: 1fr 1fr; }
+.character-page--freya .character-hero__copy { align-self: end; padding-bottom: 5rem; }
+.character-page--lucky .character-hero__art { background: radial-gradient(ellipse at 50% 72%, rgba(181, 139, 255, .2), transparent 63%); }
+.artifact-feature__asset { margin: 0; }
+.artifact-feature__asset figcaption, .thing-detail__art figcaption { margin-top: .65rem; color: #e1dce9; font-size: .83rem; }
+.artifact-feature__copy h2 { max-width: 18ch; }
+.thing-card__art { display: block; width: 100%; margin: -.35rem 0 1rem; padding: .5rem; border-radius: var(--radius-md); background: #f6f1e8; }
+.thing-card__art img { display: block; width: 100%; max-height: 11rem; object-fit: contain; }
+.thing-card h2 a { color: inherit; text-decoration-thickness: .08em; text-underline-offset: .15em; }
+.thing-card__more { margin-top: .5rem; }
+.thing-detail { padding-bottom: 4rem; }
+.thing-detail__hero { padding-block: clamp(3rem, 8vw, 7rem); display: grid; grid-template-columns: minmax(0, 1fr) minmax(15rem, .8fr); align-items: center; gap: clamp(2rem, 7vw, 7rem); }
+.thing-detail__copy h1 { max-width: 16ch; }
+.thing-detail__copy > p:not(.eyebrow) { max-width: 40rem; }
+.thing-detail__state { display: flex; align-items: center; flex-wrap: wrap; gap: .8rem; }
+.thing-detail__state > span { color: #ded9e6; }
+.thing-detail__state .state-tag { font-size: .84rem; padding: .35rem .8rem; }
+.thing-detail__note { padding: .9rem 1rem; border-left: 4px solid var(--lavender-flame); background: #19151f; color: #f3eef8; }
+.thing-detail__art { margin: 0; padding: 1rem; border: 1px solid #624783; border-radius: var(--radius-lg); background: #17151c; }
+.thing-detail__art img { width: 100%; max-height: 34rem; object-fit: contain; }
+.thing-detail__artifact { padding-block: 2rem; border-top: 1px solid var(--line-dark); }
+.thing-detail__artifact h2 { max-width: 24ch; font-size: clamp(2rem, 4.5vw, 3.7rem); }
+.relationship-trail { margin-top: 1.5rem; padding: 1rem 1.25rem; border-left: 4px solid var(--spark-purple); background: #eee7db; color: var(--forge-black); }
+.relationship-trail .eyebrow { margin-bottom: .5rem; color: #39126f; }
+.relationship-trail ul { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: .6rem 1.5rem; }
+.relationship-trail li { display: flex; flex-direction: column; }
+.relationship-trail li > span { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+.relationship-trail a { font-weight: 700; }
+.thing-detail__relations { display: flex; align-items: center; flex-wrap: wrap; gap: .8rem; padding-block: 2rem; }
+.thing-detail__relations .button { color: var(--white) !important; }
+.related-things { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid #4a385d; }
+.related-things h2 { margin-bottom: .75rem; font-size: clamp(2rem, 4vw, 3rem); }
+.related-things__list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: .65rem; margin: 0; padding: 0; list-style: none; }
+.related-things__list a { min-height: 3.2rem; padding: .65rem .8rem; display: flex; align-items: center; justify-content: space-between; gap: .65rem; border: 1px solid #624783; border-radius: var(--radius-md); color: var(--white); text-decoration: none; }
+.home-characters { padding-block: 1rem 3rem; }
+.home-characters > p { margin-top: 1.4rem; }
+@media (max-width: 66rem) {
+  .thing-detail__hero { gap: 2rem; }
+  .character-page--kiwi .character-hero { grid-template-columns: .9fr 1.1fr; }
+}
 @media (max-width: 66rem) {
   .character-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .things-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -133,9 +183,12 @@ h2 { font-size: clamp(2.1rem, 4vw, 3.5rem); }
   .character-card__body { padding: 1rem; align-self: center; }
   .character-card h2 { font-size: 1.8rem; }
   .character-hero { min-height: auto; grid-template-columns: 1fr; gap: 0; padding-top: 1rem; }
+  .character-page--izzy .character-hero__copy, .character-page--izzy .character-hero__art { order: initial; }
+  .character-page--kiwi .character-hero { grid-template-columns: 1fr; }
+  .character-page--freya .character-hero__copy { align-self: auto; padding-bottom: .5rem; }
   .character-hero__copy { padding-block: 2.4rem .5rem; }
   .character-hero__art { height: min(110vw, 34rem); margin-inline: calc(-1 * var(--page-gutter)); }
-  .artifact-feature, .things-source, .home-feature { grid-template-columns: 1fr; }
+  .artifact-feature, .things-source, .home-feature, .thing-detail__hero { grid-template-columns: 1fr; }
   .artifact-feature img { max-height: 21rem; }
   .things-source { padding: 1.25rem var(--page-gutter); }
   .things-source img { max-height: 17rem; }

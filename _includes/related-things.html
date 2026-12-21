@@ -1,0 +1,13 @@
+{% assign product_edges = site.data.relationships | where: 'source', include.artifact_id | where: 'type', 'commercialized_as' %}
+{% if product_edges.size > 0 %}
+<section class="related-things" aria-labelledby="{{ include.heading_id | default: 'related-things-title' }}">
+  <p class="eyebrow">Products connected to this Artifact</p>
+  <h2 id="{{ include.heading_id | default: 'related-things-title' }}">Related Things</h2>
+  <ul class="related-things__list">
+    {% for edge in product_edges %}
+      {% assign product = site.data.products | where: 'id', edge.target | first %}
+      {% if product %}<li><a href="{{ '/things/' | append: product.slug | append: '/' | relative_url }}">{{ product.name }} <span class="state-tag">{{ product.state }}</span></a></li>{% endif %}
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}

@@ -1,0 +1,13 @@
+{% assign product_edge = site.data.relationships | where: 'type', 'commercialized_as' | where: 'target', include.product.id | first %}
+{% assign artifact = site.data.artifacts | where: 'id', product_edge.source | first %}
+{% assign property_edge = site.data.relationships | where: 'source', artifact.id | where: 'type', 'belongs_to_property' | first %}
+{% assign character = site.data.properties | where: 'id', property_edge.target | first %}
+{% assign artwork_edge = site.data.relationships | where: 'source', artifact.id | where: 'type', 'uses_asset' | first %}
+{% assign artwork = site.data.assets | where: 'id', artwork_edge.target | first %}
+<article class="thing-card">
+  {% if artwork %}<a class="thing-card__art" href="{{ '/things/' | append: include.product.slug | append: '/' | relative_url }}" aria-label="View {{ include.product.name }}; image is source artwork, not a product mockup"><img src="{{ artwork.path | relative_url }}" alt="" loading="lazy"></a>{% endif %}
+  <p class="eyebrow">{{ include.product.product_type | capitalize }} · Product</p><h2><a href="{{ '/things/' | append: include.product.slug | append: '/' | relative_url }}">{{ include.product.name }}</a></h2>
+  {% if character %}<p>Featuring <a href="{{ '/characters/' | append: character.slug | append: '/' | relative_url }}">{{ character.name }}</a>{% if artifact %}, from the <a href="{{ '/characters/' | append: character.slug | append: '/' | relative_url }}#{{ artifact.id | slugify }}">{{ artifact.title }}</a>{% endif %}.</p>{% endif %}
+  <div class="thing-card__state"><span class="state-label">Product state</span><strong>{{ include.product.state }}</strong></div>
+  <a class="text-link thing-card__more" href="{{ '/things/' | append: include.product.slug | append: '/' | relative_url }}">View canonical Product details</a>
+</article>

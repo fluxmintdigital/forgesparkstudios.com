@@ -3,11 +3,18 @@
 
 require "nokogiri"
 require "uri"
+require "yaml"
 
 root = File.expand_path("..", __dir__)
 site = File.join(root, "_site")
 errors = []
-routes = %w[/ /studio/ /things/ /characters/ /characters/coco/ /characters/izzy/ /characters/kiwi/ /characters/freya/ /characters/lucky/]
+products = YAML.safe_load_file(File.join(root, "_data/products.yml"), permitted_classes: [], aliases: false)
+relationships = YAML.safe_load_file(File.join(root, "_data/relationships.yml"), permitted_classes: [], aliases: false)
+artifacts = YAML.safe_load_file(File.join(root, "_data/artifacts.yml"), permitted_classes: [], aliases: false)
+properties = YAML.safe_load_file(File.join(root, "_data/properties.yml"), permitted_classes: [], aliases: false)
+product_slugs = products.map { |product| product.fetch("slug", "") }
+errors << "Product slugs must be present, URL-safe, and unique" unless product_slugs.all? { |slug| slug.match?(/\A[a-z0-9]+(?:-[a-z0-9]+)*\z/) } && product_slugs.uniq.length == product_slugs.length
+routes = %w[/ /studio/ /things/ /characters/ /characters/coco/ /characters/izzy/ /characters/kiwi/ /characters/freya/ /characters/lucky/] + product_slugs.map { |slug| "/things/#{slug}/" }
 
 def target_for(site, path)
   clean = URI::DEFAULT_PARSER.unescape(path.split(/[?#]/, 2).first.to_s)
@@ -100,9 +107,29 @@ end
 
 things = pages["/things/"] && Nokogiri::HTML(File.read(pages["/things/"]))
 if things
-  errors << "/things/: expected five canonical Product cards" unless things.css(".thing-card").length == 5
+  errors << "/things/: expected one canonical Product card per Product record" unless things.css(".thing-card").length == products.length
   errors << "/things/: Planned state missing or changed" unless things.css(".thing-card__state strong").all? { |n| n.text.strip == "Planned" }
   errors << "/things/: commerce controls or price-like text appeared" if things.text.match?(/\bbuy now\b|\$\s*\d/i)
+end
+
+products.each do |product|
+  route = "/things/#{product.fetch('slug')}/"
+  next unless pages[route]
+  doc = Nokogiri::HTML(File.read(pages[route]))
+  text = doc.text
+  errors << "#{route}: product title or recorded state is absent" unless text.include?(product.fetch("name")) && text.include?(product.fetch("state"))
+  edge = relationships.find { |rel| rel["type"] == "commercialized_as" && rel["target"] == product["id"] }
+  artifact = edge && artifacts.find { |item| item["id"] == edge["source"] }
+  property_edge = artifact && relationships.find { |rel| rel["type"] == "belongs_to_property" && rel["source"] == artifact["id"] }
+  character = property_edge && properties.find { |item| item["id"] == property_edge["target"] }
+  errors << "#{route}: missing graph-derived Artifact or Character" unless artifact && character && text.include?(artifact["title"]) && text.include?(character["name"])
+  errors << "#{route}: missing structural breadcrumb" unless doc.css("nav[aria-label='Breadcrumb'] a").map { |a| a.text.strip } == %w[ForgeSpark Things]
+  errors << "#{route}: purchase CTA, price, availability claim, or Spring URL appeared" if text.match?(/\bbuy(?:\s+now)?\b|\bavailable\b|\$\s*\d/i) || File.read(pages[route]).match?(/spring\.com/i)
+  errors << "#{route}: Offer or Product availability schema must not be emitted" if doc.css("script[type='application/ld+json']").text.match?(/Offer|availability/i)
+  if artifact && character
+    errors << "#{route}: Thing detail lacks graph-derived Character link" unless doc.css("a[href='/characters/#{character['slug']}/']").any?
+    errors << "#{route}: Thing detail lacks graph-derived Artifact context" unless doc.css("a[href*='##{artifact['id'].downcase}']").any? || doc.text.include?(artifact["title"])
+  end
 end
 
 all_html = html_files.map { |f| File.read(f) }.join("\n")
@@ -116,4 +143,4 @@ errors << "Visible keyboard focus styling is missing" unless css.include?(":focu
 errors << "Reduced-motion support is missing" unless css.include?("prefers-reduced-motion")
 
 abort errors.uniq.join("\n") unless errors.empty?
-puts "Public site valid: #{routes.length} routes, #{html_files.length} HTML files, local references resolved, unique IDs, metadata and truthful Product states verified."
+puts "Public site valid: #{routes.length} routes, #{html_files.length} HTML files, local references resolved, unique Product slugs, breadcrumbs, relationships, metadata and truthful Product states verified."

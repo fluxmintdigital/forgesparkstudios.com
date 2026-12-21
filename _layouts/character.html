@@ -1,68 +1,22 @@
 ---
 layout: default
 ---
-{% assign character = site.data.properties | where: "id", page.character_id | first %}
-{% assign hero_edges = site.data.relationships | where: "type", "depicts" | where: "target", character.id %}
-{% assign property_edges = site.data.relationships | where: "type", "belongs_to_property" | where: "target", character.id %}
-<div class="character-page">
-  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="{{ '/characters/' | relative_url }}">Characters</a><span aria-hidden="true">/</span><span aria-current="page">{{ character.name }}</span></nav>
+{% assign character = site.data.properties | where: 'id', page.character_id | first %}
+{% assign hero_edges = site.data.relationships | where: 'type', 'depicts' | where: 'target', character.id %}
+{% assign signals = site.data.character_signals | where: 'property_id', character.id | first %}
+{% assign property_edges = site.data.relationships | where: 'type', 'belongs_to_property' | where: 'target', character.id %}
+<div class="character-page character-page--{{ character.slug }}">
+  {% include breadcrumbs.html section_label='Characters' section_url='/characters/' current_label=character.name %}
   <header class="character-hero">
-    <div class="character-hero__copy">
-      <p class="eyebrow">Character / Property</p>
-      <h1>{{ character.name }}</h1>
-      <p class="character-identity">{{ character.identity }}</p>
-    </div>
-    <div class="character-hero__art">
-      {% for edge in hero_edges %}
-        {% assign asset = site.data.assets | where: "id", edge.source | first %}
-        {% if asset.role == 'approved-website-character-presentation' %}
-          <img src="{{ asset.path | relative_url }}" alt="" width="900" height="900" fetchpriority="high">
-        {% endif %}
-      {% endfor %}
-    </div>
+    <div class="character-hero__copy"><p class="eyebrow">Character / Property</p><h1>{{ character.name }}</h1><p class="character-identity">{{ character.identity }}</p>{% if signals %}<p class="character-signal-label">In the work:</p><ul class="character-signals">{% for signal in signals.signals %}<li>{{ signal }}</li>{% endfor %}</ul>{% endif %}</div>
+    <div class="character-hero__art">{% for edge in hero_edges %}{% assign asset = site.data.assets | where: 'id', edge.source | first %}{% if asset.role == 'approved-website-character-presentation' %}<img src="{{ asset.path | relative_url }}" alt="" width="900" height="900" fetchpriority="high">{% endif %}{% endfor %}</div>
   </header>
-
-  {% assign related_artifacts = '' | split: '' %}
-  {% for edge in property_edges %}
-    {% assign artifact = site.data.artifacts | where: "id", edge.source | first %}
-    {% if artifact %}{% assign related_artifacts = related_artifacts | push: artifact %}{% endif %}
-  {% endfor %}
-  {% if related_artifacts.size > 0 %}
-  <section class="related-work section-wrap" aria-labelledby="related-work-title">
-    <div class="section-heading"><p class="eyebrow">From this Property</p><h2 id="related-work-title">Related work</h2></div>
-    {% for artifact in related_artifacts %}
-      {% assign art_asset_edge = site.data.relationships | where: "source", artifact.id | where: "type", "uses_asset" | first %}
-      {% assign art_asset = site.data.assets | where: "id", art_asset_edge.target | first %}
-      <article class="artifact-feature" id="{{ artifact.id | slugify }}">
-        {% if art_asset %}<img src="{{ art_asset.path | relative_url }}" alt="Approved artwork for {{ artifact.title }}." loading="lazy">{% endif %}
-        <div><p class="eyebrow">Artifact</p><h3>{{ artifact.title }}</h3><p>Creative work connected to {{ character.name }}.</p></div>
-      </article>
-      {% assign product_edges = site.data.relationships | where: "source", artifact.id | where: "type", "commercialized_as" %}
-      {% if product_edges.size > 0 %}
-      <div class="related-products" aria-label="Products related to {{ artifact.title }}">
-        {% for product_edge in product_edges %}
-          {% assign product = site.data.products | where: "id", product_edge.target | first %}
-          {% if product %}<a class="text-link" href="{{ '/things/' | append: '#' | append: product.id | relative_url }}">{{ product.name }} <span class="state-tag">{{ product.state }}</span></a>{% endif %}
-        {% endfor %}
-      </div>
-      {% endif %}
-    {% endfor %}
-  </section>
-  {% endif %}
-
-  {% assign meme_count = 0 %}
-  {% for edge in hero_edges %}{% assign asset = site.data.assets | where: "id", edge.source | first %}{% if asset.role == 'approved-meme-panel' %}{% assign meme_count = meme_count | plus: 1 %}{% endif %}{% endfor %}
-  {% if meme_count > 0 %}
-  <section class="meme-section section-wrap" aria-labelledby="memes-title">
-    <div class="section-heading"><p class="eyebrow">Approved creative</p><h2 id="memes-title">{{ character.name }}, in the work</h2></div>
-    <div class="meme-grid">
-      {% for edge in hero_edges %}
-        {% assign asset = site.data.assets | where: "id", edge.source | first %}
-        {% if asset.role == 'approved-meme-panel' %}<figure><img src="{{ asset.path | relative_url }}" alt="{{ asset.alt_text | escape }}" loading="lazy"></figure>{% endif %}
-      {% endfor %}
-    </div>
-  </section>
-  {% endif %}
-
+  {% for edge in property_edges %}{% assign artifact = site.data.artifacts | where: 'id', edge.source | first %}{% if artifact %}
+  <section class="related-work section-wrap" aria-labelledby="related-work-title"><div class="section-heading"><p class="eyebrow">From this Property</p><h2 id="related-work-title">Related work</h2></div>
+    {% include artifact-feature.html artifact_id=artifact.id %}
+    {% include related-things.html artifact_id=artifact.id heading_id='character-related-things-title' %}
+  </section>{% endif %}{% endfor %}
+  {% assign meme_count = 0 %}{% for edge in hero_edges %}{% assign asset = site.data.assets | where: 'id', edge.source | first %}{% if asset.role == 'approved-meme-panel' %}{% assign meme_count = meme_count | plus: 1 %}{% endif %}{% endfor %}
+  {% if meme_count > 0 %}<section class="meme-section section-wrap" aria-labelledby="memes-title"><div class="section-heading"><p class="eyebrow">Approved creative</p><h2 id="memes-title">{{ character.name }} in the work</h2></div><div class="meme-grid">{% for edge in hero_edges %}{% assign asset = site.data.assets | where: 'id', edge.source | first %}{% if asset.role == 'approved-meme-panel' %}<figure><img src="{{ asset.path | relative_url }}" alt="{{ asset.alt_text | escape }}" loading="lazy"></figure>{% endif %}{% endfor %}</div></section>{% endif %}
   <p class="return-link"><a href="{{ '/characters/' | relative_url }}">← All Characters</a></p>
 </div>

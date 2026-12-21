@@ -1,0 +1,11 @@
+{% assign artifact = site.data.artifacts | where: 'id', include.artifact_id | first %}
+{% assign artwork_edge = site.data.relationships | where: 'source', artifact.id | where: 'type', 'uses_asset' | first %}
+{% assign artwork = site.data.assets | where: 'id', artwork_edge.target | first %}
+{% assign property_edge = site.data.relationships | where: 'source', artifact.id | where: 'type', 'belongs_to_property' | first %}
+{% assign character = site.data.properties | where: 'id', property_edge.target | first %}
+{% if artifact and artwork %}
+<article class="artifact-feature">
+  <figure class="artifact-feature__asset"><img src="{{ artwork.path | relative_url }}" alt="{{ artwork.alt_text | escape }}" loading="lazy"><figcaption>Approved source artwork · Asset representing this Artifact</figcaption></figure>
+  <div class="artifact-feature__copy"><p class="eyebrow">Artifact</p><h2 id="{{ include.heading_id | default: artifact.id | slugify }}">{{ artifact.title }}</h2><p>Creative work connected{% if character %} to <a href="{{ '/characters/' | append: character.slug | append: '/' | relative_url }}">{{ character.name }}</a>{% endif %}. The artwork shown is an Asset representing the Artifact.</p>{% if character %}<a class="text-link" href="{{ '/characters/' | append: character.slug | append: '/' | relative_url }}">Explore {{ character.name }}’s Character page</a>{% endif %}</div>
+</article>
+{% endif %}
