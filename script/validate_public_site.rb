@@ -215,13 +215,19 @@ errors << "CNAME is missing from the build" unless File.read(File.join(site, "CN
 privacy_file = pages["/privacy/"]
 privacy_doc = privacy_file && Nokogiri::HTML(File.read(privacy_file))
 privacy_text = privacy_doc&.text.to_s
-errors << "Privacy page is missing or does not disclose the disabled analytics state" unless privacy_doc && privacy_text.include?("Cloudflare Web Analytics") && privacy_text.include?("currently disabled until")
-errors << "Privacy page omits the provider's cookie/storage description" unless privacy_text.include?("does not store or access cookies, local storage, or session storage")
-errors << "Privacy link is missing from a footer" unless html_files.all? { |file| Nokogiri::HTML(File.read(file)).css("footer nav[aria-label='Footer navigation'] a[href='/privacy/']").any? }
 site_data = YAML.safe_load_file(File.join(root, "_data/site.yml"), permitted_classes: [], aliases: false)
 analytics_token = site_data.dig("analytics", "cloudflare_web_analytics_token").to_s
+errors << "Privacy page does not accurately describe analytics activation" unless privacy_doc && privacy_text.include?("Cloudflare Web Analytics") && (analytics_token.empty? ? privacy_text.include?("currently disabled until") : privacy_text.include?("beacon is enabled on the production site only"))
+errors << "Privacy page omits the provider's cookie/storage description" unless privacy_text.include?("does not store or access cookies, local storage, or session storage")
+errors << "Privacy link is missing from a footer" unless html_files.all? { |file| Nokogiri::HTML(File.read(file)).css("footer nav[aria-label='Footer navigation'] a[href='/privacy/']").any? }
 errors << "Analytics provider configuration is missing or unexpected" unless site_data.dig("analytics", "provider") == "cloudflare-web-analytics"
-errors << "Analytics beacon rendered without a configured token" if analytics_token.empty? && html_files.any? { |file| File.read(file).include?("static.cloudflareinsights.com/beacon.min.js") }
+beacon_counts = html_files.map { |file| File.read(file).scan(%r{https://static\.cloudflareinsights\.com/beacon\.min\.js}).length }
+if analytics_token.empty?
+  errors << "Analytics beacon rendered without a configured token" unless beacon_counts.all?(&:zero?)
+else
+  errors << "Configured production pages must each render exactly one Cloudflare beacon" unless beacon_counts.all? { |count| count == 1 }
+  errors << "Rendered Cloudflare beacon token does not match configured value" unless html_files.all? { |file| File.read(file).include?(%Q(data-cf-beacon='{"token":"#{analytics_token}"}')) }
+end
 analytics_include = File.read(File.join(root, "_includes/analytics.html"))
 errors << "Analytics include is missing production and canonical-domain guards" unless analytics_include.include?("jekyll.environment == 'production'") && analytics_include.include?("site.url == 'https://forgesparkstudios.com'")
 errors << "Analytics include does not use Cloudflare's module beacon format" unless analytics_include.include?("type=\"module\"") && analytics_include.include?("data-cf-beacon") && analytics_include.include?("cloudflareinsights.com/beacon.min.js")

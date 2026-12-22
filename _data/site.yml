@@ -2,7 +2,7 @@ brand_name: ForgeSpark Studios
 tagline: We make things worth passing around.
 analytics:
   provider: cloudflare-web-analytics
-  cloudflare_web_analytics_token: ""
+  cloudflare_web_analytics_token: "06cb46dc1f544c459a7f5526ac991150"
 navigation:
   - label: Sparks
     url: /sparks/
