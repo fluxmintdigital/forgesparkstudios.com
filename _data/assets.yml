@@ -3,6 +3,7 @@
   role: approved-website-character-presentation
   alt_text: Coco, the Chaweiner.
   path: /assets/images/characters/FS_WEB_CHAR_COCO_HERO_CUTOUT_APPROVED.png
+  delivery_path: /assets/images/delivery/characters/FS_WEB_CHAR_COCO_HERO_CUTOUT_APPROVED-full.png
   source_package_path: ForgeSpark_Studios_Canonical_Architecture_v1.0/24_Reference_Assets/ForgeSpark_Website_Character_Assets_v1.0/COCO/FS_WEB_CHAR_COCO_HERO_CUTOUT_APPROVED.png
   width: 1243
   height: 1265
@@ -29,6 +30,7 @@
   role: approved-website-character-presentation
   alt_text: Izzy, the Pomchi.
   path: /assets/images/characters/FS_WEB_CHAR_IZZY_HERO_CUTOUT_APPROVED.png
+  delivery_path: /assets/images/delivery/characters/FS_WEB_CHAR_IZZY_HERO_CUTOUT_APPROVED-full.png
   source_package_path: ForgeSpark_Studios_Canonical_Architecture_v1.0/24_Reference_Assets/ForgeSpark_Website_Character_Assets_v1.0/IZZY/FS_WEB_CHAR_IZZY_HERO_CUTOUT_APPROVED.png
   width: 1122
   height: 1402
@@ -64,6 +66,7 @@
   role: approved-website-character-presentation
   alt_text: Kiwi, the gray tabby kitten.
   path: /assets/images/characters/FS_WEB_CHAR_KIWI_HERO_CUTOUT_APPROVED.png
+  delivery_path: /assets/images/delivery/characters/FS_WEB_CHAR_KIWI_HERO_CUTOUT_APPROVED-full.png
   source_package_path: ForgeSpark_Studios_Canonical_Architecture_v1.0/24_Reference_Assets/ForgeSpark_Website_Character_Assets_v1.0/KIWI/FS_WEB_CHAR_KIWI_HERO_CUTOUT_APPROVED.png
   width: 1229
   height: 1280
@@ -99,6 +102,7 @@
   role: approved-website-character-presentation
   alt_text: Freya, the white cat.
   path: /assets/images/characters/FS_WEB_CHAR_FREYA_HERO_CUTOUT_APPROVED.png
+  delivery_path: /assets/images/delivery/characters/FS_WEB_CHAR_FREYA_HERO_CUTOUT_APPROVED-full.png
   source_package_path: ForgeSpark_Studios_Canonical_Architecture_v1.0/24_Reference_Assets/ForgeSpark_Website_Character_Assets_v1.0/FREYA/FS_WEB_CHAR_FREYA_HERO_CUTOUT_APPROVED.png
   width: 1199
   height: 1312
@@ -134,6 +138,7 @@
   role: approved-website-character-presentation
   alt_text: Lucky, the Lab.
   path: /assets/images/characters/FS_WEB_CHAR_LUCKY_HERO_CUTOUT_APPROVED.png
+  delivery_path: /assets/images/delivery/characters/FS_WEB_CHAR_LUCKY_HERO_CUTOUT_APPROVED-full.png
   source_package_path: ForgeSpark_Studios_Canonical_Architecture_v1.0/24_Reference_Assets/ForgeSpark_Website_Character_Assets_v1.0/LUCKY/FS_WEB_CHAR_LUCKY_HERO_CUTOUT_APPROVED.png
   width: 1199
   height: 1312

@@ -8,7 +8,7 @@
 {% if artifact and character %}{% if asset or artifact_page.text_first %}{% assign render_card = true %}{% endif %}{% endif %}
 {% if render_card %}
 <article class="spark-card{% if artifact_page.text_first %} spark-card--text{% endif %}">
-  {% if asset and artifact_page.text_first != true %}<a class="spark-card__art" href="{{ '/sparks/' | append: artifact.slug | append: '/' | relative_url }}" aria-label="View Spark: {{ artifact.title }}"><img src="{{ asset.path | relative_url }}" data-asset-id="{{ asset.id }}" width="{{ asset.width }}" height="{{ asset.height }}" alt="" loading="lazy"></a>{% endif %}
+  {% if asset and artifact_page.text_first != true %}<a class="spark-card__art" href="{{ '/sparks/' | append: artifact.slug | append: '/' | relative_url }}" aria-label="View Spark: {{ artifact.title }}"><img src="{{ asset.delivery_path | default: asset.path | relative_url }}" data-asset-id="{{ asset.id }}" width="{{ asset.width }}" height="{{ asset.height }}" alt="" loading="lazy"></a>{% endif %}
   <div class="spark-card__body"><p class="eyebrow">Artifact · {{ character.name }}</p>{% if artifact.form == 'what-if' and artifact_page.card_label %}<p class="spark-card__form">What If? · {{ artifact_page.card_label }}</p>{% elsif artifact_page.card_label %}<p class="spark-card__form">{{ artifact_page.card_label }}</p>{% endif %}<h3><a href="{{ '/sparks/' | append: artifact.slug | append: '/' | relative_url }}">{{ artifact.title }}</a></h3><p>Featuring <a href="{{ '/characters/' | append: character.slug | append: '/' | relative_url }}">{{ character.name }}</a></p></div>
 </article>
 {% endif %}

@@ -11,7 +11,7 @@ text_first: true
 interpretive_disclosure: "This is an interpretive creative piece based on Lucky's established loyal-companion lane, not a claim about a specific observed event or Lucky's internal state."
 artwork_note: "Approved Lucky artwork represents the Character; it does not document a specific event or internal state."
 image:
-  path: /assets/images/characters/FS_WEB_CHAR_LUCKY_HERO_CUTOUT_APPROVED.png
+  path: /assets/images/delivery/characters/FS_WEB_CHAR_LUCKY_HERO_CUTOUT_APPROVED-full.png
   alt: Lucky, the Lab.
   width: 1199
   height: 1312

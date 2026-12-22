@@ -9,7 +9,7 @@ artifact_id: FS-ART-KIWI-WHAT-WOULD-KIWI-INVESTIGATE-FIRST
 card_label: Synthetic scenario
 synthetic_disclosure: true
 image:
-  path: /assets/images/characters/FS_WEB_CHAR_KIWI_HERO_CUTOUT_APPROVED.png
+  path: /assets/images/delivery/characters/FS_WEB_CHAR_KIWI_HERO_CUTOUT_APPROVED-full.png
   alt: Kiwi, the gray tabby kitten.
   width: 1229
   height: 1280

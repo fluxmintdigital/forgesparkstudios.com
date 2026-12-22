@@ -11,7 +11,7 @@ text_first: true
 interpretive_disclosure: "This is a creative interpretation of Izzy's approved concern and judgment lane, not a claim about an observed real event."
 artwork_note: "Approved Izzy artwork represents the Character; it does not document the events described."
 image:
-  path: /assets/images/characters/FS_WEB_CHAR_IZZY_HERO_CUTOUT_APPROVED.png
+  path: /assets/images/delivery/characters/FS_WEB_CHAR_IZZY_HERO_CUTOUT_APPROVED-full.png
   alt: Izzy, the Pomchi.
   width: 1122
   height: 1402

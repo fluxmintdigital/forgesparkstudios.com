@@ -3,7 +3,7 @@ description: We make things worth passing around.
 url: "https://forgesparkstudios.com"
 baseurl: ""
 lang: en
-logo: /assets/images/brand/FS_BRAND_HORIZONTAL_FULLCOLOR_LIGHT.png
+logo: /assets/images/delivery/brand/FS_BRAND_HORIZONTAL_FULLCOLOR_LIGHT-480.png
 image:
   path: /assets/images/brand/FS_BRAND_SOCIAL_AVATAR_1024.png
   alt: ForgeSpark Studios social avatar.
@@ -55,6 +55,11 @@ exclude:
   - script
   - ForgeSpark_Studios_Canonical_Architecture_v1.0
   - assets/images/references
+  - assets/images/characters
+  - assets/images/brand/FS_BRAND_HORIZONTAL_FULLCOLOR_LIGHT.png
+  - assets/images/brand/FS_BRAND_HORIZONTAL_REVERSE_DARK.png
+  - assets/fonts/Anton-Regular.ttf
+  - assets/fonts/Montserrat.ttf
 
 sass:
   sass_dir: _sass

@@ -11,7 +11,7 @@ text_first: true
 interpretive_disclosure: "This is a creative interpretation. It does not claim Kiwi behaved this way or make a factual claim about animal cognition."
 artwork_note: "Approved Kiwi artwork represents the Character; it does not document the events described."
 image:
-  path: /assets/images/characters/FS_WEB_CHAR_KIWI_HERO_CUTOUT_APPROVED.png
+  path: /assets/images/delivery/characters/FS_WEB_CHAR_KIWI_HERO_CUTOUT_APPROVED-full.png
   alt: Kiwi, the gray tabby kitten.
   width: 1122
   height: 1402

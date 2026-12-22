@@ -10,7 +10,7 @@ card_label: Fictional framework
 fictional_disclosure: "The Chaweiner Design Classification is a humorous ForgeSpark concept. It is not a recognized breed, veterinary, genetic, breeding, or kennel-club standard."
 artwork_note: "Approved Coco artwork represents the Character; it is not an official breed or veterinary document."
 image:
-  path: /assets/images/characters/FS_WEB_CHAR_COCO_HERO_CUTOUT_APPROVED.png
+  path: /assets/images/delivery/characters/FS_WEB_CHAR_COCO_HERO_CUTOUT_APPROVED-full.png
   alt: Coco, the Chaweiner.
   width: 1243
   height: 1265

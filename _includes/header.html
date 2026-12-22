@@ -1,9 +1,15 @@
 <header class="site-header">
   <a class="site-brand" href="{{ '/' | relative_url }}" aria-label="ForgeSpark Studios home">
     {% if page.mode == 'forge' %}
-    <img src="{{ '/assets/images/brand/FS_BRAND_HORIZONTAL_REVERSE_DARK.png' | relative_url }}" alt="ForgeSpark Studios" width="822" height="294">
+    <picture>
+      <source type="image/avif" srcset="{{ '/assets/images/delivery/brand/FS_BRAND_HORIZONTAL_REVERSE_DARK-480.avif' | relative_url }} 480w" sizes="14rem">
+      <img src="{{ '/assets/images/delivery/brand/FS_BRAND_HORIZONTAL_REVERSE_DARK-480.png' | relative_url }}" alt="ForgeSpark Studios" width="480" height="172">
+    </picture>
     {% else %}
-    <img src="{{ '/assets/images/brand/FS_BRAND_HORIZONTAL_FULLCOLOR_LIGHT.png' | relative_url }}" alt="ForgeSpark Studios" width="1190" height="482">
+    <picture>
+      <source type="image/avif" srcset="{{ '/assets/images/delivery/brand/FS_BRAND_HORIZONTAL_FULLCOLOR_LIGHT-480.avif' | relative_url }} 480w" sizes="14rem">
+      <img src="{{ '/assets/images/delivery/brand/FS_BRAND_HORIZONTAL_FULLCOLOR_LIGHT-480.png' | relative_url }}" alt="ForgeSpark Studios" width="480" height="194">
+    </picture>
     {% endif %}
   </a>
   {% assign nav_items = site.data.site.navigation %}

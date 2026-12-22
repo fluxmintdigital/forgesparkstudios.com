@@ -10,7 +10,7 @@ card_label: Fictional framework
 fictional_disclosure: "The Royal Approval Certification is a humorous ForgeSpark concept. It is not an animal-behavior, veterinary, product-testing, or real certification system, and Freya did not evaluate the scenarios described here."
 artwork_note: "Approved Freya artwork represents the Character; it does not document a certification review."
 image:
-  path: /assets/images/characters/FS_WEB_CHAR_FREYA_HERO_CUTOUT_APPROVED.png
+  path: /assets/images/delivery/characters/FS_WEB_CHAR_FREYA_HERO_CUTOUT_APPROVED-full.png
   alt: Freya, the white cat.
   width: 1199
   height: 1312

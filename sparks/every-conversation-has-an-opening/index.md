@@ -11,7 +11,7 @@ text_first: true
 interpretive_disclosure: "This is a creative interpretation based on Coco's established self-promotional lane, not a claim about an actual observed conversation."
 artwork_note: "Approved Coco artwork represents the Character; it does not document the conversations described."
 image:
-  path: /assets/images/characters/FS_WEB_CHAR_COCO_HERO_CUTOUT_APPROVED.png
+  path: /assets/images/delivery/characters/FS_WEB_CHAR_COCO_HERO_CUTOUT_APPROVED-full.png
   alt: Coco, the Chaweiner.
   width: 1243
   height: 1265

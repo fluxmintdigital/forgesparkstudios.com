@@ -35,6 +35,7 @@ h2 { font-size: clamp(2.1rem, 4vw, 3.5rem); }
 .character-card { overflow: hidden; border: 1px solid rgba(181, 139, 255, .58); border-top: 5px solid var(--spark-purple); border-radius: 0 0 var(--radius-lg) var(--radius-lg); background: #17151c; }
 .character-card__link { display: block; min-height: 100%; color: var(--white) !important; text-decoration: none; }
 .character-card__image { aspect-ratio: 1 / .92; display: grid; place-items: end center; overflow: hidden; background: radial-gradient(ellipse at 50% 78%, #392354 0, #1b1721 44%, #131216 78%); }
+.character-card__image picture, .character-hero__art picture { display: block; width: 100%; height: 100%; }
 .character-card__image img { width: 100%; height: 100%; object-fit: contain; object-position: center bottom; transition: transform var(--motion-standard); }
 .character-card__link:hover .character-card__image img { transform: scale(1.025); }
 .character-card__body { padding: 1.2rem 1.25rem 1.35rem; }
