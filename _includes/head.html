@@ -9,3 +9,12 @@
 <link rel="icon" type="image/png" sizes="64x64" href="{{ '/assets/images/brand/FS_BRAND_FAVICON_64x64.png' | relative_url }}">
 <link rel="apple-touch-icon" sizes="180x180" href="{{ '/assets/images/brand/apple-touch-icon.png' | relative_url }}">
 <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+<script>
+document.addEventListener("error", (event) => {
+  const image = event.target;
+  if (!(image instanceof HTMLImageElement)) return;
+
+  const avifSource = image.closest("picture")?.querySelector('source[type="image/avif"]');
+  if (avifSource) avifSource.remove();
+}, true);
+</script>

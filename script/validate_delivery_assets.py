@@ -130,6 +130,9 @@ def check_public_build() -> tuple[int, int, int]:
             errors.append(f"Original delivery-only master was emitted publicly: {forbidden}")
     if (SITE / "assets/images/references").exists():
         errors.append("Reference-only images leaked into the public build")
+    home_html = (SITE / "index.html").read_text(encoding="utf-8")
+    if 'document.addEventListener("error"' not in home_html or "avifSource.remove()" not in home_html:
+        errors.append("Public pages must retain the AVIF request-failure PNG fallback")
     for file in SITE.rglob("*.html"):
         parser = References()
         parser.feed(file.read_text(encoding="utf-8"))

@@ -17,6 +17,8 @@ python script/build_delivery_assets.py
 
 The generator verifies SHA-256 hashes for every input master before writing. It writes only under `assets/images/delivery/` and `assets/fonts/*.woff2`; it never edits source masters. Character full-size PNGs are lossless, pixel-identical delivery copies. Character AVIFs are full-frame image encodes at 320, 640, and 900 px wide. They preserve alpha and use no crop. The fonts are converted without subsetting; their Unicode cmap codepoint coverage is checked against the full approved TTF.
 
+The shared head also removes a failed AVIF `<source>` so the same `<picture>` can use its PNG `<img>` fallback when a supported AVIF URL cannot be fetched. Browsers without AVIF support select the PNG directly without running that recovery path.
+
 ## Qualification
 
 After `bundle exec jekyll build`, run:
